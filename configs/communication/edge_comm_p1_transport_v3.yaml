@@ -1,0 +1,37 @@
+schema: edge_comm.v1
+successor: p1_transport.v3
+status: RESEARCH_SUCCESSOR_PENDING_NS3_REPLAY
+claim_boundary: >-
+  Application-layer lossless transport, causal telemetry, and same-host
+  secondary-verification research only. Values are not LTE-R SLAs or railway
+  safety requirements. Remote MEC hardware has not been measured.
+
+p1_transport:
+  conditions: [RAW, GZIP_FULL, GZIP_CORE_DETAIL]
+  gzip_level: 9
+  gzip_mtime: 0
+  fragment_pacing_ms: 1.0
+  datagram_bytes: 1200
+  fragment_header_bytes: 16
+  core_fields:
+    [object_id, class, position_os2_m, range_m,
+     raw_lidar_support_point_count, zone]
+
+telemetry:
+  sample_ms: 100.0
+  rolling_goodput_window_ms: 1000.0
+  throughput_semantics: RECEIVER_APPLICATION_GOODPUT
+  queue_semantics: PACED_APPLICATION_SENDER_QUEUE
+
+secondary_verification:
+  implementation: STRUCTURAL_MINIMUM_EVIDENCE_CHECK_V1
+  response_size_bytes: 512
+  task_deadline_ms: 2000.0
+  decision_percentile: p95_ms
+  processing_profile: MEASURED_ARTIFACT_REQUIRED
+  draft_abstract_workload_allowed: false
+
+sensitivity:
+  goodput_mbps: [0.25, 0.5, 1, 2, 5, 10, 20, 50, 100]
+  queue_delay_ms: [0, 10, 50, 100, 250, 500]
+

@@ -1,0 +1,23 @@
+schema: temporal_tracking.v1
+status: DRAFT_RESEARCH_TRACKER_PENDING_HUMAN_TRACK_GT
+claim_boundary: >-
+  Deterministic post-perception association only. It does not modify detection,
+  classification, geometry, zone, warning, or evidence results. Track and
+  motion outputs are estimates and are not train-control inputs.
+
+tracker:
+  history_window_ms: 1000.0
+  max_interframe_gap_ms: 250.0
+  base_gate_m: 0.25
+  maximum_association_speed_mps: 12.0
+  extent_gate_scale: 0.25
+  maximum_extent_area_ratio: 4.0
+  iou_cost_weight: 0.35
+  extent_cost_weight: 0.15
+  class_mismatch_cost: 0.20
+  minimum_velocity_observations: 3
+  minimum_direction_speed_mps: 0.10
+  eligible_physical_states:
+    - RISK_CANDIDATE
+    - LOW_PROFILE_CHANGE_CANDIDATE
+

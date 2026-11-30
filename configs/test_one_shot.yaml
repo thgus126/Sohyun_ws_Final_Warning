@@ -1,0 +1,16 @@
+schema_version: 1
+stage: final_test
+base_config: configs/project.yaml
+input_split: test
+mandatory_sequence: 0807_15
+requirements:
+  final_architecture_frozen: true
+  checkpoint_frozen: true
+  alarm_threshold_frozen: true
+  human_reviewed_test_successor: true
+  approved_geometry_receipt: true
+test_runs_allowed: 1
+reported_metrics:
+  - alarm_f1
+  - joint_object_location_success_at_1m
+current_status: NOT_EVALUABLE_PENDING_HUMAN_REVIEW

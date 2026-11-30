@@ -1,0 +1,29 @@
+schema: camera_state.v1
+status: DRAFT_SYNTHETIC_CALIBRATION_PENDING_REAL_CONTAMINATION_REVIEW
+claim_boundary: >-
+  Reference-bound research grading only. Thresholds were selected from
+  train-only synthetic dirt/frost observations and are not operational sensor
+  health or railway-safety thresholds. Camera–LiDAR matching is reported as a
+  diagnostic but does not change the grade until it is separately calibrated.
+
+classifier:
+  comparison_width_px: 640
+  canny_low: 80
+  canny_high: 160
+  edge_tolerance_radius_px: 2
+  minimum_reference_edge_pixels: 100
+  luma_difference_scale: 0.5
+  weights:
+    reference_edge_retention: 0.35
+    pixel_similarity: 0.25
+    contrast_preservation: 0.15
+    blur_preservation: 0.15
+    luma_similarity: 0.10
+  # Derived from train-only synthetic pairs. In the frozen pilot, moderate
+  # dirt/frost occupied the PARTIAL band and sampled severe dirt/frost stayed
+  # below 0.967. These are draft research boundaries, not field thresholds.
+  clean_score_min: 0.990
+  partial_score_min: 0.967
+  eligible_physical_states:
+    - RISK_CANDIDATE
+    - LOW_PROFILE_CHANGE_CANDIDATE

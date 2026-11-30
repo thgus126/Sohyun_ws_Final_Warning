@@ -1,0 +1,22 @@
+schema_version: 1
+stage: train
+architecture_revision: v1
+base_config: configs/project.yaml
+inputs:
+  train_cache_index: outputs/degradation_train_v1/index.jsonl
+  validation_cache_index: outputs/annotations_val_v1/cache/index.jsonl
+  train_geometry_labels: outputs/geometry_labels_train_v1/object_labels.jsonl
+  validation_geometry_labels: outputs/geometry_labels_val_v1/object_labels.jsonl
+  geometry_receipt: outputs/geometry_approval_v1.json
+  gpu_gate: outputs/gpu3_gate_pre_training_v1/manifest.json
+split_policy:
+  train_sequences_only: true
+  validation_sequences_only: true
+  test_payload_access: forbidden
+selection:
+  checkpoint: validation_only
+  alarm_threshold: validation_only
+  maximum_architecture_revisions: 3
+outputs:
+  keep_checkpoints: [best.pt, last.pt]
+claim_status: BLOCKED_UNTIL_HUMAN_GEOMETRY_APPROVAL

@@ -1,0 +1,77 @@
+schema_version: 1
+sequence: "0807_1"
+camera: "front_l"
+lidar: "ouster2"
+global_seed: 807001
+
+temporal:
+  fixed_mask_per_sequence: true
+  temporal_jitter: false
+  max_translation_px: 2
+  max_opacity_change: 0.02
+  max_blur_sigma_change: 0.2
+
+rail_target:
+  trace_submission: "outputs/calibration/front_l_os2_rail_head_trace_review_v10/front_l_os2_rail_trace_submission.json"
+  trace_sequence: "0807_1"
+  trace_sync_frame: "000166"
+  corridor_dilation_px: 90
+  placement_bias: 2.5
+  note: "Fixed image-space rail-corridor prior; no per-frame object GT is used."
+
+mask:
+  coverage_threshold: 0.02
+  low_frequency_grid_wh: [40, 32]
+  gaussian_edge_sigma_px: 18.0
+  brush_strokes: true
+
+preview:
+  frame_count: 12
+  preview_fps: 10.0
+  fps_claim: "CONFIGURED_PREVIEW_ONLY_NOT_SENSOR_FPS"
+  video_size_wh: [960, 768]
+  video_codec: "mp4v"
+
+conditions:
+  dirt_moderate:
+    type: dirt
+    severity: moderate
+    coverage_range: [0.15, 0.30]
+    opacity_range: [0.55, 0.75]
+    blur_sigma: 2.5
+    blob_count: 12
+  dirt_severe:
+    type: dirt
+    severity: severe
+    coverage_range: [0.35, 0.55]
+    opacity_range: [0.80, 0.98]
+    blur_sigma: 4.0
+    blob_count: 22
+  smudge_moderate:
+    type: smudge
+    severity: moderate
+    coverage_range: [0.15, 0.30]
+    opacity_range: [0.38, 0.58]
+    blur_sigma: 10.0
+    blob_count: 10
+  smudge_severe:
+    type: smudge
+    severity: severe
+    coverage_range: [0.35, 0.55]
+    opacity_range: [0.62, 0.82]
+    blur_sigma: 20.0
+    blob_count: 18
+  frost_moderate:
+    type: frost
+    severity: moderate
+    coverage_range: [0.15, 0.30]
+    opacity_range: [0.35, 0.55]
+    blur_sigma: 8.0
+    blob_count: 12
+  frost_severe:
+    type: frost
+    severity: severe
+    coverage_range: [0.35, 0.55]
+    opacity_range: [0.58, 0.78]
+    blur_sigma: 15.0
+    blob_count: 22

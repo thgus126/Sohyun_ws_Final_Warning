@@ -1,0 +1,70 @@
+schema_version: 1
+sequences:
+  - "0807_1"
+  - "0807_2"
+  - "0807_3"
+  - "0807_4"
+  - "0807_5"
+  - "0807_6"
+  - "0807_7"
+  - "0807_8"
+  - "0807_9"
+  - "0807_10"
+  - "0807_11"
+  - "0807_12"
+  - "0807_13"
+  - "0807_14"
+  - "0807_15"
+  - "0807_16"
+camera: "front_l"
+lidar: "ouster2"
+global_seed: 807116001
+
+temporal:
+  fixed_mask_per_sequence: true
+  temporal_jitter: false
+  cross_sequence_policy: "DETERMINISTIC_SEQUENCE_NAMESPACED_MASK"
+
+split_policy:
+  preserve_frozen_membership: true
+  train_outputs_for_train_only: true
+  validation_outputs_for_validation_only: true
+  test_outputs_for_test_only: true
+  test_use: "AUGMENTED_EVALUATION_ONLY_NEVER_TRAIN_OR_THRESHOLD_SELECTION"
+
+rail_target:
+  trace_submission: "outputs/calibration/front_l_os2_rail_head_trace_review_v10/front_l_os2_rail_trace_submission.json"
+  trace_sequence: "0807_1"
+  trace_sync_frame: "000166"
+  corridor_dilation_px: 90
+  placement_bias: 2.5
+  note: "Common fixed-camera image-space rail corridor; placement prior only."
+
+mask:
+  coverage_threshold: 0.02
+  low_frequency_grid_wh: [40, 32]
+  gaussian_edge_sigma_px: 18.0
+  brush_strokes: true
+
+preview:
+  frame_count_per_sequence: 3
+  preview_fps: 10.0
+  fps_claim: "CONFIGURED_PREVIEW_ONLY_NOT_SENSOR_FPS"
+  video_size_wh: [960, 768]
+  video_codec: "mp4v"
+
+conditions:
+  dirt_severe:
+    type: dirt
+    severity: severe
+    coverage_range: [0.35, 0.55]
+    opacity_range: [0.80, 0.98]
+    blur_sigma: 4.0
+    blob_count: 22
+  frost_severe:
+    type: frost
+    severity: severe
+    coverage_range: [0.35, 0.55]
+    opacity_range: [0.58, 0.78]
+    blur_sigma: 15.0
+    blob_count: 22

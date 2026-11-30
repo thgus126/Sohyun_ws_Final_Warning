@@ -1,0 +1,18 @@
+schema_version: 1
+stage: final_test_inference_completed
+base_config: configs/project.yaml
+input_split: test
+test_sequences: [0807_5, 0807_14, 0807_15]
+mandatory_untrained_sequence: 0807_15
+frozen_model_receipt: outputs/frozen_model_v1.json
+gpu_gate: outputs/gpu3_gate_pre_test_one_shot_v1/manifest.json
+output: outputs/inference_test_one_shot_v1
+one_shot_registry: outputs/frozen_model_v1.test_execution_registry.json
+frame_count: 631
+rgb_plus_lidar_payload_access_count: 1262
+deleted_proposal_count: 0
+formal_metric_status: NOT_EVALUABLE_PENDING_HUMAN_REVIEW
+required_before_formal_metrics:
+  complete_user_reviewed_test_reference: true
+  hash_bound_reference_manifest: true
+reuse_for_tuning_or_retraining: forbidden

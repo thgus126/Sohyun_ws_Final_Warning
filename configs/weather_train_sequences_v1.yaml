@@ -1,0 +1,44 @@
+schema_version: 1
+dataset_id: weather_train_sequences_v1
+sequence_policy: ALL_PROJECT_TRAIN_SEQUENCES
+expected_sequences: ["0807_1", "0807_2", "0807_3", "0807_4", "0807_7", "0807_8", "0807_9", "0807_11", "0807_13", "0807_16"]
+expected_total_frames: 2947
+required_split: train
+camera: front_l
+lidar: ouster2
+global_seed: 807202611
+frame_count: ALL_SYNCHRONIZED_TRAIN_FRAMES
+selection: COMPLETE_FROZEN_TRAIN_SPLIT
+conditions: [rain_heavy, snow_heavy]
+preview_frame_count_per_sequence: 5
+video: {fps: 10.0, fps_claim: CONFIGURED_REVIEW_RATE_NOT_SENSOR_FPS, size_wh: [960, 768], codec: mp4v}
+rain_heavy:
+  haze_alpha: 0.14
+  haze_colour_rgb: [150, 164, 176]
+  background_blur_sigma_px: 0.8
+  streak_count: 540
+  fall_speed_px_per_frame_range: [16.0, 34.0]
+  streak_length_px_range: [18.0, 52.0]
+  maximum_streak_thickness_px: 2
+  slant_px_per_length: 0.18
+  streak_blur_sigma_px: 0.7
+  streak_opacity: 0.42
+  streak_colour_rgb: [205, 220, 232]
+  window_droplet_count: 54
+  droplet_radius_px_range: [6.0, 28.0]
+  droplet_edge_sigma_px: 3.0
+  droplet_opacity: 0.38
+  droplet_blur_sigma_px: 7.0
+snow_heavy:
+  haze_alpha: 0.17
+  haze_colour_rgb: [220, 226, 232]
+  background_blur_sigma_px: 1.0
+  flake_count: 470
+  fall_speed_px_per_frame_range: [2.0, 10.0]
+  flake_radius_px_range: [1.0, 9.0]
+  horizontal_drift_px: 22.0
+  drift_frequency: 0.11
+  far_flake_blur_sigma_px: 1.1
+  near_flake_blur_sigma_px: 2.0
+  flake_opacity: 0.82
+  flake_colour_rgb: [245, 248, 250]

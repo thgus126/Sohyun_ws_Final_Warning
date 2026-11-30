@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "edge_comm.v1.schema.json",
+  "title": "Railway perception communication/MEC event",
+  "type": "object",
+  "required": ["schema", "message_type", "message_id", "correlation_id", "identity", "time"],
+  "properties": {
+    "schema": {"const": "edge_comm.v1"},
+    "message_type": {
+      "enum": ["PERCEPTION_PAYLOAD", "NETWORK_STATE", "POLICY_DECISION", "NETWORK_RESULT", "MEC_RESULT"]
+    },
+    "message_id": {"type": "string", "minLength": 1},
+    "correlation_id": {"type": "string", "minLength": 1},
+    "identity": {
+      "type": "object",
+      "required": ["run_id", "scene_id", "frame_id"],
+      "properties": {
+        "run_id": {"type": "string", "minLength": 1},
+        "scene_id": {"type": "string", "minLength": 1},
+        "frame_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "time": {
+      "type": "object",
+      "required": ["t_obs_ms", "t_ready_ms", "time_basis"],
+      "properties": {
+        "t_obs_ms": {"type": "number"},
+        "t_ready_ms": {"type": "number"},
+        "time_basis": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

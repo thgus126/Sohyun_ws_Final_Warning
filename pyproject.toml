@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sohyun-final-warning"
+version = "0.1.0"
+description = "Camera-LiDAR availability-aware railway hazard research prototype"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=1.26",
+  "Pillow>=10",
+  "opencv-python-headless>=4.11",
+  "PyYAML>=6",
+  "scipy>=1.11",
+  "scikit-learn>=1.4",
+  "torch>=2.4",
+  "torchvision>=0.19",
+  "transformers==4.57.6",
+]
+
+[project.optional-dependencies]
+communication-ml = [
+  "lightgbm>=4.5,<5",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

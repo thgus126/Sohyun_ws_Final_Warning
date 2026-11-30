@@ -1,0 +1,75 @@
+schema_version: 1
+project_name: Sohyun_ws_Final_Warning
+seed: 20260916
+paths:
+  dataset_root: /media/ave/T71/sohyun_ws/Sohyun_Dataset
+  calibration: /media/ave/T71/sohyun_ws/sohyun_rail_warning/configs/sohyun_calib.yaml
+  sam3_repository: /media/ave/T71/sohyun_ws/sam3
+  sam3_checkpoint: /media/ave/T71/sohyun_ws/sam3/checkpoint/sam3.pt
+  siglip_model: /media/ave/T71/sohyun_ws/sohyun_rail_warning/third_party_models/google_siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed
+  output_root: /media/ave/T71/sohyun_ws/Sohyun_ws_Final_Warning/outputs
+sensors:
+  camera: front_l
+  lidar: ouster2
+  sync_dir: _time_sync_front_l_v1
+  allowed_point_layout: [x, y, z, intensity]
+split:
+  target_ratios: {train: 0.70, val: 0.15, test: 0.15}
+  mandatory_test_sequences: [0807_15]
+  # Exact metadata-only balance: train=2947, val=632, test=631 of 4210.
+  # Object/category balance is audited after AI-draft generation without moving
+  # any sequence; test membership is never optimized using model performance.
+  train_sequences: [0807_1, 0807_2, 0807_3, 0807_4, 0807_7, 0807_8, 0807_9, 0807_11, 0807_13, 0807_16]
+  val_sequences: [0807_6, 0807_10, 0807_12]
+  test_sequences: [0807_5, 0807_14, 0807_15]
+  test_payload_access_before_freeze: forbidden
+classes: [PERSON, CAR, UNKNOWN_OBSTACLE]
+prompts:
+  PERSON: [person, pedestrian]
+  CAR: [car, truck, work vehicle, motorcycle, bicycle]
+  UNKNOWN_OBSTACLE: [fallen object, debris, box, construction material, vegetation on railway track]
+annotation:
+  # Pair eligibility and loss confidence are intentionally separate. A pair is
+  # retained after the geometric association gate; the confidence product is
+  # preserved as its (possibly small) training weight.
+  min_association_points: 1
+  min_association_score: 0.08
+  minimum_loss_weight: 0.01
+geometry:
+  x_range_m: [0.5, 50.0]
+  y_range_m: [-12.0, 12.0]
+  z_range_m: [-3.0, 4.0]
+  pillar_size_m: [0.4, 0.4]
+  proposal_dbscan_eps_m: 0.45
+  proposal_dbscan_min_samples: 4
+  min_proposal_points: 4
+  ground_cell_m: 0.5
+  ground_clearance_m: 0.22
+model:
+  canonical_dim: 256
+  lidar_token_dim: 256
+  camera_token_dim: 768
+  casap_heads: 8
+  dropout: 0.1
+  availability_hard_threshold: 0.15
+training:
+  batch_size: 16
+  epochs: 40
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  amp: true
+  max_architecture_revisions: 3
+  validation_targets:
+    alarm_f1: 0.90
+    joint_object_location_success_at_1m: 0.80
+gpu:
+  physical_index: 3
+  expected_uuid: GPU-3ca1bb77-0836-c1a1-7a98-ccf48dcb31e2
+  minimum_free_memory_mib: 20000
+  minimum_workspace_free_gib: 120
+  max_wall_time_hours: 24
+claim_boundary:
+  research_only: true
+  operational_alert_authorized: false
+  formal_test_metrics_require_human_gt: true
+  surveyed_geometry_required_for_safety_claim: true

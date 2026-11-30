@@ -1,0 +1,43 @@
+schema: rail_surface_cross_section_config.v1
+purpose: >-
+  Revisit the exact-raw points selected by seeded_static_joint_rail_tracking_v3
+  with a persistent lateral-height cross section. Separate actually observed
+  rail surfaces from diagnostic top candidates without changing any source
+  point, calibration, canonical geometry, or risk zone.
+
+cross_section:
+  lateral_half_width_m: 0.18
+  height_below_m: 0.14
+  height_above_m: 0.24
+  lateral_bin_m: 0.015
+  height_bin_m: 0.010
+  minimum_cell_observations: 8
+  minimum_cell_fraction: 0.005
+
+classification:
+  top_band_m: 0.025
+  selected_top_tolerance_m: 0.030
+  minimum_vertical_extent_for_side_m: 0.045
+  minimum_component_cells: 3
+  maximum_anchor_distance_m: 0.055
+
+interpretation:
+  TOP_CANDIDATE: >-
+    The v3 selected return lies within the configured tolerance of the top of
+    its connected persistent cross-section component. It is not survey proof.
+  SIDE_RETURN: >-
+    A connected persistent surface continues above the unchanged v3 selected
+    return by more than the configured tolerance.
+  AMBIGUOUS: >-
+    Persistent support exists, but the sampled surface is too small or too far
+    from the v3 return to resolve top versus side.
+  UNKNOWN: No persistent connected surface could be bound to the v3 return.
+
+claim_boundary:
+  exact_raw_points_moved: false
+  rail_profile_assumed: false
+  calibration_modified: false
+  canonical_geometry_modified: false
+  risk_zone_modified: false
+  surveyed_geometry: false
+  runtime_eligible: false

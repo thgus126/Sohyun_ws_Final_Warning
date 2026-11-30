@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "artifact_type": "resumed_annotation_access_reconciliation",
+  "status": "PASS_TOTAL_ACCESS_RECONCILED_FROM_EXACT_FRAME_INVENTORY",
+  "published_frame_count": 2947,
+  "required_payload_reads_per_frame": 2,
+  "total_payload_reads_across_initial_and_resumed_processes": 5894,
+  "final_process_manifest_payload_reads": 4718,
+  "pre_resume_payload_reads": 1176,
+  "pre_resume_completed_frames": 588,
+  "test_payload_access_count": 0,
+  "other_camera_access_count": 0,
+  "radar_access_count": 0,
+  "explanation": "The publisher manifest records the final resume process log. Exactly 588 already-complete frame/receipt pairs were skipped without rereading payloads; this receipt reconciles total reads without modifying the immutable publication."
+}

@@ -1,0 +1,71 @@
+schema: edge_comm.v1
+status: DRAFT_COMMUNICATION_RESEARCH_CONFIGURATION
+claim_boundary: >-
+  Communication/MEC simulation assumptions only. Deadlines, workloads, and
+  quality settings are not railway safety requirements or measured LTE-R SLA.
+
+fixed_settings:
+  mec_task: SECONDARY_VERIFICATION
+  geometry_usage: SOURCE_DIAGNOSTIC_PRIORITY_ONLY
+  alarm_metadata: MANDATORY_TRANSMISSION
+  policy_scope: APPLICATION_PAYLOAD_SELECTION
+  offload_targets: [LOCAL, MEC]
+  ns3_interface: OFFLINE_JSONL_WITH_CSV_BRIDGE
+
+payloads:
+  P0_ALERT_SUMMARY:
+    deadline_ms: 100.0
+    ttl_ms: 500.0
+  P1_OBJECT_METADATA:
+    deadline_ms: 300.0
+    ttl_ms: 1000.0
+  P2_RGB_EVIDENCE:
+    deadline_ms: 1000.0
+    ttl_ms: 3000.0
+    qualities:
+      LOW: {max_width: 640, jpeg_quality: 60}
+      MEDIUM: {max_width: 1280, jpeg_quality: 75}
+      HIGH: {source_lossless_reference: true}
+  P3_LIDAR_EVIDENCE:
+    deadline_ms: 1500.0
+    ttl_ms: 4000.0
+    source: ORIGINAL_OS2_FILE
+  P4_FULL_EVIDENCE:
+    deadline_ms: 2000.0
+    ttl_ms: 5000.0
+    components: [P0_ALERT_SUMMARY, P1_OBJECT_METADATA, P2_RGB_EVIDENCE_HIGH, P3_LIDAR_EVIDENCE]
+
+policy:
+  deterministic_baseline: true
+  p0_action: SEND
+  p1_action: SEND_LATEST
+  evidence_rule: HIGHEST_QUALITY_MEETING_DEADLINE
+  handover_evidence_action: HOLD
+  missing_network_state_evidence_action: HOLD
+
+mec:
+  task_type: SECONDARY_VERIFICATION
+  workload_unit: ABSTRACT_COMPUTE_UNIT
+  workload_base_units: 2000000.0
+  workload_units_per_input_byte: 20.0
+  local_service_units_per_ms: 500000.0
+  mec_service_units_per_ms: 2000000.0
+  initial_mec_queue_work_units: 0.0
+  response_size_bytes: 512
+  task_deadline_ms: 2000.0
+  values_status: DRAFT_EXPLICIT_SIMULATION_ASSUMPTIONS_NOT_MEASURED_HARDWARE
+
+ns3:
+  expected_version: "3.47"
+  configured_path: /home/ave/ns3/ns-allinone-3.47/ns-3.47
+  configured_command: ./ns3 run scratch/lte_railway_v1
+  access_status_at_implementation: PATH_NOT_PRESENT
+  radio: LTE_EPC
+  topology: TWO_ENB_ONE_MOVING_TRAIN_UE_ONE_REMOTE_HOST
+  direction_required_for_offload: UPLINK
+  current_baseline_direction: DOWNLINK
+  train_speed_kmh: 100.0
+  enb_distance_m: 1200.0
+  dl_earfcn: 9410
+  ul_earfcn: 27410
+  bandwidth_rb: 50

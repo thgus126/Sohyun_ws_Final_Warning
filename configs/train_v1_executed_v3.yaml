@@ -1,0 +1,27 @@
+schema_version: 1
+stage: train_completed
+architecture_revision: v1
+base_config: configs/project.yaml
+inputs:
+  train_cache_index: outputs/degradation_train_v1/index.jsonl
+  validation_cache_index: outputs/annotations_val_v1/cache/index.jsonl
+  train_geometry_labels: outputs/geometry_labels_train_v3/object_labels.jsonl
+  validation_geometry_labels: outputs/geometry_labels_val_v3/object_labels.jsonl
+  train_frame_labels: outputs/geometry_labels_train_v3/frame_labels.jsonl
+  validation_frame_labels: outputs/geometry_labels_val_v3/frame_labels.jsonl
+  geometry_receipt: outputs/geometry_approval_v1.json
+  static_background: outputs/static_background_train_v2.json
+  gpu_gate: outputs/gpu3_gate_pre_training_full_v1/manifest.json
+outputs:
+  training_manifest: outputs/training_v1/manifest.json
+  best_checkpoint: outputs/training_v1/best.pt
+  last_checkpoint: outputs/training_v1/last.pt
+  validation_metrics: outputs/training_v1/validation_metrics.json
+  result_package: outputs/results_validation_v1
+selection:
+  checkpoint: validation_only
+  alarm_threshold: validation_only
+  selected_epoch: 4
+  selected_alarm_threshold: 0.77
+test_payload_access_during_training: 0
+claim_status: PSEUDO_LABEL_DIAGNOSTIC_ONLY

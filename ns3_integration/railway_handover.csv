@@ -1,0 +1,3 @@
+time_s,event,imsi,rnti,source_or_current_cell,target_or_current_cell
+36.856001,START,1,1,1,2
+36.860214,END_OK,1,1,2,2

@@ -1,0 +1,11 @@
+schema_version: 1
+stage: validation
+base_config: configs/project.yaml
+input_split: val
+original_inputs_unchanged: true
+threshold_selection_allowed: true
+reported_metrics:
+  - alarm_f1
+  - joint_object_location_success_at_1m
+ground_truth_status: AI_DRAFT_DIAGNOSTIC_WITH_DETERMINISTIC_GEOMETRY_LABELS
+formal_performance_claim: false

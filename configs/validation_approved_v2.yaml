@@ -1,0 +1,13 @@
+schema_version: 1
+stage: validation
+base_config: configs/project.yaml
+split: val
+geometry_receipt: outputs/geometry_approval_v1.json
+static_background: outputs/static_background_train_v2.json
+frame_labels: outputs/geometry_labels_val_v3/frame_labels.jsonl
+object_labels: outputs/geometry_labels_val_v3/object_labels.jsonl
+checkpoint_selection_metric_names:
+  - alarm_f1
+  - joint_object_location_success_at_1m
+metric_status: PSEUDO_LABEL_DIAGNOSTIC_ONLY
+test_payload_access: forbidden

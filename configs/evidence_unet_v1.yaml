@@ -1,0 +1,85 @@
+schema_version: 1
+artifact_type: evidence_unet_training_and_runtime_config
+project_config: configs/project_t7_successor.yaml
+calibration:
+  file: outputs/calibration/front_l_os2_research_v1/front_l_os2_calibration_research_v1.yaml
+  approval_receipt: outputs/calibration/front_l_os2_research_v1/approval.json
+  required_status: USER_ACCEPTED_ROTATION_ONLY_RESEARCH_PROXY
+  runtime_scope: EVIDENCE_UNET_PROJECTION_ONLY
+  claim_boundary: NOT_SURVEYED_NOT_SAFETY_APPROVED
+data:
+  severe_occlusion_manifest: artifacts/occlusion_0807_1_16_severe_v1/manifest.csv
+  severe_occlusion_root: artifacts/occlusion_0807_1_16_severe_v1
+  frozen_roster: outputs/split_v2/roster.jsonl
+  conditions: [dirt_severe, frost_severe]
+  clean_reference_probability: 0.25
+  synthetic_mask_role: TRAINING_TARGET_NOT_DEFAULT_RUNTIME_INPUT
+  train_sequences: [0807_1, 0807_2, 0807_3, 0807_4, 0807_7, 0807_8, 0807_9, 0807_11, 0807_13, 0807_16]
+  val_sequences: [0807_6, 0807_10, 0807_12]
+  sealed_test_sequences: [0807_5, 0807_14, 0807_15]
+  test_derivative_exposure: PREEXISTING_PARENT_CONTAINS_TEST_DERIVATIVES_EXCLUDED_FROM_THIS_BRANCH
+  independent_test_status: NOT_INDEPENDENT_FOR_EVIDENCE_UNET_USE_FUTURE_SEQUENCE_EXCLUSIVE_SET
+raster:
+  output_size_wh: [640, 512]
+  channels: [camera_depth_log_normalized, intensity_log_normalized, os2_height_normalized, return_density_log_normalized, observed_return_validity]
+  maximum_depth_m: 80.0
+  intensity_reference: 255.0
+  maximum_abs_height_m: 4.0
+  density_reference_count: 16.0
+  minimum_camera_depth_m: 0.1
+  collision_policy: NEAREST_POSITIVE_CAMERA_DEPTH
+  validity_policy: EXACT_PROJECTED_RETURN_ONLY_NO_INTERPOLATION
+cache:
+  default_output: outputs/evidence_unet_cache_v1
+  minimum_free_gib_before: 120.0
+  minimum_free_gib_after: 100.0
+  evidence_target_dilation_radius_px: 1
+  frame_storage: NPZ_COMPRESSED_FLOAT16_LIDAR_AND_TOKENS
+  rgb_storage: LOSSLESS_RECTIFIED_RESIZED_PNG
+  include_splits: [train, val]
+  exclude_test_payloads: true
+model:
+  base_channels: 32
+  attention_heads: 8
+  dropout: 0.1
+  object_token_dim: 275
+  object_token_fields: [fused_token_256, selected_class_probability_3, raw_geometry_feature_10, deterministic_zone_one_hot_4, availability_2]
+  object_token_gradient_policy: DETACHED_BASE_PERCEPTION_FROZEN
+  spatial_reliability: true
+  clean_rgb_reconstruction: false
+  output_fields: [evidence_logits, camera_validity_logits, aleatoric_log_variance, rgb_reliability, lidar_reliability]
+authority:
+  observed_points: RAW_OS2_PROJECTED_RETURNS
+  object_position_extent: RAW_OS2_PROPOSAL_UNCHANGED
+  risk_zone: UNKNOWN_UNTIL_SEPARATE_METRIC_GEOMETRY_APPROVAL
+  unet_dense_output: MODEL_ESTIMATE_NOT_OBSERVATION
+training:
+  device: cuda:0
+  physical_gpu_index: 0
+  expected_gpu_uuid: GPU-e313b106-ce0e-27b6-82ed-3844cf9c41ec
+  amp: true
+  batch_size: 4
+  epochs: 12
+  num_workers: 4
+  seed: 20260921
+  learning_rate: 0.0002
+  weight_decay: 0.0001
+  gradient_clip_norm: 1.0
+  camera_dropout_probability: 0.15
+  lidar_dropout_probability: 0.10
+  early_stopping_patience: 3
+  maximum_wall_time_hours: 23.5
+  checkpoint_selection: MINIMUM_VALIDATION_TOTAL_LOSS
+  base_perception_trainable: false
+  test_payload_access_current_training_run: forbidden
+uncertainty:
+  aleatoric: learned_log_variance
+  aleatoric_log_variance_range: [-8.0, 8.0]
+  epistemic: MC_DROPOUT_ONLY
+  epistemic_minimum_passes: 2
+runtime:
+  branch_mode: APPEND_ONLY_SIDECAR
+  may_modify_warning: false
+  may_modify_raw_geometry: false
+  may_modify_zone_decision: false
+  evidence_generation_blocks_p0_p1: false

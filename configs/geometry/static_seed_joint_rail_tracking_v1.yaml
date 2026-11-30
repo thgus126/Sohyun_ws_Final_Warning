@@ -1,0 +1,50 @@
+schema: static_seed_joint_rail_tracking_config.v1
+purpose: >-
+  Build a fixed-OS2 train-only static elevation-persistence map and extend the
+  human-approved short exact-raw rail seed as a jointly tracked pair. This is
+  diagnostic only and cannot modify canonical geometry or risk zones.
+
+sequence_partition:
+  static_reference_train_sequences: [0807_1, 0807_2, 0807_3, 0807_4, 0807_7, 0807_8, 0807_9, 0807_11]
+  train_sequence_holdout: [0807_13, 0807_16]
+  post_freeze_validation_sequences: [0807_6, 0807_10, 0807_12]
+  forbidden_sequences: [0807_5, 0807_14, 0807_15]
+
+grid:
+  station_m: 0.25
+  lateral_cell_m: 0.05
+  seed_lateral_margin_m: 0.80
+
+elevated_cell:
+  z_min_m: -3.0
+  z_max_m: 4.0
+  local_ground_window_m: 1.10
+  local_ground_percentile: 20.0
+  min_relief_m: 0.025
+  max_relief_m: 0.22
+  max_cell_vertical_span_m: 0.30
+
+joint_tracking:
+  minimum_cell_observations: 8
+  minimum_cell_fraction: 0.005
+  lateral_smoothing_cells: 1.0
+  station_smoothing_cells: 0.75
+  peak_suppression_m: 0.15
+  maximum_peaks_per_station: 14
+  gauge_min_m: 1.10
+  gauge_max_m: 1.75
+  maximum_station_gap: 10
+  maximum_lateral_slope: 0.60
+  maximum_centerline_slope: 0.25
+  maximum_gauge_change_per_m: 0.80
+  maximum_pair_height_difference_m: 0.12
+  maximum_height_slope: 0.35
+  seed_anchor_max_error_m: 0.30
+  validation_search_half_width_m: 0.20
+
+claim_boundary:
+  canonical_geometry_modified: false
+  calibration_modified: false
+  risk_zone_modified: false
+  surveyed_geometry: false
+  runtime_eligible: false

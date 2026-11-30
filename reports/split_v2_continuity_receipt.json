@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "artifact_type": "split_config_successor_continuity_receipt",
+  "status": "PASS_IDENTICAL_ROSTER_NO_SPLIT_RESELECTION",
+  "predecessor": "outputs/split_v1",
+  "successor": "outputs/split_v2",
+  "predecessor_roster_sha256": "dac4267bdacf62df3fb1f6fc65ccfeb50c289547c6aa1645b424dab2cf8d0a33",
+  "successor_roster_sha256": "dac4267bdacf62df3fb1f6fc65ccfeb50c289547c6aa1645b424dab2cf8d0a33",
+  "membership_changed": false,
+  "payload_access_count": 0,
+  "reason": "project.yaml gained annotation association/weight gates after the initial metadata-only split publication; no sequence or row changed",
+  "successor_project_config_sha256": "ec4e6af3bd837f115f72c934eb7400c39daa0ecdfc116e2fe577e8c9b0232ff5"
+}

@@ -1,0 +1,44 @@
+schema: p1_ns3_experiment.v4
+status: RESEARCH_EXPERIMENT_CONFIGURATION
+claim_boundary: >-
+  ns-3 application transport and same-host processing research only. This is
+  not measured LTE-R, remote MEC, perception accuracy, or railway safety performance.
+
+dataset_label: dev20_0807_10
+conditions: [RAW, GZIP_FULL, GZIP_CORE_DETAIL]
+schedule_files:
+  RAW: inputs/p1_raw_schedule_v3.csv
+  GZIP_FULL: inputs/p1_gzip_full_schedule_v3.csv
+  GZIP_CORE_DETAIL: inputs/p1_gzip_core_detail_schedule_v3.csv
+
+rng_seed: 12345
+baseline_seed_runs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+handover_runs: [1, 2, 3]
+load_pacing_runs: [1, 2, 3]
+core_policy_runs: [1, 2, 3]
+
+trace_time_offset_sec: 35.0
+sim_time_sec: 70.0
+baseline_telemetry_ms: 5.0
+handover_telemetry_ms: 1.0
+stress_telemetry_ms: 5.0
+rolling_window_ms: 500.0
+baseline_pacing_ms: 1.0
+load_factors: [1.0, 2.0, 5.0]
+pacing_ms: [0.5, 1.0, 2.0, 5.0]
+core_policy_load_factors: [2.0, 5.0]
+core_policy_pacing_ms: [1.0, 5.0]
+detail_delay_ms: [0.0, 100.0, 500.0]
+
+offload:
+  modes: [LOCAL_ONLY, MEC_ONLY, ADAPTIVE]
+  processing_percentile: p95_ms
+  response_size_bytes: 512
+  task_deadline_ms: 2000.0
+  remote_mec_measurement_required_for_formal_claim: true
+
+heldout:
+  development_sequence: 0807_10
+  recommended_sequence: 0807_12
+  source_split: val
+  test_sequences_forbidden_during_tuning: [0807_5, 0807_14, 0807_15]

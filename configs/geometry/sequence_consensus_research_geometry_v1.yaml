@@ -1,0 +1,35 @@
+schema: sequence_consensus_research_geometry_config.v1
+purpose: >-
+  Confirm a bounded, research-only track geometry from independent fixed-LiDAR
+  sequence detections. The result is not surveyed or operational geometry.
+
+sequence_partition:
+  independent_reference_train_sequences: [0807_1, 0807_2, 0807_3, 0807_4, 0807_7, 0807_8, 0807_9, 0807_11]
+  untouched_train_reproduction_sequences: [0807_13, 0807_16]
+  forbidden_test_sequences: [0807_5, 0807_14, 0807_15]
+
+consensus:
+  minimum_sequence_support: 6
+  inlier_half_width_m: 0.15
+  maximum_gauge_mad_m: 0.10
+  maximum_interpolation_gap_stations: 2
+  minimum_confirmed_segment_m: 5.0
+  maximum_reproduction_p95_m: 0.20
+  minimum_holdout_pair_coverage: 0.70
+
+risk_zone_policy:
+  core_margin_outside_track_m: 1.0
+  caution_margin_outside_track_m: 2.0
+  source: outputs/geometry/research_bounded_risk_zones_v2/zone_definition.json
+  rule: >-
+    Margins are the already declared research policy. They are not learned or
+    re-estimated. Conservative boundaries add measured geometry uncertainty.
+
+claim_boundary:
+  confirmation_level: CONFIRMED_WITHIN_CURRENT_DATASET_RESEARCH_ONLY
+  surveyed: false
+  operational: false
+  canonical_geometry_modified: false
+  calibration_modified: false
+  existing_risk_zone_modified: false
+  outside_supported_interval: GEOMETRY_UNKNOWN

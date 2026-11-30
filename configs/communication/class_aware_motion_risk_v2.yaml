@@ -1,0 +1,28 @@
+schema: class_aware_motion_risk.v2
+status: DRAFT_RESEARCH_ONLY
+claim_boundary: >-
+  Downstream constant-velocity diagnostic only. This configuration does not
+  modify perception, tracking, calibration, source zone decisions, canonical
+  geometry, or operational warnings.
+policy:
+  prediction_horizons_s: [0.5, 1.0, 2.0]
+  maximum_motion_fit_rmse_m: 0.35
+  class_policies:
+    PERSON:
+      stationary_speed_mps: 0.20
+      predicted_core_min_points: 2
+      predicted_core_min_fraction: 0.01
+      caution_behavior: RETAIN_BECAUSE_INTENT_UNKNOWN
+      core_behavior: RETAIN_UNTIL_OBSERVED_CLEAR
+    CAR:
+      stationary_speed_mps: 0.50
+      predicted_core_min_points: 5
+      predicted_core_min_fraction: 0.02
+      caution_behavior: SUPPRESS_ONLY_IF_ALL_PREDICTIONS_AVOID_CORE
+      core_behavior: RETAIN_UNTIL_OBSERVED_CLEAR
+    UNKNOWN_OBSTACLE:
+      stationary_speed_mps: 0.15
+      predicted_core_min_points: 2
+      predicted_core_min_fraction: 0.01
+      caution_behavior: RETAIN_CONSERVATIVELY
+      core_behavior: RETAIN_UNTIL_OBSERVED_CLEAR

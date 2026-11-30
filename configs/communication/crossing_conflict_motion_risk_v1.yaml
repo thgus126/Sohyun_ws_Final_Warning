@@ -1,0 +1,18 @@
+schema: crossing_conflict_motion_risk.v1
+status: DRAFT_RESEARCH_ONLY
+claim_boundary: >-
+  Downstream diagnostic only. It does not modify perception, tracking,
+  dataset-bounded LiDAR geometry, canonical geometry, or operational alarms.
+policy:
+  prediction_horizons_s: [0.5, 1.0, 2.0]
+  maximum_motion_fit_rmse_m: 0.35
+  minimum_motion_observations: 3
+  barrier_state_source: EXTERNAL_TELEMETRY_OR_HUMAN_ANNOTATION_ONLY
+  missing_barrier_state: UNKNOWN
+  class_policies:
+    PERSON:
+      stationary_speed_mps: 0.20
+    CAR:
+      stationary_speed_mps: 0.50
+    UNKNOWN_OBSTACLE:
+      stationary_speed_mps: 0.15

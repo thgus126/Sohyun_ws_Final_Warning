@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+dist/
+
+# Dataset
+data/
+datasets/
+*.npy
+*.npz
+
+# Raw images/video
+*.mp4
+*.avi
+
+# Models
+models/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.pkl
+*.joblib
+
+# Generated outputs
+outputs/
+artifacts/
+runs/
+logs/
+
+# Interrupted/temporary generation
+*.incomplete
+*.tmp
+*.part
+
+# ns-3 generated output
+build/
+cmake-cache/
+*.pcap
+*.tr
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

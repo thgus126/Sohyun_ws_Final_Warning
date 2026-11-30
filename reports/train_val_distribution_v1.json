@@ -1,0 +1,69 @@
+{
+  "artifact_type": "post_label_train_validation_distribution_audit",
+  "claim_boundary": "AI-draft distribution audit only; classes are not ground truth.",
+  "hazard_balance_status": "PENDING_APPROVED_GEOMETRY",
+  "logical_sha256": "48c9e0c0ffaca7881cbefbe74e95de3e27d414e34be0f1b0dd067dafb5843313",
+  "schema_version": 1,
+  "split_mutation_allowed": false,
+  "status": "PASS_DIAGNOSTIC_DISTRIBUTION_AUDIT_SPLIT_UNCHANGED",
+  "test_distribution_status": "SEALED_NOT_ACCESSED_UNTIL_FINAL_MODEL_FREEZE",
+  "train": {
+    "camera_ai_object_class_counts": {
+      "CAR": 1310,
+      "PERSON": 3787,
+      "UNKNOWN_OBSTACLE": 20318
+    },
+    "camera_no_detection_frame_count": 38,
+    "frame_count": 2947,
+    "matched_training_pair_class_counts": {
+      "CAR": 1040,
+      "PERSON": 3530,
+      "UNKNOWN_OBSTACLE": 5913
+    },
+    "matched_training_pair_count": 10483,
+    "matched_training_pair_distance_counts": {
+      "far_30m_plus": 295,
+      "mid_15_30m": 5919,
+      "near_0_15m": 4269
+    },
+    "sequence_frame_counts": {
+      "0807_1": 460,
+      "0807_11": 657,
+      "0807_13": 107,
+      "0807_16": 400,
+      "0807_2": 250,
+      "0807_3": 184,
+      "0807_4": 172,
+      "0807_7": 95,
+      "0807_8": 372,
+      "0807_9": 250
+    }
+  },
+  "train_annotations_sha256": "65ec0debf3e54acd4d5f4dc40011e03907759253d77cc880dd8b8228341c1b87",
+  "validation": {
+    "camera_ai_object_class_counts": {
+      "CAR": 473,
+      "PERSON": 1030,
+      "UNKNOWN_OBSTACLE": 4526
+    },
+    "camera_no_detection_frame_count": 0,
+    "frame_count": 632,
+    "matched_training_pair_class_counts": {
+      "CAR": 356,
+      "PERSON": 1001,
+      "UNKNOWN_OBSTACLE": 1272
+    },
+    "matched_training_pair_count": 2629,
+    "matched_training_pair_distance_counts": {
+      "far_30m_plus": 104,
+      "mid_15_30m": 1249,
+      "near_0_15m": 1276
+    },
+    "sequence_frame_counts": {
+      "0807_10": 323,
+      "0807_12": 127,
+      "0807_6": 182
+    }
+  },
+  "validation_annotations_sha256": "4aa9bb68ce91a9b7a2f4f5e749f85602346aca7a9cc492bf5c96f02f2fcd4c9f"
+}

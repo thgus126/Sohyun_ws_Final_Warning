@@ -1,0 +1,119 @@
+schema: evidence_policy.v2
+status: DRAFT_RESEARCH_POLICY_NOT_TRAINED
+claim_boundary: >-
+  Research interface and model configuration only. Quantiles are statistical
+  delivery predictions, not LTE-R guarantees or railway safety deadlines.
+
+decision_unit: HAZARD_EVENT
+decision_triggers:
+  - EVENT_STARTED
+  - HAZARD_STATE_CHANGED
+  - CAMERA_STATE_CHANGED
+  - CHANNEL_STATE_CHANGED
+  - DEADLINE_BUCKET_CHANGED
+
+evidence:
+  E0:
+    description: ALARM_AND_CORE_INFORMATION
+    nominal_bytes: 5120
+    selection: FIXED_MANDATORY
+    bearer: PRIORITY
+    ppo_action: false
+  E1:
+    description: OBJECT_INFORMATION_PLUS_ROI_PILLAR_BEV
+    representation_schema: e1_roi_pillar_bev.v1
+    coordinate_frame: TRACK_XY_METRES_Z_TRACK_METRES
+    roi_rule: RISK_ZONE_PLUS_APPROACH_MARGIN
+    runtime_geometry_gate: APPROVED_METRIC_TRACK_GEOMETRY_REQUIRED
+    encoding: SPARSE_ZSTD
+    default_cell_size_m: 0.05
+    supported_cell_size_m: [0.05, 0.10]
+    maximum_axis_quantization_error_rule: CELL_SIZE_DIVIDED_BY_TWO
+    pillar_fields:
+      - min_height_mm
+      - max_height_mm
+      - point_count
+      - protected_object_point_count
+      - mean_intensity
+      - max_intensity
+      - core_approach_flags
+    object_information:
+      - object_id
+      - class_and_classification_path
+      - center_extent_range
+      - raw_support_point_count
+      - core_approach_intersection
+    background_removal: TRAIN_ONLY_STATIC_MAP_UNPROTECTED_CONTEXT_ONLY
+    weather_filter: DROR_LIOR_TEMPORAL_PERSISTENCE_UNPROTECTED_CONTEXT_ONLY
+    weather_filter_threshold_authority: EXPLICIT_EXPERIMENT_CONFIG_REQUIRED
+    protected_object_support_policy: NEVER_DELETE_INSIDE_ROI
+    protected_support_sources:
+      - STANDARD_CLASS_AGNOSTIC_PROPOSAL_RAW_INDICES
+      - LOW_PROFILE_PROPOSAL_RAW_INDICES_WHEN_BRANCH_ENABLED
+    protected_point_preservation_target: 1.0
+    lossless: false
+    optional_exact_raw_layer: e1_exact_roi_foreground.v1
+    size_authority: MEASURED_ACTUAL_BYTES
+    preliminary_expected_byte_range_not_a_gate: [5120, 40960]
+    measured_diagnostic:
+      artifact: outputs/evidence_value/e1_roi_pillar_pilot36_v1/manifest.json
+      frame_count: 36
+      bytes_min: 8740
+      bytes_median: 17726
+      bytes_p95: 19085
+      bytes_max: 20136
+      runtime_eligible: false
+    selection: MASKED_PPO
+    ppo_action: true
+  E2:
+    description: CURRENT_CAMERA_STILL
+    nominal_bytes: 62464
+    selection: MASKED_PPO
+    ppo_action: true
+    degraded_camera_value_multiplier: 0.0
+  E3:
+    description: TWO_SECOND_CAMERA_CLIP
+    nominal_bytes: 204800
+    selection: MASKED_PPO
+    ppo_action: true
+    prefix_dependency: E2
+  E4:
+    description: LIVE_CAMERA_STREAM
+    nominal_scale: MB
+    selection: BEST_EFFORT_SPARE_BANDWIDTH
+    ppo_action: false
+    value_model: false
+    evaluation_metric: STALL
+
+delivery_quantile_model:
+  implementation: LIGHTGBM
+  objective: quantile
+  target: delivery_latency_ms
+  quantiles: [0.5, 0.9, 0.95]
+  action_mask_quantile: 0.9
+  split_rule: SEQUENCE_EXCLUSIVE
+  quantile_crossing_repair: SORT_WITH_RAW_VALUES_RETAINED
+  parameters:
+    n_estimators: 300
+    learning_rate: 0.03
+    num_leaves: 31
+    min_child_samples: 20
+    random_state: 20261109
+
+masked_ppo:
+  implementation: PROJECT_TORCH_MASKED_ACTOR_CRITIC
+  action_ids:
+    - A0_E0_ONLY
+    - A1_E1
+    - A2_E2
+    - A3_E1_E2
+    - A4_E3
+    - A5_E1_E3
+  e0_in_action_space: false
+  e4_in_action_space: false
+  reward_definition: >-
+    verification_correct_and_completed_before_deadline; measured evidence
+    utility and closed-loop ns-3 outcomes are required before PPO training.
+  missing_model_fallback: A0_E0_ONLY
+  training_status: BLOCKED_PENDING_CLOSED_LOOP_ROLLOUT_AND_READER_UTILITY
+

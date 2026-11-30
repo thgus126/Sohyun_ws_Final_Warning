@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence_policy.v2.schema.json",
+  "title": "Event-level E0--E4 evidence catalog or decision",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["schema", "identity", "time", "trigger", "camera_state", "deadline", "channel", "evidence"],
+      "properties": {
+        "schema": {"const": "evidence_catalog.v2"},
+        "identity": {
+          "type": "object",
+          "required": ["run_id", "scene_id", "event_id"],
+          "properties": {
+            "run_id": {"type": "string", "minLength": 1},
+            "scene_id": {"type": "string", "minLength": 1},
+            "event_id": {"type": "string", "minLength": 1}
+          }
+        },
+        "camera_state": {
+          "type": "object",
+          "required": ["status", "source"],
+          "properties": {
+            "status": {"enum": ["CLEAN", "DEGRADED", "UNAVAILABLE", "UNKNOWN"]},
+            "source": {"type": "string"}
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["evidence_id", "status", "selection_role", "actual_bytes"],
+            "properties": {
+              "evidence_id": {"enum": ["E0", "E1", "E2", "E3", "E4"]},
+              "actual_bytes": {"type": ["integer", "null"], "minimum": 0}
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["schema", "identity", "fixed_rule", "learned_policy", "transmission_plan", "e4_stream"],
+      "properties": {
+        "schema": {"const": "evidence_decision.v2"},
+        "fixed_rule": {
+          "type": "object",
+          "required": ["evidence_id", "action", "excluded_from_ppo"],
+          "properties": {
+            "evidence_id": {"const": "E0"},
+            "action": {"const": "SEND_FIRST"},
+            "excluded_from_ppo": {"const": true}
+          }
+        }
+      }
+    }
+  ]
+}
+
