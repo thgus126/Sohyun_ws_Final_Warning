@@ -65,9 +65,10 @@ from final_warning.io_utils import (  # noqa: E402
 )
 from final_warning.lidar import class_agnostic_proposals  # noqa: E402
 from final_warning.temporal_tracking import apply_temporal_tracking  # noqa: E402
+from final_warning.teachers import decode_binary_mask_rle  # noqa: E402
 
 
-SCHEMA_ID = "e0_e4_crossing_behavior_bundle.v7"
+SCHEMA_ID = "e0_e4_crossing_behavior_bundle.v8"
 
 
 _BEHAVIOR_COLOURS_RGB: dict[str, tuple[int, int, int]] = {
@@ -119,6 +120,86 @@ def _load_scene_perception(path: Path, scene_id: str) -> list[dict[str, Any]]:
     return rows
 
 
+def _load_bound_sam3_masks(
+    path: Path,
+    *,
+    sequence: str,
+    sync_frame: str,
+    required_proposal_ids: list[str],
+    expected_shape_hw: tuple[int, int],
+) -> dict[str, dict[str, Any]]:
+    """Load frozen SAM3 masks matched to the displayed LiDAR proposals.
+
+    The proposal ID is the association key.  SAM3 class text is retained only
+    as provenance; it cannot replace the shared E0/E1/E2 class or geometry.
+    Missing and duplicate associations fail closed instead of silently falling
+    back to a projected LiDAR hull.
+    """
+
+    matches: list[dict[str, Any]] = []
+    with path.open("r", encoding="utf-8") as stream:
+        for line_number, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            try:
+                value = json.loads(
+                    line,
+                    parse_constant=lambda token: (_ for _ in ()).throw(
+                        ValueError(token)
+                    ),
+                )
+            except Exception as exc:
+                raise ValueError(
+                    f"invalid strict JSON at {path}:{line_number}"
+                ) from exc
+            if (
+                str(value.get("sequence")) == sequence
+                and str(value.get("sync_frame")) == sync_frame
+            ):
+                matches.append(value)
+    if len(matches) != 1:
+        raise ValueError(
+            "SAM3 annotation did not bind exactly one frame: "
+            f"{sequence}/{sync_frame} ({len(matches)} matches)"
+        )
+
+    by_proposal: dict[str, dict[str, Any]] = {}
+    required = set(required_proposal_ids)
+    for item in matches[0].get("objects", []):
+        proposal_id = item.get("proposal_id")
+        rle = item.get("sam3_mask_rle")
+        if proposal_id not in required or not isinstance(rle, dict):
+            continue
+        proposal_id = str(proposal_id)
+        if proposal_id in by_proposal:
+            raise ValueError(f"duplicate SAM3 mask association: {proposal_id}")
+        mask = decode_binary_mask_rle(rle)
+        if mask.shape != expected_shape_hw:
+            raise ValueError(
+                f"SAM3 mask shape mismatch for {proposal_id}: "
+                f"{mask.shape} != {expected_shape_hw}"
+            )
+        pixel_count = int(np.count_nonzero(mask))
+        if pixel_count <= 0:
+            raise ValueError(f"empty SAM3 mask: {proposal_id}")
+        by_proposal[proposal_id] = {
+            "mask": mask.astype(bool, copy=False),
+            "sam3_prompt": item.get("sam3_prompt"),
+            "sam3_score": item.get("sam3_score"),
+            "sam3_draft_class": item.get("class"),
+            "mask_pixel_count": pixel_count,
+            "association_point_count": item.get("association_point_count"),
+            "association_quality": item.get("association_quality"),
+        }
+    missing = required - set(by_proposal)
+    if missing:
+        raise RuntimeError(
+            "displayed objects have no frozen SAM3 mask association: "
+            f"{sorted(missing)}"
+        )
+    return by_proposal
+
+
 def _build_driver_decision(
     *,
     compact: dict[str, Any],
@@ -165,6 +246,9 @@ def _build_driver_decision(
             "image_lidar_alignment_status": (
                 "DRAFT_CALIBV2_PROJECTION_UNVERIFIED_FOR_METRIC_ACCURACY"
             ),
+            "e2_visual_association_status": (
+                "CACHED_SAM3_MASK_MATCHED_BY_LIDAR_PROPOSAL_ID"
+            ),
         })
     document = {
         "schema": "driver_evidence_decision.v1",
@@ -183,10 +267,12 @@ def _build_driver_decision(
         "spatial_contract": {
             "behavior_decision_authority": "SHARED_TRACK_AND_MOTION_DIAGNOSTIC",
             "e1_object_shape": "RAW_LIDAR_SUPPORT_SCHEMATIC_FOOTPRINT",
-            "e2_object_shape": "SAME_RAW_LIDAR_SUPPORT_PROJECTED_WITH_CALIBV2",
+            "e2_object_shape": "CACHED_SAM3_MASK_MATCHED_BY_LIDAR_PROPOSAL_ID",
+            "e2_shape_authority": "VISUALIZATION_ONLY_NOT_GEOMETRY_AUTHORITY",
             "camera_zone_overlay_role": "HUMAN_REFERENCE_NOT_SEPARATE_DECISION",
-            "unverified_alignment_rule": (
-                "DO_NOT_CHANGE_STATE_OR_FORCE_CAMERA_POLYGON_MEMBERSHIP"
+            "sam3_mask_rule": (
+                "MASK_ONLY_EMPHASIZES_THE_ASSOCIATED_OBJECT; DO_NOT_CHANGE_STATE, "
+                "CLASS, ZONE, OR_RAW_LIDAR_GEOMETRY"
             ),
         },
         "claim_boundary": (
@@ -205,9 +291,9 @@ def _render_consistent_e2(
     output_size_wh: tuple[int, int],
     crossing_polygon_xy: np.ndarray,
     driver_decision: dict[str, Any],
-    projected_uv_by_object_id: dict[str, np.ndarray],
+    sam3_by_object_id: dict[str, dict[str, Any]],
 ) -> tuple[bytes, dict[str, Any]]:
-    """Render E2 from the same object decision contract used by E0 and E1."""
+    """Render E2 with frozen SAM3 cutouts and the shared E0/E1 decision."""
 
     import cv2
 
@@ -225,29 +311,31 @@ def _render_consistent_e2(
     rendered: list[dict[str, Any]] = []
     for item in driver_decision["objects"]:
         object_id = str(item["object_id"])
-        uv = np.asarray(projected_uv_by_object_id.get(object_id), dtype=np.float64)
-        if uv.ndim != 2 or uv.shape[1] != 2:
-            raise ValueError(f"E2 projected support must be [N,2]: {object_id}")
-        visible = (
-            np.isfinite(uv).all(axis=1)
-            & (uv[:, 0] >= 0.0) & (uv[:, 0] < source_w)
-            & (uv[:, 1] >= 0.0) & (uv[:, 1] < source_h)
+        mask_info = sam3_by_object_id.get(object_id)
+        if mask_info is None:
+            raise RuntimeError(f"shared E2 object has no bound SAM3 mask: {object_id}")
+        mask = np.asarray(mask_info["mask"], dtype=bool)
+        if mask.shape != (source_h, source_w):
+            raise ValueError(f"E2 SAM3 mask shape mismatch: {object_id}")
+        mask_u8 = mask.astype(np.uint8) * 255
+        contours, _hierarchy = cv2.findContours(
+            mask_u8, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE,
         )
-        points = np.rint(uv[visible]).astype(np.int32)
-        if not len(points):
-            raise RuntimeError(f"shared E2 object has no visible projected support: {object_id}")
+        if not contours:
+            raise RuntimeError(f"shared E2 object has an empty SAM3 contour: {object_id}")
         colour = tuple(int(value) for value in item["display_colour_rgb"])
-        hull = cv2.convexHull(points) if len(points) >= 3 else points.reshape(-1, 1, 2)
-        fill = image.copy()
-        if len(hull) >= 3:
-            cv2.fillConvexPoly(fill, hull, colour, cv2.LINE_AA)
-            image = cv2.addWeighted(fill, 0.16, image, 0.84, 0.0)
-            cv2.polylines(image, [hull], True, colour, 7, cv2.LINE_AA)
-        else:
-            for point in points:
-                cv2.circle(image, tuple(point), 9, colour, -1, cv2.LINE_AA)
+        original_pixels = image[mask].astype(np.float32)
+        tint = np.asarray(colour, dtype=np.float32)
+        image[mask] = np.clip(
+            original_pixels * 0.72 + tint[None, :] * 0.28, 0, 255,
+        ).astype(np.uint8)
+        cv2.drawContours(image, contours, -1, (255, 255, 255), 10, cv2.LINE_AA)
+        cv2.drawContours(image, contours, -1, colour, 6, cv2.LINE_AA)
 
-        centre = np.rint(np.median(points, axis=0)).astype(np.int32)
+        ys, xs = np.nonzero(mask)
+        centre = np.asarray(
+            [int(np.median(xs)), int(np.median(ys))], dtype=np.int32,
+        )
         label = (
             f"#{int(item['rank'])} {item['class']} | "
             f"{item['behavior_state']}"
@@ -278,9 +366,15 @@ def _render_consistent_e2(
             "class": str(item["class"]),
             "behavior_state": str(item["behavior_state"]),
             "reason": reason,
-            "visible_projected_raw_support_point_count": int(len(points)),
-            "projected_hull_vertex_count": int(len(hull)),
-            "projection_status": str(item["image_lidar_alignment_status"]),
+            "proposal_id_used_for_association": object_id,
+            "sam3_mask_pixel_count": int(mask_info["mask_pixel_count"]),
+            "sam3_external_contour_count": int(len(contours)),
+            "sam3_prompt": mask_info["sam3_prompt"],
+            "sam3_score": mask_info["sam3_score"],
+            "sam3_draft_class_not_decision_authority": mask_info["sam3_draft_class"],
+            "association_point_count": mask_info["association_point_count"],
+            "association_quality": mask_info["association_quality"],
+            "visual_association_status": str(item["e2_visual_association_status"]),
         })
 
     aggregate = driver_decision["aggregate"]
@@ -295,7 +389,7 @@ def _render_consistent_e2(
     )
     cv2.putText(
         image,
-        "OBJECT OUTLINES = RAW LIDAR SUPPORT PROJECTED WITH UNVERIFIED CALIBV2",
+        "OBJECT CUTOUTS = FROZEN SAM3 MASKS MATCHED TO LIDAR PROPOSAL IDS",
         (28, 91), cv2.FONT_HERSHEY_SIMPLEX, 0.72, (200, 207, 215), 2,
         cv2.LINE_AA,
     )
@@ -307,20 +401,23 @@ def _render_consistent_e2(
     if not ok:
         raise RuntimeError("failed to encode consistent E2")
     audit = {
-        "schema": "e2_shared_driver_decision_render.v1",
+        "schema": "e2_sam3_cutout_shared_driver_decision_render.v2",
         "event_id": driver_decision["event_id"],
         "driver_decision_logical_sha256": driver_decision["logical_sha256"],
         "aggregate": aggregate,
         "objects": rendered,
         "camera_zone_overlay_role": "HUMAN_REFERENCE_NOT_SEPARATE_DECISION",
         "crossing_polygon_vertex_count": int(len(passage_points)),
-        "raw_lidar_support_projected": True,
-        "calibration_status": "EXISTING_CALIBV2_UNVERIFIED_FOR_METRIC_ACCURACY",
+        "raw_lidar_support_projected_for_object_outline": False,
+        "object_visual_shape_source": "FROZEN_SAM3_MASK_RLE",
+        "object_visual_association_key": "LIDAR_PROPOSAL_ID",
+        "calibration_required_for_object_outline": False,
         "source_size_wh": [source_w, source_h],
         "output_size_wh": list(output_size_wh),
         "claim_boundary": (
-            "The coloured object hulls are draft calibv2 projections of the same "
-            "raw LiDAR supports shown in E1; they are not camera ground-truth masks."
+            "The coloured cutouts are frozen SAM3 draft masks matched to existing "
+            "LiDAR proposal IDs. They are visualization-only, are not camera ground "
+            "truth, and do not change class, behavior, zone, or raw LiDAR geometry."
         ),
     }
     audit["logical_sha256"] = content_sha256(audit)
@@ -364,7 +461,7 @@ pre{{white-space:pre-wrap;max-height:520px;overflow:auto;background:#f4f6f8;padd
 <div class='card'><h2>빠른 요약</h2>{tracked_cards}<p>추적 물체 {compact['summary']['tracked_object_count']} · 최종 상태 {compact['alert']['state']}</p><p><small>E0와 E1은 동일한 crossing behavior state/reason을 사용합니다. 기존 zone·geometry·tracking 진단은 detail sidecar에 유지됩니다.</small></p></div>
 <div class='grid'><div class='card'><h2>E1 DRIVER — CROSSING-BEHAVIOR MAP</h2><p>DRIVER 화면은 class와 횡단 행동 상태를 우선합니다. RGB 없이 확립된 raw LiDAR 트랙만 표시하며, 이 화면은 미터 좌표 BEV가 아닌 판독용 schematic입니다.</p><img src='{_data_uri(e1_driver, 'image/png')}'><details><summary>거리와 상세정보가 유지된 OPERATOR / DEBUG 화면</summary><h3>OPERATOR</h3><img src='{_data_uri(e1_operator, 'image/png')}'><h3>DEBUG</h3><img src='{_data_uri(e1_debug, 'image/png')}'></details></div>
 <div class='card'><h2>위험구역 기준 확인</h2><p>파랑=두 레일 사이, 빨강=CORE 인접, 주황=CAUTION.</p><img src='{_data_uri(zone_reference, 'image/png')}'></div>
-<div class='card'><h2>E2 — 현재 사진 / 동일 판정</h2><p>E0·E1과 같은 객체 순위, class, behavior state, reason을 표시합니다. 객체 외곽은 raw LiDAR support의 calibv2 투영이며 카메라 GT mask가 아닙니다.</p><img src='{_data_uri(e2, 'image/jpeg')}'></div>
+<div class='card'><h2>E2 — 현재 사진 / SAM3 누끼 표시</h2><p>E0·E1과 같은 객체 순위, class, behavior state, reason을 표시합니다. 객체 모양은 기존 동결 SAM3 마스크를 LiDAR proposal ID로 결속한 시각화이며, LiDAR 투영 경계나 카메라 GT가 아닙니다.</p><img src='{_data_uri(e2, 'image/jpeg')}'></div>
 <div class='card'><h2>E0 compact</h2><pre>{compact_text}</pre></div></div>
 <div class='card'><h2>E3 · E4</h2><div class='grid'><div><h3>E3 2초 클립</h3><video controls preload='metadata' src='display/e3_review.mp4'></video></div><div><h3>E4 replay stream</h3><video controls preload='metadata' src='stream/E4/e4_review.mp4'></video></div></div></div>
 <div class='card'><h2>실측 evidence 크기</h2><table><tr><th>ID</th><th>상태</th><th>bytes</th><th>형식</th></tr>{rows}</table></div>
@@ -415,6 +512,14 @@ def main() -> None:
         default="outputs/communication/perception_v1_val632_zone_v2_source_v1/perception.jsonl",
     )
     parser.add_argument(
+        "--sam3-annotations",
+        default="outputs/annotations_val_v1/annotations.jsonl",
+        help=(
+            "Frozen AI-draft annotations containing SAM3 RLE masks. The displayed "
+            "mask must already be associated to each tracked LiDAR proposal ID."
+        ),
+    )
+    parser.add_argument(
         "--tracking-config",
         default="configs/communication/temporal_tracking_v1.yaml",
     )
@@ -434,6 +539,7 @@ def main() -> None:
         args.crossing_path_annotation
     ).resolve(strict=True)
     tracking_source = Path(args.tracking_source).resolve(strict=True)
+    sam3_annotations_path = Path(args.sam3_annotations).resolve(strict=True)
     tracking_config_path = Path(args.tracking_config).resolve(strict=True)
     motion_risk_config_path = Path(args.motion_risk_config).resolve(strict=True)
     supported_geometry_diagnostic_path = Path(
@@ -461,6 +567,7 @@ def main() -> None:
         zone_root / "camera_image_trace_nested_zones.png",
         crossing_path_annotation_path,
         tracking_source,
+        sam3_annotations_path,
         tracking_config_path,
         motion_risk_config_path,
         supported_geometry_diagnostic_path,
@@ -704,6 +811,15 @@ def main() -> None:
         detailed_objects,
         tracked_by_detection_id=tracked_by_detection_id,
         minimum_observations=minimum_observations,
+    )
+    sam3_by_object_id = _load_bound_sam3_masks(
+        sam3_annotations_path,
+        sequence=args.sequence,
+        sync_frame=args.sync_frame,
+        required_proposal_ids=[str(item["object_id"]) for item in tracked_objects],
+        expected_shape_hw=(
+            calibration.rectified_size_wh[1], calibration.rectified_size_wh[0]
+        ),
     )
 
     def project_prediction(xyz: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -981,7 +1097,15 @@ def main() -> None:
         output_size_wh=e2_size,
         crossing_polygon_xy=vehicle_crossing_polygon,
         driver_decision=driver_decision,
-        projected_uv_by_object_id=projected_uv,
+        sam3_by_object_id=sam3_by_object_id,
+    )
+    e2_render_audit["sam3_annotation_source"] = {
+        "path": str(sam3_annotations_path),
+        "sha256": sha256_file(sam3_annotations_path),
+        "frame_identity": f"{args.sequence}/{args.sync_frame}",
+    }
+    e2_render_audit["logical_sha256"] = content_sha256(
+        {key: value for key, value in e2_render_audit.items() if key != "logical_sha256"}
     )
     e2_target = output / "payloads/E2/current.jpg"
     exclusive_write_bytes(e2_target, encoded_e2)
@@ -1040,12 +1164,17 @@ def main() -> None:
     indexed["E2"].update({
         "artifact": _artifact(e2_target, output),
         "actual_bytes": e2_target.stat().st_size,
-        "format": "JPEG_Q60_SHARED_DECISION_ZONE_AND_OBJECT_OVERLAY",
-        "display_mode": "SHARED_E0_E1_E2_DECISION_WITH_PROJECTED_LIDAR_OBJECTS",
+        "format": "JPEG_Q60_SHARED_DECISION_ZONE_AND_SAM3_CUTOUT_OVERLAY",
+        "display_mode": "SHARED_E0_E1_E2_DECISION_WITH_BOUND_SAM3_CUTOUTS",
         "raw_source_sidecar_not_transmitted": _artifact(e2_raw_sidecar, output),
         "overlay_source_not_transmitted": _artifact(zone_reference, output),
         "driver_decision": driver_decision_descriptor,
         "render_audit": _artifact(e2_render_audit_path, output),
+        "sam3_annotation_source": {
+            "path": str(sam3_annotations_path),
+            "sha256": sha256_file(sam3_annotations_path),
+            "association_key": "proposal_id",
+        },
         "crossing_passage_overlay": {
             "source": "ACCEPTED_VEHICLE_AND_PEDESTRIAN_IMAGE_POLYGON",
             "fill": "NEUTRAL_GRAY_ALPHA_48_OF_255",
@@ -1056,7 +1185,8 @@ def main() -> None:
         "overlay_claim_boundary": (
             "Human image zones are a visual reference. Object class, behavior state, "
             "and reason are read from the same driver decision as E0 and E1. The "
-            "projected hull is not a camera ground-truth mask."
+            "SAM3 cutout is a draft visualization, not a camera ground-truth mask, "
+            "and it does not replace raw LiDAR geometry."
         ),
     })
     e3_target = output / "payloads/E3/e2_prefix_plus_continuation.e3bundle"
@@ -1087,7 +1217,7 @@ def main() -> None:
     compact_object_keys = set().union(*(item.keys() for item in compact["objects"])) if compact["objects"] else set()
     forbidden_compact = {"detection_id", "object_id", "position_os2_m", "point_count", "aabb_min_os2_m", "aabb_max_os2_m"}
     validation = {
-        "schema": "e0_e4_crossing_behavior_validation.v7",
+        "schema": "e0_e4_crossing_behavior_validation.v8",
         "status": "PASS",
         "source_files_changed": changed,
         "source_lidar_unchanged": lidar_sha_after == lidar_sha_before,
@@ -1206,11 +1336,19 @@ def main() -> None:
         "e2_crossing_passage_overlay_present": True,
         "e2_crossing_passage_polygon_vertex_count": int(len(vehicle_crossing_polygon)),
         "e2_crossing_passage_changes_decision": False,
-        "e2_projected_object_count": len(e2_render_audit["objects"]),
-        "e2_projected_object_ids": [
+        "e2_sam3_cutout_object_count": len(e2_render_audit["objects"]),
+        "e2_sam3_cutout_object_ids": [
             item["object_id"] for item in e2_render_audit["objects"]
         ],
-        "e2_projected_object_shapes_are_camera_gt": False,
+        "e2_all_displayed_objects_bound_to_sam3": (
+            len(e2_render_audit["objects"]) == len(driver_decision["objects"])
+            and all(int(item["sam3_mask_pixel_count"]) > 0 for item in e2_render_audit["objects"])
+        ),
+        "e2_object_shape_source": "FROZEN_SAM3_MASK_RLE",
+        "e2_object_shapes_are_camera_gt": False,
+        "e2_raw_lidar_projected_for_object_outline": False,
+        "e2_sam3_changes_decision_or_geometry": False,
+        "e2_sam3_annotation_sha256": sha256_file(sam3_annotations_path),
         "e2_raw_sidecar_exact_copy": (
             sha256_file(e2_raw_sidecar) == sha256_file(source_e2)
         ),
@@ -1246,6 +1384,7 @@ def main() -> None:
             if not item["motion_risk"]["priority_eligible"]
         ],
         "motion_risk_config_sha256": sha256_file(motion_risk_config_path),
+        "sam3_annotation_sha256": sha256_file(sam3_annotations_path),
         "compact_e0_bytes": compact_gzip.stat().st_size,
         "detail_sidecar_bytes": detail_path.stat().st_size,
         "e1_wire_bytes": e1_target.stat().st_size,
