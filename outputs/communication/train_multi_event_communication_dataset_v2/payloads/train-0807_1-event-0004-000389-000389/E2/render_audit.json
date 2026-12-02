@@ -1,0 +1,22 @@
+{
+  "claim_boundary": "SAM3 masks are frozen draft visualization, not human GT or geometry authority.",
+  "objects": [
+    {
+      "class": "UNKNOWN_OBSTACLE",
+      "object_id": "ai-draft:0807_1:000389:0004:c389374ce1b8",
+      "rank": 1,
+      "sam3_mask_pixel_count": 13901,
+      "sam3_score": 0.38671875
+    }
+  ],
+  "output_size_wh": [
+    640,
+    509
+  ],
+  "raw_lidar_projected_for_outline": false,
+  "schema": "e2_sam3_cutout_train_event_render.v1",
+  "source_size_wh": [
+    1894,
+    1507
+  ]
+}

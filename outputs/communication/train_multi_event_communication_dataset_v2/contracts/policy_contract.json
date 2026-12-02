@@ -1,0 +1,24 @@
+{
+  "absolute_time_compilation": {
+    "input": "event trigger assignment and kinematic verification deadline from ns-3 scenario",
+    "persisted_runtime_basis": "NS3_SIMULATION_ABSOLUTE_MS",
+    "ready_formula": "ready_time_ms = trigger_time_ms + ready_offset_ms"
+  },
+  "e3_codec_dependency": null,
+  "e4": "BEST_EFFORT_STREAM_OUTSIDE_PPO_NOT_MATERIALIZED",
+  "fixed_rules": [
+    "E0_MANDATORY_SEND_FIRST",
+    "E1_FIXED_FALLBACK_NOT_PPO"
+  ],
+  "ppo_actions": [
+    "A0_NONE",
+    "A1_E2",
+    "A2_E3",
+    "A3_E2_E3"
+  ],
+  "ppo_candidates": [
+    "E2",
+    "E3"
+  ],
+  "schema": "communication_policy_training_contract.v1"
+}

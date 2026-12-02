@@ -1,0 +1,51 @@
+{
+  "derived_time_features": {
+    "deadline_slack_ms": "verification_deadline_time_ms - decision_time_ms",
+    "event_age_ms": "decision_time_ms - trigger_time_ms"
+  },
+  "lightgbm_delivery_quantile_features": [
+    "optional_payload_bytes",
+    "e0_bytes_ahead",
+    "e1_fallback_bytes_ahead",
+    "fragment_count",
+    "fragment_pacing_ms",
+    "rolling_dl_goodput_mbps",
+    "queue_bytes",
+    "oldest_queue_age_ms",
+    "rsrp_dbm",
+    "rsrq_db",
+    "sinr_db",
+    "handover_active",
+    "serving_cell_changed",
+    "distance_to_enb_m",
+    "event_age_ms",
+    "deadline_slack_ms",
+    "concurrent_event_count",
+    "contains_e2",
+    "contains_e3"
+  ],
+  "masked_ppo_observation_features": [
+    "camera_clean",
+    "camera_degraded",
+    "camera_unavailable",
+    "camera_unknown",
+    "deadline_slack_ms",
+    "event_age_ms",
+    "rolling_dl_goodput_mbps",
+    "queue_bytes",
+    "oldest_queue_age_ms",
+    "sinr_db",
+    "handover_active",
+    "concurrent_event_count",
+    "e2_latest_bytes",
+    "e3_latest_bytes",
+    "e2_ready",
+    "e3_ready",
+    "e2_delivery_q90_ms",
+    "e3_delivery_q90_ms",
+    "e2_e3_delivery_q90_ms"
+  ],
+  "missing_value_policy": "LightGBM uses missing values natively; PPO runtime must use its frozen normalization/imputation manifest and must not invent channel values.",
+  "schema": "evidence_feature_schema.v3",
+  "time_basis": "NS3_SIMULATION_ABSOLUTE_MS"
+}

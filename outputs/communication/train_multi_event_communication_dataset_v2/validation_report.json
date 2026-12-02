@@ -1,0 +1,17 @@
+{
+  "catalog_count": 30,
+  "checks": [
+    "UNIQUE_EVENT_IDS",
+    "E0_GZIP_JSON_RELOAD",
+    "E1_ZSTD_CODEC_ROUND_TRIP",
+    "E2_JPEG_DECODE",
+    "E3_MP4_FIRST_FRAME_DECODE",
+    "ARTIFACT_SIZE_SHA256",
+    "E4_NO_FAKE_PAYLOAD",
+    "TRAIN_ONLY_SPLIT_CONTRACT"
+  ],
+  "errors": [],
+  "event_count": 30,
+  "schema": "train_multi_event_bundle_validation.v1",
+  "status": "PASS"
+}

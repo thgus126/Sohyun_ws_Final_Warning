@@ -1,0 +1,15 @@
+{
+  "byte_size": 337820,
+  "capture_duration_ms": 1900.306681,
+  "codec": "H264_LIBX264_YUV420P",
+  "codec_dependency_on_e2": null,
+  "crf": 23,
+  "fps": 9.998514020846223,
+  "frame_count": 20,
+  "max_width": 640,
+  "measured_encode_time_ms": 1447.013488,
+  "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/communication/.train_multi_event_communication_dataset_v2.incomplete/payloads/train-0807_11-event-0001-000000-000009/E3/standalone_clip.mp4",
+  "ready_offset_ms": 3347.320169,
+  "schema": "e3_standalone_event_clip_receipt.v1",
+  "sha256": "d997cc7877100e6363589a96a195d8d9d7bd800853d9de60e440c3e72086e18c"
+}

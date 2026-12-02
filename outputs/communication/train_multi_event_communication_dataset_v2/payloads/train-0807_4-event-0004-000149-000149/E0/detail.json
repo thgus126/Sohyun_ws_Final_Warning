@@ -1,0 +1,2594 @@
+{
+  "claim_boundary": "Detail sidecar preserves object metadata but excludes SAM3 RLE and raw point arrays.",
+  "event_id": "train-0807_4-event-0004-000149-000149",
+  "frame_id": "000149",
+  "objects": [
+    {
+      "aabb_max_os2_m": [
+        3.898712,
+        2.7398,
+        0.915474
+      ],
+      "aabb_min_os2_m": [
+        0.502505,
+        1.547353,
+        -0.539927
+      ],
+      "center_os2_m": [
+        1.400652,
+        2.017871,
+        0.241998
+      ],
+      "center_track_m": [
+        -13.203874,
+        -3.469996,
+        0.241998
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 1.0,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        3.396207,
+        1.192447,
+        1.455401
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-8a56830573084fa5ec6076c8",
+      "proposal_id": "os2-8a56830573084fa5ec6076c8",
+      "range_m": 2.456345,
+      "raw_lidar_support_point_count": 7467,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        2.458282,
+        4.777936,
+        0.884653
+      ],
+      "aabb_min_os2_m": [
+        1.816522,
+        4.106503,
+        -0.172834
+      ],
+      "center_os2_m": [
+        2.074955,
+        4.251712,
+        0.205633
+      ],
+      "center_track_m": [
+        -13.263047,
+        -1.137352,
+        0.205633
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.9814930149391671,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.64176,
+        0.671433,
+        1.057487
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-662955006a7df2f95452bd6c",
+      "proposal_id": "os2-662955006a7df2f95452bd6c",
+      "range_m": 4.731014,
+      "raw_lidar_support_point_count": 215,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        5.263452,
+        1.669805,
+        -0.617003
+      ],
+      "aabb_min_os2_m": [
+        3.969093,
+        1.479091,
+        -0.862883
+      ],
+      "center_os2_m": [
+        4.527098,
+        1.563755,
+        -0.658189
+      ],
+      "center_track_m": [
+        -10.092479,
+        -2.92218,
+        -0.658189
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.9324974954832507,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        1.294359,
+        0.190713,
+        0.24588
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-3dc6d309490a78e1a72bfde8",
+      "proposal_id": "os2-3dc6d309490a78e1a72bfde8",
+      "range_m": 4.789566,
+      "raw_lidar_support_point_count": 37,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        3.6101,
+        8.852214,
+        1.167959
+      ],
+      "aabb_min_os2_m": [
+        0.521697,
+        7.152741,
+        -1.371359
+      ],
+      "center_os2_m": [
+        2.11217,
+        8.017352,
+        -0.302743
+      ],
+      "center_track_m": [
+        -14.406966,
+        2.450527,
+        -0.302743
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 1.0,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        3.088403,
+        1.699473,
+        2.539319
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-cfffac640f90797dabe04bc5",
+      "proposal_id": "os2-cfffac640f90797dabe04bc5",
+      "range_m": 8.29091,
+      "raw_lidar_support_point_count": 3173,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        7.049801,
+        7.138087,
+        0.310963
+      ],
+      "aabb_min_os2_m": [
+        4.577293,
+        5.478053,
+        -1.575374
+      ],
+      "center_os2_m": [
+        5.772816,
+        6.680836,
+        -0.721766
+      ],
+      "center_track_m": [
+        -10.511905,
+        2.327621,
+        -0.721766
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 1.0,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        2.472508,
+        1.660034,
+        1.886338
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-c4b58e705f094b1a0e01b8de",
+      "proposal_id": "os2-c4b58e705f094b1a0e01b8de",
+      "range_m": 8.829438,
+      "raw_lidar_support_point_count": 1569,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        9.713678,
+        -3.633002,
+        -0.647904
+      ],
+      "aabb_min_os2_m": [
+        9.341973,
+        -4.287408,
+        -1.732718
+      ],
+      "center_os2_m": [
+        9.538921,
+        -3.925266,
+        -1.250295
+      ],
+      "center_track_m": [
+        -3.613791,
+        -6.565577,
+        -1.250295
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.9640630165916554,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.371705,
+        0.654406,
+        1.084813
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-54fceb26a798d955e2241e6b",
+      "proposal_id": "os2-54fceb26a798d955e2241e6b",
+      "range_m": 10.314976,
+      "raw_lidar_support_point_count": 214,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        10.828033,
+        -5.006607,
+        2.670249
+      ],
+      "aabb_min_os2_m": [
+        1.352554,
+        -11.998572,
+        -1.844363
+      ],
+      "center_os2_m": [
+        7.102361,
+        -8.479504,
+        -0.041747
+      ],
+      "center_track_m": [
+        -4.501568,
+        -11.653775,
+        -0.041747
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 1.0,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        9.47548,
+        6.991965,
+        4.514611
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-90d4c7b94ef4ec8769cb8d46",
+      "proposal_id": "os2-90d4c7b94ef4ec8769cb8d46",
+      "range_m": 11.06099,
+      "raw_lidar_support_point_count": 13711,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        0.740077,
+        -11.601839,
+        2.016382
+      ],
+      "aabb_min_os2_m": [
+        0.567051,
+        -11.997795,
+        1.631064
+      ],
+      "center_os2_m": [
+        0.649054,
+        -11.863793,
+        1.790072
+      ],
+      "center_track_m": [
+        -9.570431,
+        -16.888773,
+        1.790072
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.6582911422641933,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.173027,
+        0.395956,
+        0.385319
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-029b9a6c17c6de2c31453b37",
+      "proposal_id": "os2-029b9a6c17c6de2c31453b37",
+      "range_m": 11.881534,
+      "raw_lidar_support_point_count": 26,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        11.788188,
+        -4.832373,
+        -0.548261
+      ],
+      "aabb_min_os2_m": [
+        11.408217,
+        -5.169119,
+        -1.87306
+      ],
+      "center_os2_m": [
+        11.64816,
+        -5.040639,
+        -0.886163
+      ],
+      "center_track_m": [
+        -1.261355,
+        -6.964308,
+        -0.886163
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.9837509819985035,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.379971,
+        0.336746,
+        1.324798
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-22115c98b4e0c6298c468d3d",
+      "proposal_id": "os2-22115c98b4e0c6298c468d3d",
+      "range_m": 12.692032,
+      "raw_lidar_support_point_count": 54,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        10.18745,
+        -7.940485,
+        -1.618912
+      ],
+      "aabb_min_os2_m": [
+        9.926228,
+        -8.341969,
+        -1.627408
+      ],
+      "center_os2_m": [
+        10.077625,
+        -8.055617,
+        -1.620873
+      ],
+      "center_track_m": [
+        -1.808708,
+        -10.319465,
+        -1.620873
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.402062098786821,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.261223,
+        0.401484,
+        0.008495
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-7cbdca722a3b59b90cf5a45d",
+      "proposal_id": "os2-7cbdca722a3b59b90cf5a45d",
+      "range_m": 12.901608,
+      "raw_lidar_support_point_count": 5,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        10.02815,
+        -8.442541,
+        2.505151
+      ],
+      "aabb_min_os2_m": [
+        9.27102,
+        -8.940624,
+        2.462103
+      ],
+      "center_os2_m": [
+        9.615574,
+        -8.666115,
+        2.474689
+      ],
+      "center_track_m": [
+        -2.056332,
+        -11.043952,
+        2.474689
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.5664591135394037,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.75713,
+        0.498083,
+        0.043048
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-83708096d01cb7843a1b038f",
+      "proposal_id": "os2-83708096d01cb7843a1b038f",
+      "range_m": 12.944528,
+      "raw_lidar_support_point_count": 12,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        15.153198,
+        -1.431672,
+        2.999165
+      ],
+      "aabb_min_os2_m": [
+        13.210336,
+        -3.599497,
+        -1.971577
+      ],
+      "center_os2_m": [
+        13.715063,
+        -2.436158,
+        0.577262
+      ],
+      "center_track_m": [
+        -0.114048,
+        -3.843556,
+        0.577262
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.04626972269879525,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "TRAIN_HUMAN_CORRECTED_SUCCESSOR",
+      "draft_alarm_target": false,
+      "draft_approach_intersection": true,
+      "draft_core_intersection": true,
+      "extent_os2_m": [
+        1.942863,
+        2.167825,
+        4.970742
+      ],
+      "geometry_label_binding_status": "BOUND_BY_ANNOTATION_OBJECT_ID",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "ai-draft:0807_4:000149:0000:16f05a7b07e9",
+      "proposal_id": "os2-6ee6ec7b05ee8c9ced209f87",
+      "range_m": 13.929746,
+      "raw_lidar_support_point_count": 742,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "box",
+        "sam3_score": 0.90234375,
+        "siglip_scores": {
+          "CAR": 0.3804578185081482,
+          "PERSON": 0.23963670432567596,
+          "UNKNOWN_OBSTACLE": 0.37990549206733704
+        }
+      },
+      "static_background": true
+    },
+    {
+      "aabb_max_os2_m": [
+        13.76183,
+        -4.278965,
+        -1.849354
+      ],
+      "aabb_min_os2_m": [
+        13.510343,
+        -4.500765,
+        -1.919451
+      ],
+      "center_os2_m": [
+        13.557747,
+        -4.417427,
+        -1.88414
+      ],
+      "center_track_m": [
+        0.357011,
+        -5.774431,
+        -1.88414
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.41976428074184646,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.251488,
+        0.2218,
+        0.070098
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-82aa861e46f7f38e0ca1a7c2",
+      "proposal_id": "os2-82aa861e46f7f38e0ca1a7c2",
+      "range_m": 14.259248,
+      "raw_lidar_support_point_count": 9,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        12.858642,
+        -9.26015,
+        -0.21283
+      ],
+      "aabb_min_os2_m": [
+        10.812362,
+        -11.064407,
+        -0.221462
+      ],
+      "center_os2_m": [
+        12.003592,
+        -10.21106,
+        -0.21756
+      ],
+      "center_track_m": [
+        0.695388,
+        -11.763344,
+        -0.21756
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.8087500000000001,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        2.04628,
+        1.804257,
+        0.008633
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-811d8888747c26bf7b8eddfb",
+      "proposal_id": "os2-811d8888747c26bf7b8eddfb",
+      "range_m": 15.759187,
+      "raw_lidar_support_point_count": 23,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        13.165179,
+        -9.380913,
+        2.755633
+      ],
+      "aabb_min_os2_m": [
+        12.953379,
+        -9.644844,
+        2.558541
+      ],
+      "center_os2_m": [
+        13.013899,
+        -9.476264,
+        2.719452
+      ],
+      "center_track_m": [
+        1.424764,
+        -10.749118,
+        2.719452
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.373323554551419,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.211801,
+        0.263931,
+        0.197092
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-4af825a859914a4cf91be18b",
+      "proposal_id": "os2-4af825a859914a4cf91be18b",
+      "range_m": 16.098483,
+      "raw_lidar_support_point_count": 4,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        14.525809,
+        -7.24216,
+        -0.515455
+      ],
+      "aabb_min_os2_m": [
+        14.311494,
+        -7.453168,
+        -1.944322
+      ],
+      "center_os2_m": [
+        14.401433,
+        -7.355182,
+        -1.232552
+      ],
+      "center_track_m": [
+        2.078258,
+        -8.300202,
+        -1.232552
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.9920352226649483,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.214315,
+        0.211008,
+        1.428866
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-5ddaed2be69b6ddd432643b5",
+      "proposal_id": "os2-5ddaed2be69b6ddd432643b5",
+      "range_m": 16.170961,
+      "raw_lidar_support_point_count": 90,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        17.844465,
+        -2.733157,
+        3.713758
+      ],
+      "aabb_min_os2_m": [
+        15.249796,
+        -4.879177,
+        -2.050996
+      ],
+      "center_os2_m": [
+        15.914933,
+        -4.312836,
+        0.021194
+      ],
+      "center_track_m": [
+        2.562874,
+        -4.936915,
+        0.021194
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 1.0,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": true,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        2.594669,
+        2.146019,
+        5.764753
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-52bbcc995b91bb52e7e5cee5",
+      "proposal_id": "os2-52bbcc995b91bb52e7e5cee5",
+      "range_m": 16.488955,
+      "raw_lidar_support_point_count": 653,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        18.614834,
+        -5.349058,
+        -1.333907
+      ],
+      "aabb_min_os2_m": [
+        18.452427,
+        -5.51293,
+        -1.467688
+      ],
+      "center_os2_m": [
+        18.560213,
+        -5.50436,
+        -1.373632
+      ],
+      "center_track_m": [
+        5.448237,
+        -5.240099,
+        -1.373632
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.3483395370957135,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.162407,
+        0.163872,
+        0.133782
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-a1373e5a5f77948c99a6ca6e",
+      "proposal_id": "os2-a1373e5a5f77948c99a6ca6e",
+      "range_m": 19.359222,
+      "raw_lidar_support_point_count": 4,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        23.813555,
+        -1.119935,
+        -2.602216
+      ],
+      "aabb_min_os2_m": [
+        16.469286,
+        -3.820529,
+        -2.890967
+      ],
+      "center_os2_m": [
+        20.013546,
+        -2.204876,
+        -2.756084
+      ],
+      "center_track_m": [
+        5.795187,
+        -1.65145,
+        -2.756084
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 1.0,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": true,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        7.344269,
+        2.700594,
+        0.288751
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-216cda2f5a720418993d7c6b",
+      "proposal_id": "os2-216cda2f5a720418993d7c6b",
+      "range_m": 20.134634,
+      "raw_lidar_support_point_count": 101,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        19.294201,
+        -6.71975,
+        3.899206
+      ],
+      "aabb_min_os2_m": [
+        19.163147,
+        -6.789649,
+        3.747931
+      ],
+      "center_os2_m": [
+        19.264132,
+        -6.771288,
+        3.836674
+      ],
+      "center_track_m": [
+        6.513504,
+        -6.222857,
+        3.836674
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.33740055696180143,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.131054,
+        0.0699,
+        0.151275
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-704bb390d8cf7d66db168823",
+      "proposal_id": "os2-704bb390d8cf7d66db168823",
+      "range_m": 20.419529,
+      "raw_lidar_support_point_count": 4,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        21.498211,
+        -5.683141,
+        -1.191479
+      ],
+      "aabb_min_os2_m": [
+        19.186724,
+        -6.650521,
+        -2.15346
+      ],
+      "center_os2_m": [
+        20.548286,
+        -6.191107,
+        -1.690918
+      ],
+      "center_track_m": [
+        7.551372,
+        -5.269709,
+        -1.690918
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.98875,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        2.311487,
+        0.96738,
+        0.96198
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-6239d00527a4090886cfb5cf",
+      "proposal_id": "os2-6239d00527a4090886cfb5cf",
+      "range_m": 21.460705,
+      "raw_lidar_support_point_count": 39,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        19.315426,
+        11.267274,
+        2.600041
+      ],
+      "aabb_min_os2_m": [
+        18.656599,
+        10.429919,
+        1.313244
+      ],
+      "center_os2_m": [
+        18.758595,
+        10.675217,
+        1.78708
+      ],
+      "center_track_m": [
+        0.569781,
+        10.187757,
+        1.78708
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 1.0,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.658827,
+        0.837355,
+        1.286798
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-58bfef56220e96bec2f19abf",
+      "proposal_id": "os2-58bfef56220e96bec2f19abf",
+      "range_m": 21.583446,
+      "raw_lidar_support_point_count": 56,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        19.195652,
+        11.279021,
+        0.070756
+      ],
+      "aabb_min_os2_m": [
+        18.592096,
+        10.563067,
+        -2.00696
+      ],
+      "center_os2_m": [
+        18.78128,
+        10.790859,
+        -1.048276
+      ],
+      "center_track_m": [
+        0.555111,
+        10.304686,
+        -1.048276
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 1.0,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.603556,
+        0.715954,
+        2.077717
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-4ea69bbd090c939cbea259ba",
+      "proposal_id": "os2-4ea69bbd090c939cbea259ba",
+      "range_m": 21.660542,
+      "raw_lidar_support_point_count": 100,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        19.541525,
+        -9.969088,
+        0.070707
+      ],
+      "aabb_min_os2_m": [
+        19.298777,
+        -10.030654,
+        -0.190917
+      ],
+      "center_os2_m": [
+        19.306643,
+        -9.998367,
+        -0.06702
+      ],
+      "center_track_m": [
+        7.56448,
+        -9.274299,
+        -0.06702
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.4011832616658404,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.242748,
+        0.061566,
+        0.261624
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-77f83867a91a7497af97aae2",
+      "proposal_id": "os2-77f83867a91a7497af97aae2",
+      "range_m": 21.741982,
+      "raw_lidar_support_point_count": 7,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        22.445351,
+        1.497125,
+        1.504131
+      ],
+      "aabb_min_os2_m": [
+        22.124632,
+        1.224626,
+        1.298536
+      ],
+      "center_os2_m": [
+        22.379219,
+        1.244887,
+        1.404452
+      ],
+      "center_track_m": [
+        6.961523,
+        2.36563,
+        1.404452
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.41117721330373025,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": true,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.320719,
+        0.272499,
+        0.205595
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-f241baff824e109e638a12fa",
+      "proposal_id": "os2-f241baff824e109e638a12fa",
+      "range_m": 22.413817,
+      "raw_lidar_support_point_count": 6,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        23.675838,
+        1.152856,
+        1.517715
+      ],
+      "aabb_min_os2_m": [
+        23.203913,
+        0.878195,
+        1.343166
+      ],
+      "center_os2_m": [
+        23.465151,
+        1.015057,
+        1.413791
+      ],
+      "center_track_m": [
+        8.064806,
+        2.487435,
+        1.413791
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.4434007541211618,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": true,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.471926,
+        0.274661,
+        0.174548
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-473256a591aaa1c32ddd0e79",
+      "proposal_id": "os2-473256a591aaa1c32ddd0e79",
+      "range_m": 23.487095,
+      "raw_lidar_support_point_count": 7,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        23.900448,
+        -0.838887,
+        -1.961606
+      ],
+      "aabb_min_os2_m": [
+        22.958746,
+        -2.185537,
+        -2.2699
+      ],
+      "center_os2_m": [
+        23.491661,
+        -1.145833,
+        -2.192509
+      ],
+      "center_track_m": [
+        8.766696,
+        0.443541,
+        -2.192509
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.038102402015469466,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "TRAIN_HUMAN_CORRECTED_SUCCESSOR",
+      "draft_alarm_target": false,
+      "draft_approach_intersection": true,
+      "draft_core_intersection": true,
+      "extent_os2_m": [
+        0.941702,
+        1.346649,
+        0.308295
+      ],
+      "geometry_label_binding_status": "BOUND_BY_ANNOTATION_OBJECT_ID",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "ai-draft:0807_4:000149:0011:063d9943b08a",
+      "proposal_id": "os2-3e7443811de4d6a7c16e9fa6",
+      "range_m": 23.519589,
+      "raw_lidar_support_point_count": 18,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "construction material",
+        "sam3_score": 0.396484375,
+        "siglip_scores": {
+          "CAR": 0.378244012594223,
+          "PERSON": 0.24097275733947754,
+          "UNKNOWN_OBSTACLE": 0.38078320026397705
+        }
+      },
+      "static_background": true
+    },
+    {
+      "aabb_max_os2_m": [
+        23.932011,
+        -4.483366,
+        -2.848592
+      ],
+      "aabb_min_os2_m": [
+        22.667168,
+        -5.35672,
+        -2.926344
+      ],
+      "center_os2_m": [
+        23.266901,
+        -4.769415,
+        -2.908805
+      ],
+      "center_track_m": [
+        9.688016,
+        -3.068158,
+        -2.908805
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.64,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": true,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        1.264843,
+        0.873353,
+        0.077753
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-69e32e22894c153399ce7db6",
+      "proposal_id": "os2-69e32e22894c153399ce7db6",
+      "range_m": 23.750705,
+      "raw_lidar_support_point_count": 8,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        24.316122,
+        -6.649872,
+        -1.357756
+      ],
+      "aabb_min_os2_m": [
+        21.953697,
+        -8.204275,
+        -2.292413
+      ],
+      "center_os2_m": [
+        23.585762,
+        -7.63077,
+        -1.831788
+      ],
+      "center_track_m": [
+        10.886911,
+        -5.685728,
+        -1.831788
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 1.0,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        2.362425,
+        1.554403,
+        0.934657
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-fa58d875f75b7f36fb998da3",
+      "proposal_id": "os2-fa58d875f75b7f36fb998da3",
+      "range_m": 24.78945,
+      "raw_lidar_support_point_count": 47,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        22.531237,
+        -11.660312,
+        -0.399297
+      ],
+      "aabb_min_os2_m": [
+        22.489202,
+        -11.701464,
+        -0.78442
+      ],
+      "center_os2_m": [
+        22.521626,
+        -11.671488,
+        -0.58787
+      ],
+      "center_track_m": [
+        11.141708,
+        -9.856444,
+        -0.58787
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.3954178940588165,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.042034,
+        0.041152,
+        0.385123
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-5a93ce9475ccbf8d88821d29",
+      "proposal_id": "os2-5a93ce9475ccbf8d88821d29",
+      "range_m": 25.366262,
+      "raw_lidar_support_point_count": 6,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        33.629162,
+        11.006104,
+        3.9998
+      ],
+      "aabb_min_os2_m": [
+        17.356016,
+        -5.598121,
+        -2.483578
+      ],
+      "center_os2_m": [
+        25.852762,
+        2.018757,
+        0.553391
+      ],
+      "center_track_m": [
+        10.017996,
+        4.188361,
+        0.553391
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.04588194353077861,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "TRAIN_HUMAN_CORRECTED_SUCCESSOR",
+      "draft_alarm_target": false,
+      "draft_approach_intersection": true,
+      "draft_core_intersection": true,
+      "extent_os2_m": [
+        16.273146,
+        16.604226,
+        6.483378
+      ],
+      "geometry_label_binding_status": "BOUND_BY_ANNOTATION_OBJECT_ID",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "ai-draft:0807_4:000149:0003:08578d3e134f",
+      "proposal_id": "os2-03693d7af84ca76306283d6b",
+      "range_m": 25.931461,
+      "raw_lidar_support_point_count": 6019,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "box",
+        "sam3_score": 0.6484375,
+        "siglip_scores": {
+          "CAR": 0.3790179193019867,
+          "PERSON": 0.23789292573928833,
+          "UNKNOWN_OBSTACLE": 0.383089154958725
+        }
+      },
+      "static_background": true
+    },
+    {
+      "aabb_max_os2_m": [
+        26.46747,
+        -8.933636,
+        1.010327
+      ],
+      "aabb_min_os2_m": [
+        22.881041,
+        -11.9099,
+        -2.284488
+      ],
+      "center_os2_m": [
+        23.512428,
+        -11.135124,
+        0.479688
+      ],
+      "center_track_m": [
+        11.914703,
+        -9.036776,
+        0.479688
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 1.0,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        3.58643,
+        2.976264,
+        3.294815
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-f73ea6a1f474cc88095594c3",
+      "proposal_id": "os2-f73ea6a1f474cc88095594c3",
+      "range_m": 26.015866,
+      "raw_lidar_support_point_count": 111,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        26.617702,
+        -2.585748,
+        -2.042892
+      ],
+      "aabb_min_os2_m": [
+        26.461864,
+        -2.957267,
+        -2.300031
+      ],
+      "center_os2_m": [
+        26.567974,
+        -2.772505,
+        -2.203521
+      ],
+      "center_track_m": [
+        12.197682,
+        -0.137918,
+        -2.203521
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.46933897251498496,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": true,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.155838,
+        0.371518,
+        0.257138
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-658c2455d5030a16e6c85b34",
+      "proposal_id": "os2-658c2455d5030a16e6c85b34",
+      "range_m": 26.712245,
+      "raw_lidar_support_point_count": 11,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        24.278898,
+        -11.551376,
+        -2.066902
+      ],
+      "aabb_min_os2_m": [
+        24.046768,
+        -11.907309,
+        -2.139689
+      ],
+      "center_os2_m": [
+        24.083827,
+        -11.694931,
+        -2.133134
+      ],
+      "center_track_m": [
+        12.632671,
+        -9.389483,
+        -2.133134
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.381225294725606,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.23213,
+        0.355932,
+        0.072787
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-a5552ef99c0d447c37764c86",
+      "proposal_id": "os2-a5552ef99c0d447c37764c86",
+      "range_m": 26.773161,
+      "raw_lidar_support_point_count": 4,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        25.692429,
+        11.049925,
+        -1.157901
+      ],
+      "aabb_min_os2_m": [
+        24.444382,
+        9.096043,
+        -2.216616
+      ],
+      "center_os2_m": [
+        24.939898,
+        9.963581,
+        -1.756604
+      ],
+      "center_track_m": [
+        6.663018,
+        11.447677,
+        -1.756604
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 1.0,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        1.248047,
+        1.953882,
+        1.058716
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-70f90fdbbd4de4b0fd8b800f",
+      "proposal_id": "os2-70f90fdbbd4de4b0fd8b800f",
+      "range_m": 26.856497,
+      "raw_lidar_support_point_count": 91,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        31.367109,
+        -7.600377,
+        0.714378
+      ],
+      "aabb_min_os2_m": [
+        24.929726,
+        -11.933127,
+        -2.489037
+      ],
+      "center_os2_m": [
+        26.202137,
+        -8.897038,
+        -1.603101
+      ],
+      "center_track_m": [
+        13.768229,
+        -6.068949,
+        -1.603101
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 1.0,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        6.437384,
+        4.33275,
+        3.203415
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-22d2a9acf1850a02585a2198",
+      "proposal_id": "os2-22d2a9acf1850a02585a2198",
+      "range_m": 27.671452,
+      "raw_lidar_support_point_count": 117,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        28.968767,
+        -9.911781,
+        0.344775
+      ],
+      "aabb_min_os2_m": [
+        27.669107,
+        -10.77387,
+        0.157916
+      ],
+      "center_os2_m": [
+        28.469473,
+        -10.157319,
+        0.246185
+      ],
+      "center_track_m": [
+        16.31619,
+        -6.555789,
+        0.246185
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.6287499999999999,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        1.29966,
+        0.862089,
+        0.186859
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-8928018fa4622f5ece6a6abf",
+      "proposal_id": "os2-8928018fa4622f5ece6a6abf",
+      "range_m": 30.227173,
+      "raw_lidar_support_point_count": 7,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        31.792074,
+        -11.534636,
+        0.166642
+      ],
+      "aabb_min_os2_m": [
+        31.69458,
+        -11.596666,
+        -0.966273
+      ],
+      "center_os2_m": [
+        31.746395,
+        -11.565062,
+        -0.245365
+      ],
+      "center_track_m": [
+        19.869135,
+        -6.866507,
+        -0.245365
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.5790085588774334,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.097494,
+        0.062031,
+        1.132915
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-4d61234674eb2665e3eddbd8",
+      "proposal_id": "os2-4d61234674eb2665e3eddbd8",
+      "range_m": 33.787339,
+      "raw_lidar_support_point_count": 9,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        34.827076,
+        -5.079301,
+        3.875965
+      ],
+      "aabb_min_os2_m": [
+        34.242443,
+        -5.827124,
+        3.448509
+      ],
+      "center_os2_m": [
+        34.557276,
+        -5.445058,
+        3.671008
+      ],
+      "center_track_m": [
+        20.622062,
+        -0.174079,
+        3.671008
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.5932068602374572,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.584633,
+        0.747823,
+        0.427455
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-46941ad201c5d7a10e3068dd",
+      "proposal_id": "os2-46941ad201c5d7a10e3068dd",
+      "range_m": 34.983624,
+      "raw_lidar_support_point_count": 12,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        36.400723,
+        -6.95175,
+        -1.972933
+      ],
+      "aabb_min_os2_m": [
+        36.244606,
+        -6.984724,
+        -2.640645
+      ],
+      "center_os2_m": [
+        36.28141,
+        -6.977598,
+        -2.475432
+      ],
+      "center_track_m": [
+        22.739407,
+        -1.089595,
+        -2.475432
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.02703875246723942,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "TRAIN_HUMAN_CORRECTED_SUCCESSOR",
+      "draft_alarm_target": false,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": false,
+      "extent_os2_m": [
+        0.156116,
+        0.032974,
+        0.667712
+      ],
+      "geometry_label_binding_status": "BOUND_BY_ANNOTATION_OBJECT_ID",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "ai-draft:0807_4:000149:0010:cdc4cf6b28b1",
+      "proposal_id": "os2-afdf02c043c388ecd5c4db5c",
+      "range_m": 36.94628,
+      "raw_lidar_support_point_count": 4,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "box",
+        "sam3_score": 0.40625,
+        "siglip_scores": {
+          "CAR": 0.37880104780197144,
+          "PERSON": 0.2443007230758667,
+          "UNKNOWN_OBSTACLE": 0.37689825892448425
+        }
+      },
+      "static_background": false
+    },
+    {
+      "aabb_max_os2_m": [
+        37.069279,
+        -7.320231,
+        -0.171291
+      ],
+      "aabb_min_os2_m": [
+        36.914455,
+        -7.384509,
+        -2.583809
+      ],
+      "center_os2_m": [
+        37.002193,
+        -7.349834,
+        -1.086487
+      ],
+      "center_track_m": [
+        23.540505,
+        -1.217383,
+        -1.086487
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.74125,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.154823,
+        0.064278,
+        2.412518
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-f82e8817bed1e516e86f23aa",
+      "proposal_id": "os2-f82e8817bed1e516e86f23aa",
+      "range_m": 37.72509,
+      "raw_lidar_support_point_count": 17,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        38.63023,
+        -8.102819,
+        0.420477
+      ],
+      "aabb_min_os2_m": [
+        38.383759,
+        -8.192754,
+        -1.499766
+      ],
+      "center_os2_m": [
+        38.515839,
+        -8.156402,
+        -0.409343
+      ],
+      "center_track_m": [
+        25.2306,
+        -1.509361,
+        -0.409343
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.71875,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.246471,
+        0.089934,
+        1.920243
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-d034705131d85bc7450eeb6b",
+      "proposal_id": "os2-d034705131d85bc7450eeb6b",
+      "range_m": 39.369998,
+      "raw_lidar_support_point_count": 15,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        40.032345,
+        -7.468462,
+        2.36055
+      ],
+      "aabb_min_os2_m": [
+        38.458427,
+        -8.541124,
+        0.664612
+      ],
+      "center_os2_m": [
+        39.090641,
+        -8.236442,
+        1.764617
+      ],
+      "center_track_m": [
+        25.801555,
+        -1.405367,
+        1.764617
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.8875,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        1.573917,
+        1.072662,
+        1.695938
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-0415a774855e1e0054b8b416",
+      "proposal_id": "os2-0415a774855e1e0054b8b416",
+      "range_m": 39.948932,
+      "raw_lidar_support_point_count": 30,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        39.645454,
+        -8.531872,
+        -0.187918
+      ],
+      "aabb_min_os2_m": [
+        39.249493,
+        -8.669818,
+        -1.661096
+      ],
+      "center_os2_m": [
+        39.431164,
+        -8.593825,
+        -0.922926
+      ],
+      "center_track_m": [
+        26.236869,
+        -1.638135,
+        -0.922926
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.69625,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.395962,
+        0.137946,
+        1.473178
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-dc11ec0e7b204ea80f0e747f",
+      "proposal_id": "os2-dc11ec0e7b204ea80f0e747f",
+      "range_m": 40.35679,
+      "raw_lidar_support_point_count": 13,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        40.695457,
+        -8.970654,
+        -0.193933
+      ],
+      "aabb_min_os2_m": [
+        40.081482,
+        -9.161407,
+        -1.078833
+      ],
+      "center_os2_m": [
+        40.538692,
+        -9.10698,
+        -0.629584
+      ],
+      "center_track_m": [
+        27.449389,
+        -1.77864,
+        -0.629584
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.5587602460738991,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.613976,
+        0.190754,
+        0.8849
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-61b1c93e93385f0e40d909a4",
+      "proposal_id": "os2-61b1c93e93385f0e40d909a4",
+      "range_m": 41.549039,
+      "raw_lidar_support_point_count": 8,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        42.314529,
+        -9.49256,
+        -0.973604
+      ],
+      "aabb_min_os2_m": [
+        41.257698,
+        -10.891884,
+        -2.693335
+      ],
+      "center_os2_m": [
+        41.91914,
+        -10.474285,
+        -1.773836
+      ],
+      "center_track_m": [
+        29.18859,
+        -2.644862,
+        -1.773836
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.83125,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        1.056831,
+        1.399323,
+        1.719731
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-9110fffb38faf835b4f74261",
+      "proposal_id": "os2-9110fffb38faf835b4f74261",
+      "range_m": 43.207927,
+      "raw_lidar_support_point_count": 25,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        45.737274,
+        -8.260697,
+        3.949478
+      ],
+      "aabb_min_os2_m": [
+        41.365257,
+        -11.375969,
+        0.46233
+      ],
+      "center_os2_m": [
+        42.959908,
+        -9.874847,
+        2.886806
+      ],
+      "center_track_m": [
+        29.989284,
+        -1.749646,
+        2.886806
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 1.0,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        4.372017,
+        3.115272,
+        3.487148
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-b0aa8ccf94b3c477809f0efd",
+      "proposal_id": "os2-b0aa8ccf94b3c477809f0efd",
+      "range_m": 44.080225,
+      "raw_lidar_support_point_count": 147,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": [
+        47.062447,
+        -11.093884,
+        0.347995
+      ],
+      "aabb_min_os2_m": [
+        46.728584,
+        -11.179237,
+        -1.410527
+      ],
+      "center_os2_m": [
+        46.911747,
+        -11.138786,
+        -0.517434
+      ],
+      "center_track_m": [
+        34.138162,
+        -1.712434,
+        -0.517434
+      ],
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.69625,
+      "classification_path": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "classification_source": "UNMATCHED_CLASS_AGNOSTIC_LIDAR_PROPOSAL",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": false,
+      "draft_core_intersection": null,
+      "extent_os2_m": [
+        0.333862,
+        0.085354,
+        1.758521
+      ],
+      "geometry_label_binding_status": "NOT_IN_GEOMETRY_LABEL_CACHE",
+      "geometry_status": "DRAFT_UNAPPROVED",
+      "object_id": "physical-unmatched:os2-337d724d0aba72301abf7998",
+      "proposal_id": "os2-337d724d0aba72301abf7998",
+      "range_m": 48.21602,
+      "raw_lidar_support_point_count": 13,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": null,
+        "sam3_score": null,
+        "siglip_scores": null
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": null,
+      "aabb_min_os2_m": null,
+      "center_os2_m": null,
+      "center_track_m": null,
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.13352535246522165,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": null,
+      "draft_core_intersection": null,
+      "extent_os2_m": null,
+      "geometry_status": "NOT_AVAILABLE_WITHOUT_LIDAR_BINDING",
+      "lidar_binding_status": "CAMERA_ONLY_UNBOUND",
+      "object_id": "ai-draft:0807_4:000149:0001:3a3e48e96ea2",
+      "proposal_id": null,
+      "range_m": null,
+      "raw_lidar_support_point_count": 0,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "box",
+        "sam3_score": 0.890625,
+        "siglip_scores": {
+          "CAR": 0.37673714756965637,
+          "PERSON": 0.23912006616592407,
+          "UNKNOWN_OBSTACLE": 0.38414278626441956
+        }
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": null,
+      "aabb_min_os2_m": null,
+      "center_os2_m": null,
+      "center_track_m": null,
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.1022767443646444,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": null,
+      "draft_core_intersection": null,
+      "extent_os2_m": null,
+      "geometry_status": "NOT_AVAILABLE_WITHOUT_LIDAR_BINDING",
+      "lidar_binding_status": "CAMERA_ONLY_UNBOUND",
+      "object_id": "ai-draft:0807_4:000149:0002:957e9b88ebf8",
+      "proposal_id": null,
+      "range_m": null,
+      "raw_lidar_support_point_count": 0,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "fallen object",
+        "sam3_score": 0.68359375,
+        "siglip_scores": {
+          "CAR": 0.37352150678634644,
+          "PERSON": 0.24422451853752136,
+          "UNKNOWN_OBSTACLE": 0.3822539448738098
+        }
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": null,
+      "aabb_min_os2_m": null,
+      "center_os2_m": null,
+      "center_track_m": null,
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.0759514146237052,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": null,
+      "draft_core_intersection": null,
+      "extent_os2_m": null,
+      "geometry_status": "NOT_AVAILABLE_WITHOUT_LIDAR_BINDING",
+      "lidar_binding_status": "CAMERA_ONLY_UNBOUND",
+      "object_id": "ai-draft:0807_4:000149:0004:f529ff435cb3",
+      "proposal_id": null,
+      "range_m": null,
+      "raw_lidar_support_point_count": 0,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "fallen object",
+        "sam3_score": 0.51171875,
+        "siglip_scores": {
+          "CAR": 0.3798816204071045,
+          "PERSON": 0.24520058929920197,
+          "UNKNOWN_OBSTACLE": 0.37491777539253235
+        }
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": null,
+      "aabb_min_os2_m": null,
+      "center_os2_m": null,
+      "center_track_m": null,
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.07428231599915307,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": null,
+      "draft_core_intersection": null,
+      "extent_os2_m": null,
+      "geometry_status": "NOT_AVAILABLE_WITHOUT_LIDAR_BINDING",
+      "lidar_binding_status": "CAMERA_ONLY_UNBOUND",
+      "object_id": "ai-draft:0807_4:000149:0005:1792aab03ece",
+      "proposal_id": null,
+      "range_m": null,
+      "raw_lidar_support_point_count": 0,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "construction material",
+        "sam3_score": 0.49609375,
+        "siglip_scores": {
+          "CAR": 0.37741193175315857,
+          "PERSON": 0.23960688710212708,
+          "UNKNOWN_OBSTACLE": 0.3829811215400696
+        }
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": null,
+      "aabb_min_os2_m": null,
+      "center_os2_m": null,
+      "center_track_m": null,
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.07159466423399863,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": null,
+      "draft_core_intersection": null,
+      "extent_os2_m": null,
+      "geometry_status": "NOT_AVAILABLE_WITHOUT_LIDAR_BINDING",
+      "lidar_binding_status": "CAMERA_ONLY_UNBOUND",
+      "object_id": "ai-draft:0807_4:000149:0006:a379af40a2d6",
+      "proposal_id": null,
+      "range_m": null,
+      "raw_lidar_support_point_count": 0,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "construction material",
+        "sam3_score": 0.478515625,
+        "siglip_scores": {
+          "CAR": 0.37419840693473816,
+          "PERSON": 0.24353553354740143,
+          "UNKNOWN_OBSTACLE": 0.3822660744190216
+        }
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": null,
+      "aabb_min_os2_m": null,
+      "center_os2_m": null,
+      "center_track_m": null,
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.0646956114920613,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": null,
+      "draft_core_intersection": null,
+      "extent_os2_m": null,
+      "geometry_status": "NOT_AVAILABLE_WITHOUT_LIDAR_BINDING",
+      "lidar_binding_status": "CAMERA_ONLY_UNBOUND",
+      "object_id": "ai-draft:0807_4:000149:0007:c591085d4510",
+      "proposal_id": null,
+      "range_m": null,
+      "raw_lidar_support_point_count": 0,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "construction material",
+        "sam3_score": 0.431640625,
+        "siglip_scores": {
+          "CAR": 0.3738166391849518,
+          "PERSON": 0.24228768050670624,
+          "UNKNOWN_OBSTACLE": 0.3838956654071808
+        }
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": null,
+      "aabb_min_os2_m": null,
+      "center_os2_m": null,
+      "center_track_m": null,
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.06388514186546672,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": null,
+      "draft_core_intersection": null,
+      "extent_os2_m": null,
+      "geometry_status": "NOT_AVAILABLE_WITHOUT_LIDAR_BINDING",
+      "lidar_binding_status": "CAMERA_ONLY_UNBOUND",
+      "object_id": "ai-draft:0807_4:000149:0008:407fd770fe7b",
+      "proposal_id": null,
+      "range_m": null,
+      "raw_lidar_support_point_count": 0,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "construction material",
+        "sam3_score": 0.42578125,
+        "siglip_scores": {
+          "CAR": 0.3760329484939575,
+          "PERSON": 0.2390921413898468,
+          "UNKNOWN_OBSTACLE": 0.3848748803138733
+        }
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": null,
+      "aabb_min_os2_m": null,
+      "center_os2_m": null,
+      "center_track_m": null,
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.06230591440980788,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": null,
+      "draft_core_intersection": null,
+      "extent_os2_m": null,
+      "geometry_status": "NOT_AVAILABLE_WITHOUT_LIDAR_BINDING",
+      "lidar_binding_status": "CAMERA_ONLY_UNBOUND",
+      "object_id": "ai-draft:0807_4:000149:0009:841eccdb4b4b",
+      "proposal_id": null,
+      "range_m": null,
+      "raw_lidar_support_point_count": 0,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "construction material",
+        "sam3_score": 0.4140625,
+        "siglip_scores": {
+          "CAR": 0.3728536069393158,
+          "PERSON": 0.23961001634597778,
+          "UNKNOWN_OBSTACLE": 0.3875363767147064
+        }
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": null,
+      "aabb_min_os2_m": null,
+      "center_os2_m": null,
+      "center_track_m": null,
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.05904284818461747,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": null,
+      "draft_core_intersection": null,
+      "extent_os2_m": null,
+      "geometry_status": "NOT_AVAILABLE_WITHOUT_LIDAR_BINDING",
+      "lidar_binding_status": "CAMERA_ONLY_UNBOUND",
+      "object_id": "ai-draft:0807_4:000149:0012:bb0c87803023",
+      "proposal_id": null,
+      "range_m": null,
+      "raw_lidar_support_point_count": 0,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "construction material",
+        "sam3_score": 0.396484375,
+        "siglip_scores": {
+          "CAR": 0.37568265199661255,
+          "PERSON": 0.2463730275630951,
+          "UNKNOWN_OBSTACLE": 0.37794432044029236
+        }
+      },
+      "static_background": null
+    },
+    {
+      "aabb_max_os2_m": null,
+      "aabb_min_os2_m": null,
+      "center_os2_m": null,
+      "center_track_m": null,
+      "class": "UNKNOWN_OBSTACLE",
+      "classification_confidence": 0.05524457845604048,
+      "classification_path": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "classification_source": "AI_SAM3_SIGLIP_LIDAR_DRAFT",
+      "draft_alarm_target": null,
+      "draft_approach_intersection": null,
+      "draft_core_intersection": null,
+      "extent_os2_m": null,
+      "geometry_status": "NOT_AVAILABLE_WITHOUT_LIDAR_BINDING",
+      "lidar_binding_status": "CAMERA_ONLY_UNBOUND",
+      "object_id": "ai-draft:0807_4:000149:0013:1f03cfe58372",
+      "proposal_id": null,
+      "range_m": null,
+      "raw_lidar_support_point_count": 0,
+      "semantic_diagnostic": {
+        "reviewer_decision": "UNREVIEWED",
+        "sam3_prompt": "construction material",
+        "sam3_score": 0.37109375,
+        "siglip_scores": {
+          "CAR": 0.3806346654891968,
+          "PERSON": 0.24170629680156708,
+          "UNKNOWN_OBSTACLE": 0.3776590824127197
+        }
+      },
+      "static_background": null
+    }
+  ],
+  "observation_timestamp_ns": 1735695727509441912,
+  "raw_arrays_embedded": false,
+  "schema": "e0_event_detail.sidecar.v1",
+  "sequence": "0807_4",
+  "source_annotation_ref": "outputs/annotations_train_v1/annotations.jsonl"
+}

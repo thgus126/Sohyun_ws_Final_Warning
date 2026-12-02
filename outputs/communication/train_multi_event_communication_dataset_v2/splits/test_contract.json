@@ -1,0 +1,11 @@
+{
+  "event_materialization_status": "NOT_ACCESSED_NOT_MATERIALIZED",
+  "purpose": "sequence-exclusive future evaluation contract",
+  "sensor_payload_access_count": 0,
+  "sequences": [
+    "0807_5",
+    "0807_14",
+    "0807_15"
+  ],
+  "split": "test"
+}

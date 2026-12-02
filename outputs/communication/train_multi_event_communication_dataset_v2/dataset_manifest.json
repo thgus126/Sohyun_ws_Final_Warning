@@ -1,0 +1,106 @@
+{
+  "artifact_revision": 2,
+  "changed_source_files": [],
+  "claim_boundary": [
+    "COMMUNICATION_POLICY_DEVELOPMENT_ONLY",
+    "EVENTS_ARE_NOT_OBJECT_TRACK_GT_OR_HAZARD_GT",
+    "AI_CLASSES_AND_SAM3_MASKS_ARE_NOT_FORMAL_HUMAN_GT",
+    "E1_DRAFT_GEOMETRY_IS_NOT_RUNTIME_OR_SAFETY_ELIGIBLE",
+    "NO_VALIDATION_OR_TEST_SENSOR_PAYLOAD_ACCESSED"
+  ],
+  "e3_encode_time_ms": {
+    "median": 1441.052957,
+    "p95": 1504.086453
+  },
+  "event_count": 30,
+  "event_count_by_sequence": {
+    "0807_1": 4,
+    "0807_11": 2,
+    "0807_13": 2,
+    "0807_16": 7,
+    "0807_2": 1,
+    "0807_3": 1,
+    "0807_4": 4,
+    "0807_7": 2,
+    "0807_8": 6,
+    "0807_9": 1
+  },
+  "event_definition": {
+    "active_frame": "EXISTING_NON_STATIC_LIDAR_PROPOSAL_PRESENT",
+    "max_interframe_gap_ms": 250.0,
+    "source": "configs/communication/temporal_tracking_v1.yaml"
+  },
+  "evidence_contract": {
+    "E0": "MANDATORY_COMPACT_PLUS_DETAIL_SIDECAR",
+    "E1": "FIXED_FALLBACK_ROI_PILLAR_DRAFT_GEOMETRY",
+    "E2": "PPO_JPEG_SAM3_CUTOUT_VISUAL_DRAFT",
+    "E3": "PPO_STANDALONE_H264_NO_E2_DEPENDENCY",
+    "E4": "BEST_EFFORT_OUTSIDE_PPO_NOT_MATERIALIZED"
+  },
+  "generated_at_utc": "2026-12-02T04:14:31.759718Z",
+  "geometry": {
+    "runtime_eligible": false,
+    "sha256": "add6408a70eb0db57a63cc428cc48b5edb0f805cd3ff9b7c95a6f969393e19d0",
+    "status": "DRAFT_UNAPPROVED"
+  },
+  "logical_sha256": "bc31907e0d81fe23806cc1576edfff9f1a86baaa453e6fad376472c6723b7001",
+  "model_registry_status": "NOT_ATTACHED_TRAINING_DATASET_ONLY",
+  "ns3_time_contract": {
+    "dataset_time": "OBSERVATION_TIMESTAMP_NS_PLUS_MEASURED_READY_OFFSET_MS",
+    "deadline_source": "NS3_KINEMATICS_RUNTIME",
+    "runtime_time": "NS3_SIMULATION_ABSOLUTE_MS",
+    "trigger_assignment": "LOCAL_SCENARIO_SCHEDULER"
+  },
+  "schema": "train_multi_event_communication_dataset.v1",
+  "sensor_payload_access": {
+    "e3_ffmpeg_train_rgb_frame_reads": 599,
+    "guarded_train_lidar_decodes": 30,
+    "guarded_train_rgb_decodes": 30,
+    "test_sensor_payload_reads": 0,
+    "unique_e3_train_rgb_source_files_hashed_before_after": 542,
+    "validation_sensor_payload_reads": 0
+  },
+  "source_files_hashed_before_after": 581,
+  "source_sha256": {
+    "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/configs/communication/temporal_tracking_v1.yaml": "45d072c0633b0551b8294b0214c20400b02ac09ef0c80b3c631536f04af37563",
+    "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/configs/project_t7_successor.yaml": "df1af690733ca2cc41524542d660c6ea2bf6f656a757a9cdf55ac17d90756acc",
+    "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/annotations_train_human_corrected_v1/cache/index.jsonl": "577ba9bade4be3c5bd1309ca26b01ec840a4f64b0b5834d05e36f366a2bdf1c3",
+    "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/annotations_train_v1/annotations.jsonl": "65ec0debf3e54acd4d5f4dc40011e03907759253d77cc880dd8b8228341c1b87",
+    "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/geometry_labels_train_v3/frame_labels.jsonl": "6bf521b3e62d2b93f6a1156e985b8c6fbdd4c44e1af40c434073c78acf2103e8",
+    "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/geometry_labels_train_v3/object_labels.jsonl": "22662dae632ff308a6fbed2fef9a8b348671e7d7a405093d16a58c45e06d7aa6",
+    "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/geometry_review_lidar_v5/geometry_draft.json": "add6408a70eb0db57a63cc428cc48b5edb0f805cd3ff9b7c95a6f969393e19d0",
+    "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/static_background_train_v2.json": "f0701e20f6e64d63683345eb87aed470f9fa533d0e81dd00641c7cb6683e14a9",
+    "/media/ave/T7/sohyun_ws/sohyun_rail_warning/configs/sohyun_calib.yaml": "c44b6def2917261d98abb1ad1437837561e94a542fb882ba693d4d4e45f11781"
+  },
+  "split_summary_sha256": "dd7cab5a069c416775028d11917091b82a8154fda3fb7247a95cd11494f77602",
+  "status": "PASS_TRAIN_ONLY_MULTI_EVENT_COMMUNICATION_DATASET",
+  "supersedes_for_access_accounting": "outputs/communication/train_multi_event_communication_dataset_v1",
+  "test_sequences_sealed_not_accessed": [
+    "0807_5",
+    "0807_14",
+    "0807_15"
+  ],
+  "total_evidence_bytes": {
+    "E0": 15930,
+    "E1": 82693,
+    "E2": 1568100,
+    "E3": 9502331
+  },
+  "train_sequences": [
+    "0807_1",
+    "0807_2",
+    "0807_3",
+    "0807_4",
+    "0807_7",
+    "0807_8",
+    "0807_9",
+    "0807_11",
+    "0807_13",
+    "0807_16"
+  ],
+  "validation_sequences_not_accessed": [
+    "0807_6",
+    "0807_10",
+    "0807_12"
+  ]
+}
