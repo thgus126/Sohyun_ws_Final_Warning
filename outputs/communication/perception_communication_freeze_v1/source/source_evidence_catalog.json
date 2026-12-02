@@ -1,0 +1,277 @@
+{
+  "camera_state": {
+    "source": "NOT_REEVALUATED; USED_ONLY_FOR_IMAGE_ZONE_REFERENCE",
+    "status": "UNKNOWN"
+  },
+  "channel": {
+    "concurrent_event_count": null,
+    "distance_to_enb_m": null,
+    "handover_active": null,
+    "oldest_queue_age_ms": null,
+    "queue_bytes": null,
+    "rolling_dl_goodput_mbps": null,
+    "rsrp_dbm": null,
+    "rsrq_db": null,
+    "serving_cell_changed": null,
+    "sinr_db": null,
+    "status": "NS3_TRACE_NOT_ATTACHED"
+  },
+  "claim_boundary": "Research-only human image-zone projection; operational alarm authorization remains false.",
+  "deadline": {
+    "calculation_version": null,
+    "status": "SCENARIO_NOT_ATTACHED",
+    "verification_remaining_ms": null
+  },
+  "evidence": [
+    {
+      "actual_bytes": 1049,
+      "artifact": {
+        "byte_size": 1049,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/payloads/E0/alarm_core.compact.json.gz",
+        "relative_path": "payloads/E0/alarm_core.compact.json.gz",
+        "sha256": "d1f8a4ec40133649272e32518b641b42d334663ca87a146599e0e7ccd1aab0d0"
+      },
+      "detail_sidecar": {
+        "byte_size": 39741,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/payloads/E0/e0_detail_0807_10_000029.json",
+        "relative_path": "payloads/E0/e0_detail_0807_10_000029.json",
+        "sha256": "aa6cb0fa415ada0c644972f24d7532dddd8a5a842b254ea9ab9d7679c7ba6cfc"
+      },
+      "driver_decision": {
+        "byte_size": 2305,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/driver_evidence_decision.json",
+        "relative_path": "driver_evidence_decision.json",
+        "sha256": "42a8c5010532f9b008f10b556a877dc773ca75994591c5e192128aa594d654bd"
+      },
+      "evidence_id": "E0",
+      "format": "GZIP_CANONICAL_JSON_E0_COMPACT_V2",
+      "generated_at_utc": "2026-12-02T02:53:34.747656+00:00",
+      "legacy_full_e0": {
+        "byte_size": 1292,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/payloads/E0/alarm_core.full_legacy.json.gz",
+        "relative_path": "payloads/E0/alarm_core.full_legacy.json.gz",
+        "sha256": "4a8f5340a8121215eb0a24f71f06bc75b497b60a553553128066f6f2e0a28fdd"
+      },
+      "materialization_ms": 22.804106,
+      "motion_risk_diagnostic": {
+        "byte_size": 11554,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/motion_risk_diagnostic.json",
+        "relative_path": "motion_risk_diagnostic.json",
+        "sha256": "66508f39436bac762244a31057afe97b4755ca671ddcaf8bf9095521bc972ada"
+      },
+      "review_json": {
+        "byte_size": 2457,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/payloads/E0/alarm_core.compact.json",
+        "relative_path": "payloads/E0/alarm_core.compact.json",
+        "sha256": "3f3b62d4dd7c7dee8bbd25f6992f6d8fa913a1d92e7f477771f4b2365dc34c90"
+      },
+      "selection_role": "FIXED_MANDATORY",
+      "status": "READY"
+    },
+    {
+      "actual_bytes": 19078,
+      "artifact": {
+        "byte_size": 19078,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/payloads/E1/roi_pillars.e1pb.zst",
+        "relative_path": "payloads/E1/roi_pillars.e1pb.zst",
+        "sha256": "96407289c7f84ecfde39a3a584cdb1de158bcb5d3605a4513b4259a1d0a36c92"
+      },
+      "display_artifact": {
+        "byte_size": 109482,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/display/e1_driver_topdown.png",
+        "relative_path": "display/e1_driver_topdown.png",
+        "sha256": "84759e3c1e595cb2fbf0a427c92abe082d3a36efd383b03cb7dcb67f60436b70"
+      },
+      "display_artifacts_not_transmitted": {
+        "camera_zone_reference": {
+          "byte_size": 3972012,
+          "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/display/image_zone_camera_reference.png",
+          "relative_path": "display/image_zone_camera_reference.png",
+          "sha256": "0fd281857e706066d169d9971cf51a9d539f55b0cb044651b43bff42103d51fe"
+        },
+        "debug_unchanged": {
+          "byte_size": 161520,
+          "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/display/e1_debug_unchanged.png",
+          "relative_path": "display/e1_debug_unchanged.png",
+          "sha256": "a871e7de66e791310c3645c5aedd3bf30379d556d7207128957bcd25d5fe0141"
+        },
+        "driver_legacy": {
+          "byte_size": 188522,
+          "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/display/e1_driver_legacy.png",
+          "relative_path": "display/e1_driver_legacy.png",
+          "sha256": "d02b572af1567292f7491daa6ff44ebf3787ecdb0f6ed3f336e46e77dc2832ee"
+        },
+        "driver_topdown_map": {
+          "byte_size": 109482,
+          "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/display/e1_driver_topdown.png",
+          "relative_path": "display/e1_driver_topdown.png",
+          "sha256": "84759e3c1e595cb2fbf0a427c92abe082d3a36efd383b03cb7dcb67f60436b70"
+        },
+        "operator_unchanged": {
+          "byte_size": 296062,
+          "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/display/e1_operator_unchanged.png",
+          "relative_path": "display/e1_operator_unchanged.png",
+          "sha256": "323530c852416e2f1d3e1d31c8233c525b87228d41024069728a6895c073be18"
+        }
+      },
+      "driver_decision": {
+        "byte_size": 2305,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/driver_evidence_decision.json",
+        "relative_path": "driver_evidence_decision.json",
+        "sha256": "42a8c5010532f9b008f10b556a877dc773ca75994591c5e192128aa594d654bd"
+      },
+      "evidence_id": "E1",
+      "format": "ZSTD_SPARSE_ROI_PILLARS",
+      "generated_at_utc": "2026-11-25T05:49:09.063734+00:00",
+      "image_zone_assignment": {
+        "byte_size": 6526,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/e1_image_zone_assignment.json",
+        "relative_path": "e1_image_zone_assignment.json",
+        "sha256": "f0761f9f43fe33296e70df063d4766a142d40246708e0c38126182488392637f"
+      },
+      "materialization_ms": 1537.649974,
+      "representation": {
+        "cell_size_m": 0.05,
+        "coordinate_frame": "TRACK_XY_METRES_Z_TRACK_METRES",
+        "geometry_status": "DRAFT_UNAPPROVED",
+        "lossless": false,
+        "maximum_axis_quantization_error_m": 0.025,
+        "protected_point_preservation_ratio": 1.0,
+        "runtime_eligible": false,
+        "schema": "e1_roi_pillar_bev.v1"
+      },
+      "selection_role": "MASKED_PPO",
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "actual_bytes": 58922,
+      "artifact": {
+        "byte_size": 58922,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/payloads/E2/current.jpg",
+        "relative_path": "payloads/E2/current.jpg",
+        "sha256": "ddd09e0d763b653a9976c78840b2cfd52ce3f92498d684b74aa63da7b89eb288"
+      },
+      "crossing_passage_overlay": {
+        "changes_behavior_or_zone_decision": false,
+        "fill": "NEUTRAL_GRAY_ALPHA_48_OF_255",
+        "outline": "SOLID_LIGHT_GRAY_3PX_AT_SOURCE_RESOLUTION",
+        "source": "ACCEPTED_VEHICLE_AND_PEDESTRIAN_IMAGE_POLYGON",
+        "vertex_count": 5
+      },
+      "display_mode": "SHARED_E0_E1_E2_DECISION_WITH_BOUND_SAM3_CUTOUTS",
+      "driver_decision": {
+        "byte_size": 2305,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/driver_evidence_decision.json",
+        "relative_path": "driver_evidence_decision.json",
+        "sha256": "42a8c5010532f9b008f10b556a877dc773ca75994591c5e192128aa594d654bd"
+      },
+      "evidence_id": "E2",
+      "format": "JPEG_Q60_SHARED_DECISION_ZONE_AND_SAM3_CUTOUT_OVERLAY",
+      "generated_at_utc": "2026-11-25T05:49:09.063734+00:00",
+      "materialization_ms": 153.097169,
+      "overlay_claim_boundary": "Human image zones are a visual reference. Object class, behavior state, and reason are read from the same driver decision as E0 and E1. The SAM3 cutout is a draft visualization, not a camera ground-truth mask, and it does not replace raw LiDAR geometry.",
+      "overlay_source_not_transmitted": {
+        "byte_size": 3972012,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/display/image_zone_camera_reference.png",
+        "relative_path": "display/image_zone_camera_reference.png",
+        "sha256": "0fd281857e706066d169d9971cf51a9d539f55b0cb044651b43bff42103d51fe"
+      },
+      "raw_source_sidecar_not_transmitted": {
+        "byte_size": 61516,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/display/e2_raw_unchanged.jpg",
+        "relative_path": "display/e2_raw_unchanged.jpg",
+        "sha256": "4abcd639b0dfee3f9f43fe6c6c7e16e74d211f36055e633afe74a30ed8331f8e"
+      },
+      "render_audit": {
+        "byte_size": 2750,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/e2_render_audit.json",
+        "relative_path": "e2_render_audit.json",
+        "sha256": "67465bef275b3c12d91dfe642a0cd7b96385818a44be0326c8f32e2d22e91757"
+      },
+      "sam3_annotation_source": {
+        "association_key": "proposal_id",
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/annotations_val_v1/annotations.jsonl",
+        "sha256": "4aa9bb68ce91a9b7a2f4f5e749f85602346aca7a9cc492bf5c96f02f2fcd4c9f"
+      },
+      "selection_role": "MASKED_PPO",
+      "status": "READY"
+    },
+    {
+      "actual_bytes": 411754,
+      "artifact": {
+        "byte_size": 411754,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/payloads/E3/e2_prefix_plus_continuation.e3bundle",
+        "relative_path": "payloads/E3/e2_prefix_plus_continuation.e3bundle",
+        "sha256": "12d62f592093b40da46ec4722691b902f1b2a5ed61015623aaa51268137963fe"
+      },
+      "evidence_id": "E3",
+      "extends_evidence_id": "E2",
+      "format": "E2_EXACT_PREFIX_PLUS_H264_MP4_CONTINUATION",
+      "generated_at_utc": "2026-11-25T05:49:09.063734+00:00",
+      "materialization_ms": 6772.977285,
+      "prefix": {
+        "continuation_artifact": {
+          "byte_size": 350238,
+          "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/payloads/E3/continuation.mp4",
+          "relative_path": "payloads/E3/continuation.mp4",
+          "sha256": "ea813d52cc649a95f4015e9198f65ca34f5b8e50bf1dc37ec9a20e67f2099b2d"
+        },
+        "continuation_bytes": 350238,
+        "evidence_id": "E2",
+        "prefix_bytes": 61516
+      },
+      "review_artifact_not_transmitted": {
+        "byte_size": 412812,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/display/e3_review.mp4",
+        "relative_path": "display/e3_review.mp4",
+        "sha256": "bd0729018af3a5c11d106270bf03a89383e32e83e986bdbd3b701c6f09439bc2"
+      },
+      "selection_role": "MASKED_PPO",
+      "status": "READY"
+    },
+    {
+      "actual_bytes": 1163152,
+      "controller_status": "NOT_IMPLEMENTED_MATERIALIZER_ONLY",
+      "evidence_id": "E4",
+      "format": "HLS_VOD_TS_SEGMENTS",
+      "generated_at_utc": "2026-11-25T05:49:09.063734+00:00",
+      "materialization_ms": 3979.551904,
+      "review_artifact_not_stream_accounting": {
+        "byte_size": 1127929,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/stream/E4/e4_review.mp4",
+        "relative_path": "stream/E4/e4_review.mp4",
+        "sha256": "ed3078d9c9d87792f3c5a834eae5a8121886fc34b2fc2560ac8f14abc6ee9725"
+      },
+      "selection_role": "BEST_EFFORT_STREAM_OUTSIDE_PPO",
+      "status": "STREAM_AVAILABLE_REPLAY_ONLY",
+      "stream_manifest": {
+        "byte_size": 6133,
+        "duration_s": 6.1,
+        "path": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28/e4_stream_manifest.json",
+        "relative_path": "e4_stream_manifest.json",
+        "segment_count": 7,
+        "sha256": "7e634a68f16cb6605392fc89ca020d989b1100411d4c3c72e5e5953b4111e9b6",
+        "stall_status": "PENDING_PLAYER_OR_NS3_REPLAY"
+      }
+    }
+  ],
+  "identity": {
+    "event_id": "0807_10:000029",
+    "run_id": "e0-e4-shared-driver-decision-0807_10-000029-v17",
+    "scene_id": "0807_10"
+  },
+  "schema": "evidence_catalog.v2",
+  "time": {
+    "t_decision_ms": 1735696155019.7876,
+    "t_obs_ms": 1735696155019.7876,
+    "time_basis": "DATASET_SYNC_OBSERVATION_REPLAY_NOT_WALL_CLOCK"
+  },
+  "transport": {
+    "fragment_pacing_ms": null,
+    "fragment_payload_bytes": null
+  },
+  "trigger": {
+    "source_frame_id": "000029",
+    "type": "EVENT_STARTED"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "lightgbm": {
+    "reason": "NO_TRAINED_FROZEN_MODEL_PRESENT_IN_SERVER_WORKSPACE",
+    "required_features": [
+      "optional_payload_bytes",
+      "e0_bytes_ahead",
+      "e1_fallback_bytes_ahead",
+      "fragment_count",
+      "fragment_pacing_ms",
+      "rolling_dl_goodput_mbps",
+      "queue_bytes",
+      "oldest_queue_age_ms",
+      "rsrp_dbm",
+      "rsrq_db",
+      "sinr_db",
+      "handover_active",
+      "serving_cell_changed",
+      "distance_to_enb_m",
+      "event_age_ms",
+      "deadline_slack_ms",
+      "concurrent_event_count",
+      "contains_e2",
+      "contains_e3"
+    ],
+    "status": "NOT_ATTACHED"
+  },
+  "masked_ppo": {
+    "action_ids": [
+      "A0_NONE",
+      "A1_E2",
+      "A2_E3",
+      "A3_E2_E3"
+    ],
+    "reason": "NO_TRAINED_FROZEN_MODEL_PRESENT_IN_SERVER_WORKSPACE",
+    "required_observation_features": [
+      "camera_clean",
+      "camera_degraded",
+      "camera_unavailable",
+      "camera_unknown",
+      "deadline_slack_ms",
+      "event_age_ms",
+      "rolling_dl_goodput_mbps",
+      "queue_bytes",
+      "oldest_queue_age_ms",
+      "sinr_db",
+      "handover_active",
+      "concurrent_event_count",
+      "e2_latest_bytes",
+      "e3_latest_bytes",
+      "e2_ready",
+      "e3_ready",
+      "e2_delivery_q90_ms",
+      "e3_delivery_q90_ms",
+      "e2_e3_delivery_q90_ms"
+    ],
+    "status": "NOT_ATTACHED"
+  },
+  "production_models_attached": false,
+  "schema": "evidence_model_registry.freeze.v1"
+}

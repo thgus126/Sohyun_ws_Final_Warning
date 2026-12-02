@@ -1,0 +1,354 @@
+{
+  "canonical_artifact": {
+    "byte_size": 412812,
+    "codec": "H264_LIBX264_YUV420P",
+    "crf": 23,
+    "fps": 9.999808103682492,
+    "frame_count": 21,
+    "max_width": 640,
+    "path": "standalone_clip.mp4",
+    "sha256": "da56146e2ff7e683a5bbc5cd9e758d5db3f54b024fe11ab4506951bcd8e83d80"
+  },
+  "capture_duration_ms": 1999.931782,
+  "claim_boundary": "Offline server timing for one frozen validation clip; not an operational worst-case latency guarantee.",
+  "codec_configuration": {
+    "audio": false,
+    "codec": "H264_LIBX264_YUV420P",
+    "crf": 23,
+    "max_width": 640,
+    "preset": "medium"
+  },
+  "created_at_utc": "2026-12-02T03:15:25.364400+00:00",
+  "environment": {
+    "ffmpeg": "ffmpeg version 4.2.7-0ubuntu0.1 Copyright (c) 2000-2022 the FFmpeg developers",
+    "platform": "Linux-5.15.0-1056-aws-x86_64-with-glibc2.31",
+    "python": "3.12.13"
+  },
+  "fps_from_recorded_timestamps": 9.999808103682492,
+  "frame_count": 21,
+  "frame_ids": [
+    "000029",
+    "000030",
+    "000031",
+    "000032",
+    "000033",
+    "000034",
+    "000035",
+    "000036",
+    "000037",
+    "000038",
+    "000039",
+    "000040",
+    "000041",
+    "000042",
+    "000043",
+    "000044",
+    "000045",
+    "000046",
+    "000047",
+    "000048",
+    "000049"
+  ],
+  "lidar_payload_access_count": 0,
+  "measurement": {
+    "excludes": [
+      "CAPTURE_WAIT",
+      "PERCEPTION",
+      "NETWORK_DELIVERY",
+      "E2_ENCODING",
+      "E2_PREFIX_PACKAGING",
+      "E4_HLS_MATERIALIZATION"
+    ],
+    "median_ms": 1498.497467,
+    "p95_ms": 1508.5283533999998,
+    "repeat_count": 5,
+    "samples_ms": [
+      1498.497467,
+      1472.944785,
+      1486.500212,
+      1498.792787,
+      1510.962245
+    ],
+    "scope": "STANDALONE_E3_H264_ENCODING_AND_MP4_FINALIZATION_ONLY",
+    "selected_encode_budget": "MEASURED_P95_MS",
+    "warmup_count": 1
+  },
+  "raw_camera_timestamps_ns": [
+    1735696155013863972,
+    1735696155113641412,
+    1735696155213699437,
+    1735696155313906139,
+    1735696155413982725,
+    1735696155513935980,
+    1735696155614086456,
+    1735696155713902491,
+    1735696155813954821,
+    1735696155913955565,
+    1735696156013959605,
+    1735696156113857370,
+    1735696156213693342,
+    1735696156313934573,
+    1735696156413995255,
+    1735696156513937374,
+    1735696156613954695,
+    1735696156713664327,
+    1735696156813707249,
+    1735696156913868510,
+    1735696157013961097
+  ],
+  "readiness_contract": {
+    "capture_duration_ms": 1999.931782,
+    "formula": "ready_time_ms = trigger_time_ms + capture_duration_ms + measured_encode_p95_ms",
+    "measured_encode_p95_ms": 1508.5283533999998,
+    "ready_offset_ms": 3508.4601353999997
+  },
+  "schema": "e3_standalone_encoding_benchmark.v1",
+  "sealed_test_payload_access_count": 0,
+  "sequence": "0807_10",
+  "source_bundle": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28",
+  "source_bundle_manifest_sha256": "a1ba1de638b2b49e4a60101e28a4a99859860e00f8960d3fa7a527346be3855f",
+  "source_integrity": {
+    "after": {
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000029_1735696155_013863972.png": {
+        "byte_size": 5304317,
+        "mtime_ns": 1786093534000000000,
+        "sha256": "1e46e5cd4ff7d8bcbd4c9dca771c060ccc8e24394fa728c5f239731160189008"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000030_1735696155_113641412.png": {
+        "byte_size": 5297512,
+        "mtime_ns": 1786093535000000000,
+        "sha256": "c50479fcf6192a861996a9cc3498c05c8a3af9a767c148c197145982d577a05f"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000031_1735696155_213699437.png": {
+        "byte_size": 5287093,
+        "mtime_ns": 1786093535000000000,
+        "sha256": "bf6c395aad63260bcb5418f17020169cc0fde38f98cb5593d1447980a0c04e28"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000032_1735696155_313906139.png": {
+        "byte_size": 5283252,
+        "mtime_ns": 1786093535000000000,
+        "sha256": "886b26292e635a3f6f328a165b12768fcf9b8568305351753a9c1ab44731c0d7"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000033_1735696155_413982725.png": {
+        "byte_size": 5288632,
+        "mtime_ns": 1786093536000000000,
+        "sha256": "e4695a9ec370a39471b84e1d053ed3aa468a1f79a664661536b00f3900f19c12"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000034_1735696155_513935980.png": {
+        "byte_size": 5287714,
+        "mtime_ns": 1786093536000000000,
+        "sha256": "5edfcc6e0fb5e37e8ec4ad68740fbc7ae7033bec845b0bc28c9a2896c1b49ac1"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000035_1735696155_614086456.png": {
+        "byte_size": 5273466,
+        "mtime_ns": 1786093537000000000,
+        "sha256": "0eb653d9ced15169b40ec99b0cfa3afeef4c951d2f120aafb6ce5b8029e70fa0"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000036_1735696155_713902491.png": {
+        "byte_size": 5263530,
+        "mtime_ns": 1786093537000000000,
+        "sha256": "e4ac7c7e5cfea1bcb72b246b5dd38e7019bd0a37ad2e1d0015117618dcf07091"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000037_1735696155_813954821.png": {
+        "byte_size": 5253594,
+        "mtime_ns": 1786093537000000000,
+        "sha256": "1030b796c4a5ccc704c08fb70122485951af9dfac5064646c545a44981c5a81f"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000038_1735696155_913955565.png": {
+        "byte_size": 5235949,
+        "mtime_ns": 1786093538000000000,
+        "sha256": "0ce54eb58a65a55d437d6556448d41e7cfd577fe86e88afbc18ee05f968868bc"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000039_1735696156_013959605.png": {
+        "byte_size": 5221977,
+        "mtime_ns": 1786093538000000000,
+        "sha256": "4553d37f880385bfeeb7b6bb2dda0b636c534839ff726cdcd497937a86ec268b"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000040_1735696156_113857370.png": {
+        "byte_size": 5209049,
+        "mtime_ns": 1786093539000000000,
+        "sha256": "27a70fe3acbde1a8b59f87e6a83b1ac42d0d16d4925bcf4f7dc075de32350aff"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000041_1735696156_213693342.png": {
+        "byte_size": 5198973,
+        "mtime_ns": 1786093539000000000,
+        "sha256": "eb40dee3a30de8d805211fee10421d669fdcd97274a9fb645f16b4290eb1897f"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000042_1735696156_313934573.png": {
+        "byte_size": 5186658,
+        "mtime_ns": 1786093539000000000,
+        "sha256": "b6e35d63feee6a46f1184b31ee8d84c5db6f39d22131d4a035ab4b7cfa3f2c0f"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000043_1735696156_413995255.png": {
+        "byte_size": 5177186,
+        "mtime_ns": 1786093540000000000,
+        "sha256": "3099286b692579af72588108840978c909de3ab4169465e08882098b90155b84"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000044_1735696156_513937374.png": {
+        "byte_size": 5166065,
+        "mtime_ns": 1786093540000000000,
+        "sha256": "443b4a32c846e58513ac06798368e62a0ea1e6136986a22f62a9055f9cbf754b"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000045_1735696156_613954695.png": {
+        "byte_size": 5136013,
+        "mtime_ns": 1786093541000000000,
+        "sha256": "100d70b04b2506bb2ac494e91d470c28f3795455266ac846e723c7ea5b9a5379"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000046_1735696156_713664327.png": {
+        "byte_size": 5100958,
+        "mtime_ns": 1786093541000000000,
+        "sha256": "7bb3dc7a7c0b2856faa1f23e76acf33f60733d69d0f6a8b9bfcec9eddbb78f7d"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000047_1735696156_813707249.png": {
+        "byte_size": 5081333,
+        "mtime_ns": 1786093541000000000,
+        "sha256": "09eb1f07bf7c05ea68b2e6dcfca23a8f75331504b5803b68807743d889eb576d"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000048_1735696156_913868510.png": {
+        "byte_size": 5067809,
+        "mtime_ns": 1786093542000000000,
+        "sha256": "301084248fbc9a68344a26b2a3b29d6d9c675d56cc40a7488ebcb21d40a8fab2"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000049_1735696157_013961097.png": {
+        "byte_size": 5056415,
+        "mtime_ns": 1786093542000000000,
+        "sha256": "86bbd8bf61ea5254d03402ac7ba60b04c3a9f1f0001323a159a8c31bfa91886c"
+      }
+    },
+    "before": {
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000029_1735696155_013863972.png": {
+        "byte_size": 5304317,
+        "mtime_ns": 1786093534000000000,
+        "sha256": "1e46e5cd4ff7d8bcbd4c9dca771c060ccc8e24394fa728c5f239731160189008"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000030_1735696155_113641412.png": {
+        "byte_size": 5297512,
+        "mtime_ns": 1786093535000000000,
+        "sha256": "c50479fcf6192a861996a9cc3498c05c8a3af9a767c148c197145982d577a05f"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000031_1735696155_213699437.png": {
+        "byte_size": 5287093,
+        "mtime_ns": 1786093535000000000,
+        "sha256": "bf6c395aad63260bcb5418f17020169cc0fde38f98cb5593d1447980a0c04e28"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000032_1735696155_313906139.png": {
+        "byte_size": 5283252,
+        "mtime_ns": 1786093535000000000,
+        "sha256": "886b26292e635a3f6f328a165b12768fcf9b8568305351753a9c1ab44731c0d7"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000033_1735696155_413982725.png": {
+        "byte_size": 5288632,
+        "mtime_ns": 1786093536000000000,
+        "sha256": "e4695a9ec370a39471b84e1d053ed3aa468a1f79a664661536b00f3900f19c12"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000034_1735696155_513935980.png": {
+        "byte_size": 5287714,
+        "mtime_ns": 1786093536000000000,
+        "sha256": "5edfcc6e0fb5e37e8ec4ad68740fbc7ae7033bec845b0bc28c9a2896c1b49ac1"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000035_1735696155_614086456.png": {
+        "byte_size": 5273466,
+        "mtime_ns": 1786093537000000000,
+        "sha256": "0eb653d9ced15169b40ec99b0cfa3afeef4c951d2f120aafb6ce5b8029e70fa0"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000036_1735696155_713902491.png": {
+        "byte_size": 5263530,
+        "mtime_ns": 1786093537000000000,
+        "sha256": "e4ac7c7e5cfea1bcb72b246b5dd38e7019bd0a37ad2e1d0015117618dcf07091"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000037_1735696155_813954821.png": {
+        "byte_size": 5253594,
+        "mtime_ns": 1786093537000000000,
+        "sha256": "1030b796c4a5ccc704c08fb70122485951af9dfac5064646c545a44981c5a81f"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000038_1735696155_913955565.png": {
+        "byte_size": 5235949,
+        "mtime_ns": 1786093538000000000,
+        "sha256": "0ce54eb58a65a55d437d6556448d41e7cfd577fe86e88afbc18ee05f968868bc"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000039_1735696156_013959605.png": {
+        "byte_size": 5221977,
+        "mtime_ns": 1786093538000000000,
+        "sha256": "4553d37f880385bfeeb7b6bb2dda0b636c534839ff726cdcd497937a86ec268b"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000040_1735696156_113857370.png": {
+        "byte_size": 5209049,
+        "mtime_ns": 1786093539000000000,
+        "sha256": "27a70fe3acbde1a8b59f87e6a83b1ac42d0d16d4925bcf4f7dc075de32350aff"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000041_1735696156_213693342.png": {
+        "byte_size": 5198973,
+        "mtime_ns": 1786093539000000000,
+        "sha256": "eb40dee3a30de8d805211fee10421d669fdcd97274a9fb645f16b4290eb1897f"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000042_1735696156_313934573.png": {
+        "byte_size": 5186658,
+        "mtime_ns": 1786093539000000000,
+        "sha256": "b6e35d63feee6a46f1184b31ee8d84c5db6f39d22131d4a035ab4b7cfa3f2c0f"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000043_1735696156_413995255.png": {
+        "byte_size": 5177186,
+        "mtime_ns": 1786093540000000000,
+        "sha256": "3099286b692579af72588108840978c909de3ab4169465e08882098b90155b84"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000044_1735696156_513937374.png": {
+        "byte_size": 5166065,
+        "mtime_ns": 1786093540000000000,
+        "sha256": "443b4a32c846e58513ac06798368e62a0ea1e6136986a22f62a9055f9cbf754b"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000045_1735696156_613954695.png": {
+        "byte_size": 5136013,
+        "mtime_ns": 1786093541000000000,
+        "sha256": "100d70b04b2506bb2ac494e91d470c28f3795455266ac846e723c7ea5b9a5379"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000046_1735696156_713664327.png": {
+        "byte_size": 5100958,
+        "mtime_ns": 1786093541000000000,
+        "sha256": "7bb3dc7a7c0b2856faa1f23e76acf33f60733d69d0f6a8b9bfcec9eddbb78f7d"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000047_1735696156_813707249.png": {
+        "byte_size": 5081333,
+        "mtime_ns": 1786093541000000000,
+        "sha256": "09eb1f07bf7c05ea68b2e6dcfca23a8f75331504b5803b68807743d889eb576d"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000048_1735696156_913868510.png": {
+        "byte_size": 5067809,
+        "mtime_ns": 1786093542000000000,
+        "sha256": "301084248fbc9a68344a26b2a3b29d6d9c675d56cc40a7488ebcb21d40a8fab2"
+      },
+      "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_10/front_l/000049_1735696157_013961097.png": {
+        "byte_size": 5056415,
+        "mtime_ns": 1786093542000000000,
+        "sha256": "86bbd8bf61ea5254d03402ac7ba60b04c3a9f1f0001323a159a8c31bfa91886c"
+      }
+    },
+    "changed_file_count": 0,
+    "changed_files": [],
+    "file_count": 21
+  },
+  "split": "val",
+  "sync_timestamps_ns": [
+    1735696155019787418,
+    1735696155119716036,
+    1735696155219719310,
+    1735696155319784320,
+    1735696155419948416,
+    1735696155519813924,
+    1735696155619835396,
+    1735696155719732745,
+    1735696155819723133,
+    1735696155919761861,
+    1735696156019784018,
+    1735696156119683361,
+    1735696156219517201,
+    1735696156319696475,
+    1735696156419720025,
+    1735696156519714317,
+    1735696156619691631,
+    1735696156719587800,
+    1735696156819633067,
+    1735696156919633631,
+    1735696157019719200
+  ],
+  "window_time_basis": "FROZEN_SYNCHRONIZED_SAMPLE_TIMESTAMP_NS"
+}

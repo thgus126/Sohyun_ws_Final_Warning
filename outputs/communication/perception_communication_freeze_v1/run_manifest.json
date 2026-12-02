@@ -1,0 +1,104 @@
+{
+  "claim_boundary": "Frozen research replay interface only; no operational railway-safety or LTE-R claim.",
+  "created_at_utc": "2026-12-02T03:15:47.466013+00:00",
+  "deadline_source": "NS3_KINEMATICS_RUNTIME",
+  "deadline_status": "PENDING_NS3_RUNTIME_RESOLUTION",
+  "direction": "DOWNLINK",
+  "e3_benchmark_sha256": "4bb73cf0c00a257458de9461d864faf486f149576a221ef03fd104a2d440b0ca",
+  "event_count": 1,
+  "evidence_version_count": 5,
+  "files": {
+    "README.md": {
+      "byte_size": 830,
+      "sha256": "9d974847b0e06991e3137c8eb9b3ac252b4b77449a413df0a83ac2e6cb36da2c"
+    },
+    "checksums.sha256": {
+      "byte_size": 1622,
+      "sha256": "3f46c3ef29e9a0cf0c528c056a3b8337f5e6c6d778696de923312d11b0c0a0c6"
+    },
+    "contracts/action_mapping.json": {
+      "byte_size": 1390,
+      "sha256": "79c0622129a4abc97a7b65995e349a3f455b9e54249ae560937a07b67ead3dbc"
+    },
+    "contracts/feature_schema.json": {
+      "byte_size": 1520,
+      "sha256": "0a15d253e30d18117abcef91675865e2f71401a873c7f2cb3641bb51de11f2db"
+    },
+    "contracts/policy_contract.json": {
+      "byte_size": 499,
+      "sha256": "bbcc57d55ff4564914f7d68d1c97b25acc769fca2a592e6a8f7dfd9ba97a729a"
+    },
+    "evidence_catalog.jsonl": {
+      "byte_size": 3475,
+      "sha256": "1d3cca49c0b642b8f67a2102183d03d28ba968f3472d8cb73ea15a6b735cdf1f"
+    },
+    "hazard_events.jsonl": {
+      "byte_size": 291,
+      "sha256": "031cf5ece343eafbc2630ab4932a565253a1de3c352a07b50b661fcf53228fca"
+    },
+    "models/model_registry.json": {
+      "byte_size": 1459,
+      "sha256": "8e51270284beecc241ee8c7f2146d5579de70a79cecdfae77a9d172cbe1a0594"
+    },
+    "ns3_candidate_arrivals.csv": {
+      "byte_size": 703,
+      "sha256": "3341fed028e7680014166f6a1756599be8872b534e938436d08d23cf09736afc"
+    },
+    "payloads/E0/v1/alarm_core.compact.json.gz": {
+      "byte_size": 1049,
+      "sha256": "d1f8a4ec40133649272e32518b641b42d334663ca87a146599e0e7ccd1aab0d0"
+    },
+    "payloads/E1/v1/roi_pillars.e1pb.zst": {
+      "byte_size": 19078,
+      "sha256": "96407289c7f84ecfde39a3a584cdb1de158bcb5d3605a4513b4259a1d0a36c92"
+    },
+    "payloads/E2/v1/current.jpg": {
+      "byte_size": 58922,
+      "sha256": "ddd09e0d763b653a9976c78840b2cfd52ce3f92498d684b74aa63da7b89eb288"
+    },
+    "payloads/E3/v1/standalone_clip.mp4": {
+      "byte_size": 412812,
+      "sha256": "da56146e2ff7e683a5bbc5cd9e758d5db3f54b024fe11ab4506951bcd8e83d80"
+    },
+    "payloads/E4/v1/best_effort_replay.mp4": {
+      "byte_size": 1127929,
+      "sha256": "ed3078d9c9d87792f3c5a834eae5a8121886fc34b2fc2560ac8f14abc6ee9725"
+    },
+    "scenario_requirements.json": {
+      "byte_size": 972,
+      "sha256": "f52c15a89b91b60694021d96f3a28ed18e5e36102f67ad814864ab48050fc087"
+    },
+    "source/e3_standalone_benchmark.json": {
+      "byte_size": 14851,
+      "sha256": "4bb73cf0c00a257458de9461d864faf486f149576a221ef03fd104a2d440b0ca"
+    },
+    "source/source_evidence_catalog.json": {
+      "byte_size": 13791,
+      "sha256": "35f16cfa66620381ca8fb39de0e1b41cdc03ddcfbcbc2f6acb096bc21b360503"
+    },
+    "tools/validate_bundle.py": {
+      "byte_size": 7974,
+      "sha256": "2f9bc28fc95b97e1330137b937247883155c5d7a9417e328edaf7be7dfd9520b"
+    },
+    "validation_report.json": {
+      "byte_size": 242,
+      "sha256": "0948618dd103943dfdad04d01c316357ea21275d13ddf5708447612f994ab6e0"
+    }
+  },
+  "freeze_scope": [
+    "E2_SAM3_CUTOUT_REPRESENTATION",
+    "E3_STANDALONE_H264_CODEC_AND_MEASURED_READINESS",
+    "E0_E1_FIXED_AND_E2_E3_PPO_ACTION_SEMANTICS",
+    "ABSOLUTE_NS3_TRIGGER_AND_READY_TIMES",
+    "NS3_RUNTIME_KINEMATICS_DEADLINE_CONTRACT",
+    "FEATURE_SCHEMA_AND_ACTION_MAPPING",
+    "SHA256_BOUND_TRANSFER_VALIDATOR"
+  ],
+  "models_attached": false,
+  "production_eligible": false,
+  "run_id": "perception-communication-freeze-v1",
+  "schema": "perception_communication_freeze.v1",
+  "source_bundle": "/media/ave/T7/sohyun_ws/Sohyun_ws_Final_Warning/outputs/evidence_value/e0_e4_0807_10_000029_sam3_cutout_v28",
+  "source_catalog_sha256": "35f16cfa66620381ca8fb39de0e1b41cdc03ddcfbcbc2f6acb096bc21b360503",
+  "time_basis": "NS3_SIMULATION_ABSOLUTE_MS"
+}

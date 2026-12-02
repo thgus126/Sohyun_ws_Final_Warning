@@ -1,0 +1,9 @@
+{
+  "deadline_source": "NS3_KINEMATICS_RUNTIME",
+  "evidence_version_count": 5,
+  "file_count": 18,
+  "models_attached": false,
+  "production_eligible": false,
+  "schema": "perception_communication_freeze_validation.v1",
+  "status": "PASS"
+}

@@ -1,0 +1,28 @@
+{
+  "deadline_source": "NS3_KINEMATICS_RUNTIME",
+  "deadline_status": "PENDING_NS3_RUNTIME_RESOLUTION",
+  "required_runtime_inputs": [
+    "train_along_track_position_m",
+    "conflict_point_along_track_m",
+    "train_speed_mps",
+    "braking_profile_id",
+    "reaction_or_command_latency_s",
+    "brake_deceleration_mps2",
+    "safety_margin_m",
+    "reader_decision_time_s"
+  ],
+  "required_runtime_outputs": [
+    "verification_deadline_time_ms",
+    "deadline_calculation_version",
+    "deadline_input_snapshot"
+  ],
+  "runtime_rules": [
+    "Resolve one absolute deadline before policy inference.",
+    "Do not persist a made-up deadline when any required input is missing.",
+    "Transmit E0 immediately even when the deadline is unavailable or already passed.",
+    "E1 remains a fixed fallback; PPO selects only E2/E3."
+  ],
+  "schema": "scenario_kinematics_requirements.v1",
+  "time_basis": "NS3_SIMULATION_ABSOLUTE_MS",
+  "verification_deadline_time_ms": null
+}

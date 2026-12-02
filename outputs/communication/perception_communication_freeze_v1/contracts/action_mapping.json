@@ -1,0 +1,56 @@
+{
+  "E4": {
+    "controller": "SEPARATE_BEST_EFFORT_STREAM_CONTROLLER",
+    "ppo_selected": false,
+    "selection_role": "BEST_EFFORT_STREAM_OUTSIDE_PPO"
+  },
+  "codec_dependency_rule": "Dependencies are resolved only from per-version codec_dependencies. E3 has no implicit E2 dependency.",
+  "fixed_rules": {
+    "E0": {
+      "continues_after_deadline": true,
+      "rule": "SEND_FIRST_AT_OR_AFTER_READY_TIME",
+      "selection_role": "FIXED_MANDATORY"
+    },
+    "E1": {
+      "excluded_from_ppo": true,
+      "fallback_conditions": [
+        "CAMERA_DEGRADED_OR_UNAVAILABLE",
+        "NO_VALID_PPO_ACTION",
+        "PPO_SELECTS_A0_NONE"
+      ],
+      "refresh_rule": "WHILE_EVENT_ACTIVE_SEND_NEWER_READY_VERSION_IF_CONTENT_CHANGED; SUPERSEDE_UNSENT_OLDER_VERSION",
+      "rule": "LATEST_READY_VERSION_WHEN_FALLBACK_ACTIVE",
+      "selection_role": "FIXED_FALLBACK"
+    }
+  },
+  "ppo_actions": [
+    {
+      "action_id": "A0_NONE",
+      "action_index": 0,
+      "evidence_ids": []
+    },
+    {
+      "action_id": "A1_E2",
+      "action_index": 1,
+      "evidence_ids": [
+        "E2"
+      ]
+    },
+    {
+      "action_id": "A2_E3",
+      "action_index": 2,
+      "evidence_ids": [
+        "E3"
+      ]
+    },
+    {
+      "action_id": "A3_E2_E3",
+      "action_index": 3,
+      "evidence_ids": [
+        "E2",
+        "E3"
+      ]
+    }
+  ],
+  "schema": "evidence_action_mapping.v3"
+}

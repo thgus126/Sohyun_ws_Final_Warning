@@ -1,0 +1,20 @@
+{
+  "deadline_source": "NS3_KINEMATICS_RUNTIME",
+  "destination": "TRAIN_UE",
+  "direction": "DOWNLINK",
+  "e3_dependency_on_e2": false,
+  "e4_controller": "BEST_EFFORT_OUTSIDE_PPO",
+  "fixed_rule_order": [
+    "E0_MANDATORY",
+    "E1_FALLBACK"
+  ],
+  "policy_inference_gate": "DEADLINE_RESOLVED_AND_CHANNEL_OBSERVED",
+  "ppo_action_ids": [
+    "A0_NONE",
+    "A1_E2",
+    "A2_E3",
+    "A3_E2_E3"
+  ],
+  "schema": "evidence_policy_contract.freeze.v1",
+  "time_basis": "NS3_SIMULATION_ABSOLUTE_MS"
+}
