@@ -112,8 +112,8 @@ def test_driver_zone_map_renders_human_rail_background_without_rgb():
         "object_id": "person", "label": "PERSON",
         "zone_display": "ON_TRACK", "classification_path": "CAMERA_LIDAR_FUSION",
         "crossing_behavior": {
-            "behavior_state": "ABNORMAL_OCCUPANCY",
-            "reason": "OFF_CROSSING_PATH",
+            "behavior_state": "TRACK_REMAINING_EXPECTED",
+            "reason": "EXIT_NOT_CONFIRMED",
         },
     }]
     payload, audit = render_tracked_driver_zone_map(
@@ -135,8 +135,8 @@ def test_topdown_map_straightens_image_rails_without_metric_bev_claim():
         "object_id": "person", "label": "PERSON",
         "zone_display": "ON_TRACK", "classification_path": "CAMERA_LIDAR_FUSION",
         "crossing_behavior": {
-            "behavior_state": "ABNORMAL_OCCUPANCY",
-            "reason": "OFF_CROSSING_PATH",
+            "behavior_state": "TRACK_REMAINING_EXPECTED",
+            "reason": "EXIT_NOT_CONFIRMED",
         },
     }]
     payload, audit = render_tracked_driver_topdown_map(
@@ -154,12 +154,15 @@ def test_topdown_map_straightens_image_rails_without_metric_bev_claim():
             "status": "DIAGNOSTIC_ONLY_NOT_RUNTIME_BOUND",
         },
         suppressed_static_background_count=7,
+        crossing_passage_polygon_pixel_xy=[
+            [3.0, 3.0], [7.0, 3.0], [7.0, 7.0], [3.0, 7.0],
+        ],
     )
     assert payload.startswith(b"\x89PNG\r\n\x1a\n")
     assert audit["rendered_object_ids"] == ["person"]
     assert audit["metric_bev"] is False
     assert audit["coordinate_system"] == "STRAIGHTENED_HUMAN_IMAGE_RAIL_COORDINATES"
-    assert audit["schema"] == "e1_driver_topdown_zone_map_render.v7"
+    assert audit["schema"] == "e1_driver_topdown_zone_map_render.v8"
     assert audit["rail_display_style"] == "THICK_HIGH_CONTRAST_BAND"
     assert audit["rail_display_width_px"] == {"outer": 22, "inner": 10, "sleeper": 7}
     assert audit["display_only_rail_thickening"] is True
@@ -176,8 +179,8 @@ def test_topdown_map_straightens_image_rails_without_metric_bev_claim():
     assert audit["radial_range_rendered"] is False
     assert audit["priority_object_capacity"] == 3
     assert audit["driver_zone_by_object_id"]["person"] == "INSIDE CORE"
-    assert audit["behavior_state_by_object_id"]["person"] == "ABNORMAL_OCCUPANCY"
-    assert audit["behavior_reason_by_object_id"]["person"] == "OFF_CROSSING_PATH"
+    assert audit["behavior_state_by_object_id"]["person"] == "TRACK_REMAINING_EXPECTED"
+    assert audit["behavior_reason_by_object_id"]["person"] == "EXIT_NOT_CONFIRMED"
     assert audit["driver_primary_semantics"] == "CROSSING_BEHAVIOR_STATE_AND_REASON"
     assert audit["zone_and_geometry_status_rendered_as_primary_text"] is False
     assert audit["geometry_supported_by_object_id"]["person"] is True
@@ -185,5 +188,14 @@ def test_topdown_map_straightens_image_rails_without_metric_bev_claim():
     assert audit["geometry_unknown_text_rendered"] is False
     assert audit["underlying_supported_geometry_preserved_in_audit"] is True
     assert audit["crossing_passage_display"]["enabled"] is True
+    assert audit["crossing_passage_display"]["boundary_lines_rendered"] is False
+    assert audit["crossing_passage_display"]["boundary_style"].startswith("NONE")
+    passage = audit["crossing_passage_display"]
+    assert passage["reference_source"].startswith("HUMAN_ACCEPTED")
+    assert audit["crossing_passage_display"]["input_polygon_vertex_count"] == 4
+    assert passage["full_lateral_width"] is True
+    assert passage["source_polygon_shape_preserved"] is False
+    assert passage["construction_rule"].endswith("PERPENDICULAR_BAND")
+    assert passage["source_raw_progress_interval"] == [3.0 / 9.0, 7.0 / 9.0]
     assert audit["longitudinal_display_reframing"]["source_geometry_and_object_coordinates_modified"] is False
     assert audit["outside_supported_geometry_display"] == "NOT_SEPARATELY_LABELLED_IN_DRIVER_VIEW_STATUS_RETAINED_IN_AUDIT"

@@ -11,18 +11,18 @@ from copy import deepcopy
 from typing import Any, Mapping, Sequence
 
 
-SCHEMA_ID = "crossing_behavior_state.v1"
+SCHEMA_ID = "crossing_behavior_state.v2"
 BEHAVIOR_STATES = (
     "NORMAL_CROSSING",
     "CROSSING_AT_RISK",
-    "ABNORMAL_OCCUPANCY",
+    "TRACK_REMAINING_EXPECTED",
     "UNKNOWN",
 )
 BEHAVIOR_REASONS = (
     "MOVING_NORMALLY",
     "SLOW_CROSSING",
     "STOPPED_ON_TRACK",
-    "OFF_CROSSING_PATH",
+    "EXIT_NOT_CONFIRMED",
     "ENTERING_TRACK_AREA",
     "TRACKING_UNCERTAIN",
 )
@@ -62,15 +62,15 @@ def evaluate_crossing_behavior(
         behavior_state, reason = "CROSSING_AT_RISK", "ENTERING_TRACK_AREA"
         path_deviation = False
     elif motion_state == "OCCUPYING_STATIONARY":
-        behavior_state, reason = "ABNORMAL_OCCUPANCY", "STOPPED_ON_TRACK"
+        behavior_state, reason = "TRACK_REMAINING_EXPECTED", "STOPPED_ON_TRACK"
         path_deviation = None
     elif motion_state == "STATIONARY_NEAR_ZONE":
         behavior_state, reason = "CROSSING_AT_RISK", "SLOW_CROSSING"
         path_deviation = None
     elif motion_state == "OCCUPYING_MOVING":
         if sustained_clear is None:
-            behavior_state, reason = "ABNORMAL_OCCUPANCY", "OFF_CROSSING_PATH"
-            path_deviation = True
+            behavior_state, reason = "TRACK_REMAINING_EXPECTED", "EXIT_NOT_CONFIRMED"
+            path_deviation = None
         elif float(sustained_clear) >= max_horizon:
             behavior_state, reason = "CROSSING_AT_RISK", "SLOW_CROSSING"
             path_deviation = False
@@ -142,7 +142,10 @@ def build_crossing_behavior_compact_e0(
     if len(summaries) != len(selected_objects):
         raise ValueError("compact summaries and selected tracked objects differ")
     behavior_objects: list[dict[str, Any]] = []
-    for summary, source in zip(summaries, selected_objects, strict=True):
+    # Length equality is checked immediately above. Avoid ``strict=True`` here
+    # so the audit/materialization helpers also run with the workspace's older
+    # system Python while preserving the same mismatch failure behavior.
+    for summary, source in zip(summaries, selected_objects):
         behavior = source.get("crossing_behavior")
         if not isinstance(behavior, Mapping):
             raise ValueError("selected object lacks crossing behavior")
@@ -157,17 +160,17 @@ def build_crossing_behavior_compact_e0(
     for item in behavior_objects:
         counts[item["behavior_state"]] += 1
     overall = "NORMAL_CROSSING"
-    for candidate in ("ABNORMAL_OCCUPANCY", "CROSSING_AT_RISK", "UNKNOWN"):
+    for candidate in ("TRACK_REMAINING_EXPECTED", "CROSSING_AT_RISK", "UNKNOWN"):
         if counts[candidate]:
             overall = candidate
             break
     if not behavior_objects:
         overall = "UNKNOWN"
-    result["schema"] = "e0_crossing_behavior.compact.v1"
+    result["schema"] = "e0_crossing_behavior.compact.v2"
     result["objects"] = behavior_objects
     result["alert"].update({
         "state": overall,
-        "reason": "CROSSING_BEHAVIOR_STATE_AGGREGATION_V1",
+        "reason": "CROSSING_BEHAVIOR_STATE_AGGREGATION_V2",
     })
     result["summary"] = {
         "tracked_object_count": len(behavior_objects),

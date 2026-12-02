@@ -632,6 +632,7 @@ def render_tracked_driver_topdown_map(
     caution_margin_label_m: float,
     supported_geometry: Mapping[str, Any],
     suppressed_static_background_count: int,
+    crossing_passage_polygon_pixel_xy: Sequence[Sequence[float]] | None = None,
     rail_outer_width_px: int = 22,
     rail_inner_width_px: int = 10,
     sleeper_width_px: int = 7,
@@ -701,15 +702,20 @@ def render_tracked_driver_topdown_map(
     behavior_colours = {
         "NORMAL_CROSSING": (64, 148, 55),
         "CROSSING_AT_RISK": (0, 145, 245),
-        "ABNORMAL_OCCUPANCY": (38, 38, 220),
+        "TRACK_REMAINING_EXPECTED": (38, 38, 220),
         "UNKNOWN": (142, 146, 151),
     }
     lateral_min = -caution_ratio - 0.28
     lateral_max = 1.0 + caution_ratio + 0.28
 
-    # Reframe only the human-readable longitudinal display so a tracked car,
-    # when present, sits in the centre crossing passage.  Raw image/LiDAR
-    # coordinates and every zone/motion decision remain untouched.
+    # Reframe only the human-readable longitudinal display.  When an accepted
+    # image polygon is present, it is *not* warped vertex-by-vertex into the
+    # schematic: that would retain perspective as an oblique/trapezoidal BEV
+    # passage.  Instead, find the longest image-x interval for which both rail
+    # heads lie inside the polygon.  That interval supplies only passage
+    # position/width; the DRIVER view renders it as a band perpendicular to the
+    # straightened rails.  Raw image/LiDAR coordinates and every zone/motion
+    # decision remain untouched.
     car_anchor_progresses: list[float] = []
     for item in tracked_objects:
         if str(item.get("label", "")).replace("_OBSTACLE", "") != "CAR":
@@ -733,6 +739,51 @@ def render_tracked_driver_topdown_map(
         if car_anchor_progresses else 0.5
     )
     crossing_half_height_ratio = 0.115
+    passage_raw_progress_interval: list[float] | None = None
+    passage_source = "CAR_CENTRED_RECTANGLE_FALLBACK"
+    passage_input_vertex_count = 0
+    if crossing_passage_polygon_pixel_xy is not None:
+        passage_uv = np.asarray(
+            crossing_passage_polygon_pixel_xy, dtype=np.float64
+        )
+        if (
+            passage_uv.ndim != 2
+            or passage_uv.shape[1] != 2
+            or len(passage_uv) < 3
+            or not np.isfinite(passage_uv).all()
+        ):
+            raise ValueError("crossing passage polygon must be finite [N>=3,2]")
+        passage_input_vertex_count = int(len(passage_uv))
+        polygon = passage_uv.astype(np.float32)
+        sample_u = np.arange(width, dtype=np.float64)
+        rail_a = rail_y(rails[0], sample_u)
+        rail_b = rail_y(rails[1], sample_u)
+        both_rails_inside = np.asarray([
+            (
+                cv2.pointPolygonTest(polygon, (float(u), float(va)), False) >= 0.0
+                and cv2.pointPolygonTest(polygon, (float(u), float(vb)), False) >= 0.0
+            )
+            for u, va, vb in zip(sample_u, rail_a, rail_b)
+        ], dtype=bool)
+        indices = np.flatnonzero(both_rails_inside)
+        if not len(indices):
+            raise ValueError(
+                "accepted crossing polygon has no interval containing both fitted rails"
+            )
+        split_at = np.flatnonzero(np.diff(indices) > 1) + 1
+        runs = np.split(indices, split_at)
+        run = max(runs, key=lambda value: (len(value), -int(value[0])))
+        if len(run) < 2:
+            raise ValueError("accepted crossing polygon rail intersection is too short")
+        passage_raw_progress_interval = [
+            float(run[0]) / float(width - 1),
+            float(run[-1]) / float(width - 1),
+        ]
+        crossing_reference_progress = float(np.mean(passage_raw_progress_interval))
+        passage_source = (
+            "HUMAN_ACCEPTED_POLYGON_RAIL_GAUGE_INTERSECTION_"
+            "TO_PERPENDICULAR_BAND"
+        )
 
     def lateral_x(value: float | np.ndarray) -> np.ndarray:
         return (np.asarray(value, dtype=np.float64) - lateral_min) / (lateral_max - lateral_min) * (map_width - 1)
@@ -759,25 +810,53 @@ def render_tracked_driver_topdown_map(
     band(-core_ratio, 1.0 + core_ratio, zone_colours["CORE_ADJACENT"], 0.37)
     band(0.0, 1.0, zone_colours["ON_TRACK"], 0.50)
 
-    passage_y0 = int(round(float(display_progress_y(0.5 + crossing_half_height_ratio))))
-    passage_y1 = int(round(float(display_progress_y(0.5 - crossing_half_height_ratio))))
     passage_layer = map_image.copy()
-    cv2.rectangle(
-        passage_layer, (0, passage_y0), (map_width - 1, passage_y1),
-        (112, 116, 121), -1,
-    )
+    crossing_passage_polygon_int: np.ndarray | None = None
+    if passage_raw_progress_interval is not None:
+        passage_display_progress = raw_to_display_progress(
+            np.asarray(passage_raw_progress_interval, dtype=np.float64)
+        )
+        passage_y_values = np.rint(
+            display_progress_y(passage_display_progress)
+        ).astype(np.int32)
+        passage_y0 = int(np.clip(passage_y_values.min(), 0, map_height - 1))
+        passage_y1 = int(np.clip(passage_y_values.max(), 0, map_height - 1))
+        crossing_passage_polygon_int = np.asarray([
+            [0, passage_y0],
+            [map_width - 1, passage_y0],
+            [map_width - 1, passage_y1],
+            [0, passage_y1],
+        ], dtype=np.int32)
+        cv2.fillPoly(
+            passage_layer, [crossing_passage_polygon_int],
+            (112, 116, 121), cv2.LINE_AA,
+        )
+        passage_progress_interval = [
+            float(np.clip(passage_display_progress.min(), 0.0, 1.0)),
+            float(np.clip(passage_display_progress.max(), 0.0, 1.0)),
+        ]
+        label_x = int(np.clip(crossing_passage_polygon_int[:, 0].min() + 18, 0, map_width - 220))
+        label_y = int(np.clip(crossing_passage_polygon_int[:, 1].min() + 26, 28, map_height - 8))
+        passage_label_in_map = False
+    else:
+        passage_y0 = int(round(float(display_progress_y(0.5 + crossing_half_height_ratio))))
+        passage_y1 = int(round(float(display_progress_y(0.5 - crossing_half_height_ratio))))
+        cv2.rectangle(
+            passage_layer, (0, passage_y0), (map_width - 1, passage_y1),
+            (112, 116, 121), -1,
+        )
+        passage_progress_interval = [
+            0.5 - crossing_half_height_ratio,
+            0.5 + crossing_half_height_ratio,
+        ]
+        label_x, label_y = 18, passage_y0 + 26
+        passage_label_in_map = True
     cv2.addWeighted(passage_layer, 0.58, map_image, 0.42, 0.0, map_image)
-    for boundary_y in (passage_y0, passage_y1):
-        for x0 in range(0, map_width, 28):
-            cv2.line(
-                map_image, (x0, boundary_y),
-                (min(x0 + 16, map_width - 1), boundary_y),
-                (225, 228, 231), 2, cv2.LINE_AA,
-            )
-    cv2.putText(
-        map_image, "CROSSING PASSAGE", (18, passage_y0 + 26),
-        cv2.FONT_HERSHEY_SIMPLEX, 0.52, (250, 250, 250), 2, cv2.LINE_AA,
-    )
+    if passage_label_in_map:
+        cv2.putText(
+            map_image, "CROSSING PASSAGE", (label_x, label_y),
+            cv2.FONT_HERSHEY_SIMPLEX, 0.52, (250, 250, 250), 2, cv2.LINE_AA,
+        )
 
     rail_x = [int(round(float(lateral_x(0.0)))), int(round(float(lateral_x(1.0))))]
     for progress in np.linspace(0.04, 0.96, 13):
@@ -896,9 +975,20 @@ def render_tracked_driver_topdown_map(
             driver_zone = "CAUTION"
         driver_zone_by_object_id[object_id] = driver_zone
         display_anchor_progress = float(raw_to_display_progress(anchor_progress))
-        in_crossing_passage = bool(
-            abs(display_anchor_progress - 0.5) <= crossing_half_height_ratio
-        )
+        if crossing_passage_polygon_int is not None:
+            passage_points = zone_points if len(zone_points) else points
+            in_crossing_passage = any(
+                cv2.pointPolygonTest(
+                    crossing_passage_polygon_int,
+                    (float(point[0]), float(point[1])),
+                    False,
+                ) >= 0.0
+                for point in passage_points
+            )
+        else:
+            in_crossing_passage = bool(
+                abs(display_anchor_progress - 0.5) <= crossing_half_height_ratio
+            )
         if in_crossing_passage:
             driver_display_zone = "CROSSING PASSAGE"
         elif zone in {"ON_TRACK", "CORE_ADJACENT"}:
@@ -941,11 +1031,16 @@ def render_tracked_driver_topdown_map(
 
     canvas[map_top:map_bottom, map_left:map_right] = map_image
     cv2.putText(canvas, "E1  CROSSING BEHAVIOR", (36, 42), cv2.FONT_HERSHEY_SIMPLEX, 0.78, (24, 28, 33), 2, cv2.LINE_AA)
-    cv2.putText(canvas, "LiDAR DRIVER BEV / CLASS + STATE + REASON / NOT A METRIC BEV", (36, 69), cv2.FONT_HERSHEY_SIMPLEX, 0.38, (83, 89, 96), 1, cv2.LINE_AA)
+    subtitle = (
+        "GRAY = RAIL-PERPENDICULAR CROSSING PASSAGE / SCHEMATIC / NOT METRIC"
+        if crossing_passage_polygon_int is not None
+        else "LiDAR DRIVER BEV / CLASS + STATE + REASON / NOT A METRIC BEV"
+    )
+    cv2.putText(canvas, subtitle, (36, 69), cv2.FONT_HERSHEY_SIMPLEX, 0.38, (83, 89, 96), 1, cv2.LINE_AA)
     ribbon = (
         ("NORMAL", "NORMAL_CROSSING", 88),
         ("AT RISK", "CROSSING_AT_RISK", 100),
-        ("ABNORMAL", "ABNORMAL_OCCUPANCY", 112),
+        ("REMAINING", "TRACK_REMAINING_EXPECTED", 118),
         ("UNKNOWN", "UNKNOWN", 104),
     )
     x0 = 438
@@ -988,7 +1083,7 @@ def render_tracked_driver_topdown_map(
     if not ok:
         raise RuntimeError("failed to encode tracked top-down map")
     return encoded.tobytes(), {
-        "schema": "e1_driver_topdown_zone_map_render.v7",
+        "schema": "e1_driver_topdown_zone_map_render.v8",
         "selection_mode": "ESTABLISHED_TRACKS_ONLY",
         "rendered_object_ids": rendered_ids,
         "rendered_object_count": len(rendered_ids),
@@ -1010,7 +1105,7 @@ def render_tracked_driver_topdown_map(
         "display_only_rail_thickening": True,
         "rail_centre_coordinates_unchanged": True,
         "zone_geometry_unchanged": True,
-        "zone_background_source": "HUMAN_IMAGE_TRACE_RATIO_RULE_V2",
+        "zone_background_source": "HUMAN_IMAGE_TRACE_RATIO_RULE_V3_IMAGE_CLIPPED",
         "zone_ratios_in_local_rail_gaps": {
             "core_each_side": core_ratio,
             "caution_each_side": caution_ratio,
@@ -1051,15 +1146,27 @@ def render_tracked_driver_topdown_map(
         "crossing_passage_display": {
             "enabled": True,
             "label": "CROSSING PASSAGE",
-            "display_progress_interval": [
-                0.5 - crossing_half_height_ratio,
-                0.5 + crossing_half_height_ratio,
-            ],
-            "reference_source": (
-                "MEDIAN_TRACKED_CAR_ANCHOR_FOR_DISPLAY_ONLY"
-                if car_anchor_progresses else "DISPLAY_CENTRE_FALLBACK"
+            "boundary_lines_rendered": False,
+            "boundary_style": "NONE; WHITE_DASHED_GUIDES_REMOVED_FOR_DRIVER_CLARITY",
+            "display_progress_interval": passage_progress_interval,
+            "reference_source": passage_source,
+            "input_polygon_vertex_count": (
+                passage_input_vertex_count
+            ),
+            "label_location": (
+                "HEADER_LEGEND" if crossing_passage_polygon_int is not None
+                else "IN_MAP"
             ),
             "source_reference_progress": crossing_reference_progress,
+            "source_raw_progress_interval": passage_raw_progress_interval,
+            "construction_rule": (
+                "LONGEST_IMAGE_X_INTERVAL_WITH_BOTH_FITTED_RAILS_INSIDE_"
+                "ACCEPTED_POLYGON_THEN_FULL_LATERAL_PERPENDICULAR_BAND"
+                if passage_raw_progress_interval is not None
+                else "CAR_CENTRED_FIXED_HEIGHT_FALLBACK"
+            ),
+            "full_lateral_width": True,
+            "source_polygon_shape_preserved": False,
         },
         "longitudinal_display_reframing": {
             "applied": True,

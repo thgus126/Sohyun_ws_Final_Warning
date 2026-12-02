@@ -154,11 +154,16 @@ def build_nested_image_trace_zones(
     upper = np.minimum(y_0, y_1)
     lower = np.maximum(y_0, y_1)
     gap = lower - upper
+    # Keep every column where the fitted rail corridor intersects the image.
+    # Requiring both rail centres to be visible used to discard the near left
+    # side when the lower rail continued below the image.  The TLS line is
+    # already the accepted image-space model, so clip its corridor to the
+    # image boundary instead of shortening the zone.
     valid = (
         np.isfinite(upper)
         & np.isfinite(lower)
-        & (upper >= 0.0)
-        & (lower <= height - 1.0)
+        & (lower >= 0.0)
+        & (upper <= height - 1.0)
         & (gap >= 2.0)
     )
     valid_x = np.flatnonzero(valid)
@@ -178,8 +183,8 @@ def build_nested_image_trace_zones(
 
     def polygon_for_margin(margin_m: float) -> np.ndarray:
         expansion = gap_visible * (float(margin_m) / float(nominal_gauge_m))
-        upper_outer = upper_visible - expansion
-        lower_outer = lower_visible + expansion
+        upper_outer = np.clip(upper_visible - expansion, 0.0, height - 1.0)
+        lower_outer = np.clip(lower_visible + expansion, 0.0, height - 1.0)
         return np.vstack(
             (
                 np.column_stack((x_visible, upper_outer)),

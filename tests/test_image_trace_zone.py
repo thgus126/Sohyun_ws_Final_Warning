@@ -62,3 +62,19 @@ def test_nested_zone_render_preserves_pixels_outside_all_bands():
     rendered = np.asarray(render_nested_filled_zones(source, zones))
     assert np.array_equal(rendered[2, 50], [80, 100, 120])
     assert not np.array_equal(rendered[50, 50], [80, 100, 120])
+
+
+def test_nested_zone_clips_partly_visible_corridor_to_left_image_edge():
+    size = (100, 80)
+    rail_0 = np.asarray([[0, 60], [50, 45], [99, 30]], dtype=np.float64)
+    # The fitted second rail exits through the bottom near x=30.  Its line
+    # extension still bounds a visible corridor between rail_0 and the image
+    # bottom for x<30, which must not be discarded.
+    rail_1 = np.asarray([[30, 79], [65, 64], [99, 50]], dtype=np.float64)
+    zones = build_nested_image_trace_zones(size, rail_0, rail_1)
+
+    assert zones.track_polygon_xy[:, 0].min() == 0.0
+    assert zones.track_mask[70, 0] == 255
+    assert zones.track_mask[20, 0] == 0
+    assert np.all(~(zones.track_mask > 0) | (zones.core_outer_mask > 0))
+    assert np.all(~(zones.core_outer_mask > 0) | (zones.caution_outer_mask > 0))

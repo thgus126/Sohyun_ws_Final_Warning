@@ -34,8 +34,8 @@ def _obj(state, *, reliable=True, stationary=False, clear=None):
 def test_behavior_mapping_uses_only_four_states_and_fixed_reasons():
     cases = [
         ("ENTERING", True, False, None, "CROSSING_AT_RISK", "ENTERING_TRACK_AREA"),
-        ("OCCUPYING_STATIONARY", True, True, None, "ABNORMAL_OCCUPANCY", "STOPPED_ON_TRACK"),
-        ("OCCUPYING_MOVING", True, False, None, "ABNORMAL_OCCUPANCY", "OFF_CROSSING_PATH"),
+        ("OCCUPYING_STATIONARY", True, True, None, "TRACK_REMAINING_EXPECTED", "STOPPED_ON_TRACK"),
+        ("OCCUPYING_MOVING", True, False, None, "TRACK_REMAINING_EXPECTED", "EXIT_NOT_CONFIRMED"),
         ("OCCUPYING_MOVING", True, False, 2.0, "CROSSING_AT_RISK", "SLOW_CROSSING"),
         ("EXITING", True, False, 0.5, "NORMAL_CROSSING", "MOVING_NORMALLY"),
         ("UNKNOWN", False, False, None, "UNKNOWN", "TRACKING_UNCERTAIN"),
@@ -68,7 +68,7 @@ def test_compact_e0_removes_driver_zone_fields_but_keeps_detail_reference():
         }
     }]
     value = build_crossing_behavior_compact_e0(compact, selected_objects=source)
-    assert value["schema"] == "e0_crossing_behavior.compact.v1"
+    assert value["schema"] == "e0_crossing_behavior.compact.v2"
     assert value["alert"]["state"] == "CROSSING_AT_RISK"
     assert value["objects"][0] == {
         "rank": 1,

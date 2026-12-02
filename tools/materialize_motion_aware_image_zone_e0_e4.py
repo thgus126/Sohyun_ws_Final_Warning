@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Build a tracked-only E0--E4 successor using human image-zone masks.
 
-E2--E4 and the E1 wire payload are copied byte-for-byte from the frozen source
-bundle.  Only a compact E0 transmission candidate, a full E0 detail sidecar,
-an image-zone assignment sidecar, and a low-clutter E1 DRIVER render are added.
+E3--E4 and the E1 wire payload are copied byte-for-byte from the frozen source
+bundle.  E2 becomes a driver-facing JPEG with the accepted image-zone overlay;
+the original E2 JPEG is retained byte-for-byte as a non-transmitted sidecar.
+The compact E0, full E0 detail sidecar, image-zone assignment sidecar, and
+low-clutter E1 DRIVER render remain separate artifacts.
 """
 
 from __future__ import annotations
@@ -65,7 +67,15 @@ from final_warning.lidar import class_agnostic_proposals  # noqa: E402
 from final_warning.temporal_tracking import apply_temporal_tracking  # noqa: E402
 
 
-SCHEMA_ID = "e0_e4_crossing_behavior_bundle.v3"
+SCHEMA_ID = "e0_e4_crossing_behavior_bundle.v7"
+
+
+_BEHAVIOR_COLOURS_RGB: dict[str, tuple[int, int, int]] = {
+    "NORMAL_CROSSING": (55, 148, 64),
+    "CROSSING_AT_RISK": (245, 145, 0),
+    "TRACK_REMAINING_EXPECTED": (220, 38, 38),
+    "UNKNOWN": (151, 146, 142),
+}
 
 
 def _load_json(path: Path) -> dict[str, Any]:
@@ -109,6 +119,214 @@ def _load_scene_perception(path: Path, scene_id: str) -> list[dict[str, Any]]:
     return rows
 
 
+def _build_driver_decision(
+    *,
+    compact: dict[str, Any],
+    tracked_objects: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Create the one display contract consumed by E0, E1, and E2.
+
+    The contract does not reclassify an object or change its geometry.  It only
+    binds the already-computed class, behavior state, and reason to stable
+    object/track IDs so that the three driver representations cannot silently
+    diverge.
+    """
+
+    compact_objects = compact.get("objects", [])
+    if len(compact_objects) != len(tracked_objects):
+        raise ValueError("compact and tracked object counts differ")
+    objects: list[dict[str, Any]] = []
+    for compact_item, tracked_item in zip(compact_objects, tracked_objects):
+        behavior = tracked_item.get("crossing_behavior", {})
+        expected = {
+            "class": str(tracked_item.get("label", "UNKNOWN_OBSTACLE")),
+            "behavior_state": str(behavior.get("behavior_state", "UNKNOWN")),
+            "reason": str(behavior.get("reason", "TRACKING_UNCERTAIN")),
+        }
+        actual = {
+            "class": str(compact_item.get("class")),
+            "behavior_state": str(compact_item.get("behavior_state")),
+            "reason": str(compact_item.get("reason")),
+        }
+        if actual != expected:
+            raise RuntimeError(
+                f"compact/tracking display decision mismatch: {actual} != {expected}"
+            )
+        state = expected["behavior_state"]
+        if state not in _BEHAVIOR_COLOURS_RGB:
+            raise ValueError(f"unsupported display behavior state: {state}")
+        objects.append({
+            "rank": int(compact_item["rank"]),
+            "object_id": str(tracked_item["object_id"]),
+            "track_id": str(tracked_item["track_id"]),
+            **expected,
+            "display_colour_rgb": list(_BEHAVIOR_COLOURS_RGB[state]),
+            "source_zone_diagnostic": str(tracked_item.get("zone_display", "UNKNOWN")),
+            "image_lidar_alignment_status": (
+                "DRAFT_CALIBV2_PROJECTION_UNVERIFIED_FOR_METRIC_ACCURACY"
+            ),
+        })
+    document = {
+        "schema": "driver_evidence_decision.v1",
+        "event_id": str(compact["event_id"]),
+        "frame_id": str(compact["frame_id"]),
+        "observation_timestamp_ns": int(compact["observation_timestamp_ns"]),
+        "aggregate": {
+            "state": str(compact["alert"]["state"]),
+            "reason": str(compact["alert"]["reason"]),
+            "operational_alarm_authorized": bool(
+                compact["alert"]["operational_alarm_authorized"]
+            ),
+        },
+        "objects": objects,
+        "consumers": ["E0_COMPACT", "E1_LIDAR_DRIVER", "E2_CAMERA_DRIVER"],
+        "spatial_contract": {
+            "behavior_decision_authority": "SHARED_TRACK_AND_MOTION_DIAGNOSTIC",
+            "e1_object_shape": "RAW_LIDAR_SUPPORT_SCHEMATIC_FOOTPRINT",
+            "e2_object_shape": "SAME_RAW_LIDAR_SUPPORT_PROJECTED_WITH_CALIBV2",
+            "camera_zone_overlay_role": "HUMAN_REFERENCE_NOT_SEPARATE_DECISION",
+            "unverified_alignment_rule": (
+                "DO_NOT_CHANGE_STATE_OR_FORCE_CAMERA_POLYGON_MEMBERSHIP"
+            ),
+        },
+        "claim_boundary": (
+            "Representation-consistency contract only. It does not modify raw XYZ, "
+            "perception, tracking, calibration, source zone diagnostics, or the "
+            "operational alarm authorization."
+        ),
+    }
+    document["logical_sha256"] = content_sha256(document)
+    return document
+
+
+def _render_consistent_e2(
+    *,
+    zone_reference: Path,
+    output_size_wh: tuple[int, int],
+    crossing_polygon_xy: np.ndarray,
+    driver_decision: dict[str, Any],
+    projected_uv_by_object_id: dict[str, np.ndarray],
+) -> tuple[bytes, dict[str, Any]]:
+    """Render E2 from the same object decision contract used by E0 and E1."""
+
+    import cv2
+
+    with Image.open(zone_reference) as source:
+        image = np.asarray(source.convert("RGB")).copy()
+    source_h, source_w = image.shape[:2]
+    passage_layer = image.copy()
+    passage_points = np.rint(crossing_polygon_xy).astype(np.int32)
+    cv2.fillPoly(passage_layer, [passage_points], (105, 110, 118), cv2.LINE_AA)
+    image = cv2.addWeighted(passage_layer, 0.19, image, 0.81, 0.0)
+    cv2.polylines(
+        image, [passage_points], True, (230, 232, 235), 4, cv2.LINE_AA,
+    )
+
+    rendered: list[dict[str, Any]] = []
+    for item in driver_decision["objects"]:
+        object_id = str(item["object_id"])
+        uv = np.asarray(projected_uv_by_object_id.get(object_id), dtype=np.float64)
+        if uv.ndim != 2 or uv.shape[1] != 2:
+            raise ValueError(f"E2 projected support must be [N,2]: {object_id}")
+        visible = (
+            np.isfinite(uv).all(axis=1)
+            & (uv[:, 0] >= 0.0) & (uv[:, 0] < source_w)
+            & (uv[:, 1] >= 0.0) & (uv[:, 1] < source_h)
+        )
+        points = np.rint(uv[visible]).astype(np.int32)
+        if not len(points):
+            raise RuntimeError(f"shared E2 object has no visible projected support: {object_id}")
+        colour = tuple(int(value) for value in item["display_colour_rgb"])
+        hull = cv2.convexHull(points) if len(points) >= 3 else points.reshape(-1, 1, 2)
+        fill = image.copy()
+        if len(hull) >= 3:
+            cv2.fillConvexPoly(fill, hull, colour, cv2.LINE_AA)
+            image = cv2.addWeighted(fill, 0.16, image, 0.84, 0.0)
+            cv2.polylines(image, [hull], True, colour, 7, cv2.LINE_AA)
+        else:
+            for point in points:
+                cv2.circle(image, tuple(point), 9, colour, -1, cv2.LINE_AA)
+
+        centre = np.rint(np.median(points, axis=0)).astype(np.int32)
+        label = (
+            f"#{int(item['rank'])} {item['class']} | "
+            f"{item['behavior_state']}"
+        )
+        reason = str(item["reason"])
+        font = cv2.FONT_HERSHEY_SIMPLEX
+        label_scale, reason_scale = 1.05, 0.82
+        label_size = cv2.getTextSize(label, font, label_scale, 3)[0]
+        reason_size = cv2.getTextSize(reason, font, reason_scale, 2)[0]
+        box_w = max(label_size[0], reason_size[0]) + 30
+        box_h = 82
+        x0 = int(np.clip(centre[0] + 18, 0, max(0, source_w - box_w - 1)))
+        y0 = int(np.clip(centre[1] - box_h - 18, 0, max(0, source_h - box_h - 1)))
+        cv2.rectangle(image, (x0, y0), (x0 + box_w, y0 + box_h), (18, 24, 31), -1)
+        cv2.rectangle(image, (x0, y0), (x0 + 10, y0 + box_h), colour, -1)
+        cv2.putText(
+            image, label, (x0 + 20, y0 + 34), font, label_scale,
+            (255, 255, 255), 3, cv2.LINE_AA,
+        )
+        cv2.putText(
+            image, reason, (x0 + 20, y0 + 68), font, reason_scale,
+            colour, 2, cv2.LINE_AA,
+        )
+        rendered.append({
+            "rank": int(item["rank"]),
+            "object_id": object_id,
+            "track_id": str(item["track_id"]),
+            "class": str(item["class"]),
+            "behavior_state": str(item["behavior_state"]),
+            "reason": reason,
+            "visible_projected_raw_support_point_count": int(len(points)),
+            "projected_hull_vertex_count": int(len(hull)),
+            "projection_status": str(item["image_lidar_alignment_status"]),
+        })
+
+    aggregate = driver_decision["aggregate"]
+    banner_h = 116
+    banner = image.copy()
+    cv2.rectangle(banner, (0, 0), (source_w - 1, banner_h), (15, 23, 33), -1)
+    image = cv2.addWeighted(banner, 0.88, image, 0.12, 0.0)
+    cv2.putText(
+        image, f"E0 / E1 / E2 SAME DECISION  |  {aggregate['state']}",
+        (28, 48), cv2.FONT_HERSHEY_SIMPLEX, 1.12, (255, 255, 255), 3,
+        cv2.LINE_AA,
+    )
+    cv2.putText(
+        image,
+        "OBJECT OUTLINES = RAW LIDAR SUPPORT PROJECTED WITH UNVERIFIED CALIBV2",
+        (28, 91), cv2.FONT_HERSHEY_SIMPLEX, 0.72, (200, 207, 215), 2,
+        cv2.LINE_AA,
+    )
+    resized = cv2.resize(image, output_size_wh, interpolation=cv2.INTER_AREA)
+    ok, encoded = cv2.imencode(
+        ".jpg", cv2.cvtColor(resized, cv2.COLOR_RGB2BGR),
+        [cv2.IMWRITE_JPEG_QUALITY, 60, cv2.IMWRITE_JPEG_PROGRESSIVE, 0],
+    )
+    if not ok:
+        raise RuntimeError("failed to encode consistent E2")
+    audit = {
+        "schema": "e2_shared_driver_decision_render.v1",
+        "event_id": driver_decision["event_id"],
+        "driver_decision_logical_sha256": driver_decision["logical_sha256"],
+        "aggregate": aggregate,
+        "objects": rendered,
+        "camera_zone_overlay_role": "HUMAN_REFERENCE_NOT_SEPARATE_DECISION",
+        "crossing_polygon_vertex_count": int(len(passage_points)),
+        "raw_lidar_support_projected": True,
+        "calibration_status": "EXISTING_CALIBV2_UNVERIFIED_FOR_METRIC_ACCURACY",
+        "source_size_wh": [source_w, source_h],
+        "output_size_wh": list(output_size_wh),
+        "claim_boundary": (
+            "The coloured object hulls are draft calibv2 projections of the same "
+            "raw LiDAR supports shown in E1; they are not camera ground-truth masks."
+        ),
+    }
+    audit["logical_sha256"] = content_sha256(audit)
+    return encoded.tobytes(), audit
+
+
 def _html_page(
     *,
     compact: dict[str, Any],
@@ -146,7 +364,7 @@ pre{{white-space:pre-wrap;max-height:520px;overflow:auto;background:#f4f6f8;padd
 <div class='card'><h2>빠른 요약</h2>{tracked_cards}<p>추적 물체 {compact['summary']['tracked_object_count']} · 최종 상태 {compact['alert']['state']}</p><p><small>E0와 E1은 동일한 crossing behavior state/reason을 사용합니다. 기존 zone·geometry·tracking 진단은 detail sidecar에 유지됩니다.</small></p></div>
 <div class='grid'><div class='card'><h2>E1 DRIVER — CROSSING-BEHAVIOR MAP</h2><p>DRIVER 화면은 class와 횡단 행동 상태를 우선합니다. RGB 없이 확립된 raw LiDAR 트랙만 표시하며, 이 화면은 미터 좌표 BEV가 아닌 판독용 schematic입니다.</p><img src='{_data_uri(e1_driver, 'image/png')}'><details><summary>거리와 상세정보가 유지된 OPERATOR / DEBUG 화면</summary><h3>OPERATOR</h3><img src='{_data_uri(e1_operator, 'image/png')}'><h3>DEBUG</h3><img src='{_data_uri(e1_debug, 'image/png')}'></details></div>
 <div class='card'><h2>위험구역 기준 확인</h2><p>파랑=두 레일 사이, 빨강=CORE 인접, 주황=CAUTION.</p><img src='{_data_uri(zone_reference, 'image/png')}'></div>
-<div class='card'><h2>E2 — 현재 사진</h2><img src='{_data_uri(e2, 'image/jpeg')}'></div>
+<div class='card'><h2>E2 — 현재 사진 / 동일 판정</h2><p>E0·E1과 같은 객체 순위, class, behavior state, reason을 표시합니다. 객체 외곽은 raw LiDAR support의 calibv2 투영이며 카메라 GT mask가 아닙니다.</p><img src='{_data_uri(e2, 'image/jpeg')}'></div>
 <div class='card'><h2>E0 compact</h2><pre>{compact_text}</pre></div></div>
 <div class='card'><h2>E3 · E4</h2><div class='grid'><div><h3>E3 2초 클립</h3><video controls preload='metadata' src='display/e3_review.mp4'></video></div><div><h3>E4 replay stream</h3><video controls preload='metadata' src='stream/E4/e4_review.mp4'></video></div></div></div>
 <div class='card'><h2>실측 evidence 크기</h2><table><tr><th>ID</th><th>상태</th><th>bytes</th><th>형식</th></tr>{rows}</table></div>
@@ -170,11 +388,18 @@ def main() -> None:
     )
     parser.add_argument(
         "--image-zones",
-        default="outputs/human_review/image_trace_nested_risk_zone_0807_10_000029_v2",
+        default="outputs/human_review/image_trace_nested_risk_zone_0807_10_000029_v3",
+    )
+    parser.add_argument(
+        "--crossing-path-annotation",
+        default=(
+            "outputs/human_review/crossing_path_behavior_annotation_v1/"
+            "crossing_path_behavior_annotation_submission.json"
+        ),
     )
     parser.add_argument(
         "--output",
-        default="outputs/evidence_value/e0_e4_0807_10_000029_motion_aware_v13",
+        default="outputs/evidence_value/e0_e4_0807_10_000029_crossing_polygon_v21",
     )
     parser.add_argument(
         "--supported-geometry-diagnostic",
@@ -205,6 +430,9 @@ def main() -> None:
     source_bundle = Path(args.source_bundle).resolve(strict=True)
     e1_source = Path(args.e1_source).resolve(strict=True)
     zone_root = Path(args.image_zones).resolve(strict=True)
+    crossing_path_annotation_path = Path(
+        args.crossing_path_annotation
+    ).resolve(strict=True)
     tracking_source = Path(args.tracking_source).resolve(strict=True)
     tracking_config_path = Path(args.tracking_config).resolve(strict=True)
     motion_risk_config_path = Path(args.motion_risk_config).resolve(strict=True)
@@ -231,6 +459,7 @@ def main() -> None:
         zone_root / "core_outer_mask.png",
         zone_root / "caution_outer_mask.png",
         zone_root / "camera_image_trace_nested_zones.png",
+        crossing_path_annotation_path,
         tracking_source,
         tracking_config_path,
         motion_risk_config_path,
@@ -282,12 +511,52 @@ def main() -> None:
         "caution": np.asarray(Image.open(zone_root / "caution_outer_mask.png").convert("L")) > 0,
     }
     zone_definition = _load_json(zone_root / "zone_definition.json")
+    crossing_annotation = _load_json(crossing_path_annotation_path)
     fitted_rails = zone_definition.get("fitted_rails_pixel_xy_not_rendered")
     zone_rule = zone_definition.get("rule", {})
     if zone_definition.get("coordinate_system") != "rectified front_l pixels; origin top-left; x right; y down":
         raise ValueError("unexpected image-zone coordinate system")
     if not isinstance(fitted_rails, list) or len(fitted_rails) != 2:
         raise ValueError("image-zone definition does not contain two fitted rails")
+    annotation_size = tuple(
+        int(value)
+        for value in crossing_annotation["coordinate_system"]["image_size_wh"]
+    )
+    if annotation_size != tuple(zone_definition["image_size_wh"]):
+        raise ValueError("crossing annotation and image-zone sizes differ")
+    if crossing_annotation.get("anchor", {}).get("frame_id") != f"{args.sequence}/{args.sync_frame}":
+        raise ValueError("crossing annotation is not bound to the selected frame")
+    regions = crossing_annotation.get("regions", {})
+    vehicle_region = regions.get("vehicle_crossing_passage", {})
+    pedestrian_region = regions.get("pedestrian_crossing_passage", {})
+    if (
+        vehicle_region.get("status") != "ACCEPTED"
+        or pedestrian_region.get("status") != "ACCEPTED"
+    ):
+        raise ValueError("vehicle and pedestrian crossing regions must be accepted")
+    vehicle_crossing_polygon = np.asarray(
+        vehicle_region.get("polygon"), dtype=np.float64
+    )
+    pedestrian_crossing_polygon = np.asarray(
+        pedestrian_region.get("polygon"), dtype=np.float64
+    )
+    if (
+        vehicle_crossing_polygon.ndim != 2
+        or vehicle_crossing_polygon.shape[1] != 2
+        or len(vehicle_crossing_polygon) < 3
+        or not np.isfinite(vehicle_crossing_polygon).all()
+    ):
+        raise ValueError("invalid vehicle crossing passage polygon")
+    if (
+        pedestrian_crossing_polygon.shape != vehicle_crossing_polygon.shape
+        or not np.allclose(
+            pedestrian_crossing_polygon, vehicle_crossing_polygon, atol=1e-6
+        )
+    ):
+        raise ValueError(
+            "current DRIVER renderer requires the accepted vehicle and pedestrian "
+            "crossing polygons to be identical"
+        )
     calibration = load_front_l_calibration(config.raw["paths"]["calibration"])
     if masks["on_track"].shape != (calibration.rectified_size_wh[1], calibration.rectified_size_wh[0]):
         raise ValueError("image-zone masks do not match rectified calibration size")
@@ -418,7 +687,7 @@ def main() -> None:
     tracked_rows, _track_summaries, tracking_summary = apply_temporal_tracking(
         perception_rows,
         config=tracking_config,
-        output_run_id=f"tracked-image-zone-{args.sequence}-{args.sync_frame}-v13",
+        output_run_id=f"tracked-image-zone-{args.sequence}-{args.sync_frame}-v17",
     )
     anchor_tracked_rows = [
         row for row in tracked_rows
@@ -503,10 +772,17 @@ def main() -> None:
         caution_margin_label_m=float(zone_rule["caution_margin_label_m_not_surveyed"]),
         supported_geometry=supported_geometry,
         suppressed_static_background_count=static_count,
+        crossing_passage_polygon_pixel_xy=vehicle_crossing_polygon,
     )
+    e1_audit["crossing_passage_display"].update({
+        "annotation_path": str(crossing_path_annotation_path),
+        "annotation_sha256": sha256_file(crossing_path_annotation_path),
+        "annotation_decision": crossing_annotation.get("decision"),
+        "vehicle_region_status": vehicle_region.get("status"),
+        "pedestrian_region_status": pedestrian_region.get("status"),
+    })
     e1_driver = output / "display/e1_driver_topdown.png"
     exclusive_write_bytes(e1_driver, e1_png)
-    exclusive_write_json(output / "e1_render_audit.json", e1_audit)
 
     motion_sidecar = {
         "schema": "class_aware_motion_risk_diagnostic.v2",
@@ -570,7 +846,7 @@ def main() -> None:
         },
         "legacy_full_e0": _artifact(legacy_e0, output),
         "zone_source": {
-            "schema": "human_trace_nested_image_zones.v2",
+            "schema": zone_definition["schema"],
             "definition_sha256": sha256_file(zone_root / "zone_definition.json"),
             "classification_rule": "ANY_PROJECTED_RAW_SUPPORT_POINT_WITH_NESTED_ZONE_PRECEDENCE",
             "calibration_sha256": calibration.source_sha256,
@@ -597,6 +873,24 @@ def main() -> None:
         compact,
         selected_objects=tracked_objects,
     )
+    driver_decision = _build_driver_decision(
+        compact=compact,
+        tracked_objects=tracked_objects,
+    )
+    driver_decision_path = output / "driver_evidence_decision.json"
+    exclusive_write_json(driver_decision_path, driver_decision)
+    driver_decision_descriptor = _artifact(driver_decision_path, output)
+    compact["driver_decision_ref"] = driver_decision_descriptor
+    compact["representation_consistency"] = {
+        "consumers": ["E0", "E1", "E2"],
+        "class_behavior_reason_shared": True,
+        "spatial_alignment_status": (
+            "DRAFT_CALIBV2_PROJECTION_UNVERIFIED_FOR_METRIC_ACCURACY"
+        ),
+    }
+    e1_audit["driver_decision_ref"] = driver_decision_descriptor
+    e1_audit["driver_decision_logical_sha256"] = driver_decision["logical_sha256"]
+    exclusive_write_json(output / "e1_render_audit.json", e1_audit)
     e0_behavior_pairs = [
         (item["behavior_state"], item["reason"])
         for item in compact["objects"]
@@ -663,7 +957,7 @@ def main() -> None:
 
     copy_pairs = {
         "payloads/E1/roi_pillars.e1pb.zst": "payloads/E1/roi_pillars.e1pb.zst",
-        "payloads/E2/current.jpg": "payloads/E2/current.jpg",
+        "payloads/E2/current.jpg": "display/e2_raw_unchanged.jpg",
         "payloads/E3/continuation.mp4": "payloads/E3/continuation.mp4",
         "payloads/E3/e2_prefix_plus_continuation.e3bundle": "payloads/E3/e2_prefix_plus_continuation.e3bundle",
         "display/e1_driver.png": "display/e1_driver_legacy.png",
@@ -679,6 +973,20 @@ def main() -> None:
             _copy(source, output / "stream/E4/hls" / source.name)
     zone_reference = output / "display/image_zone_camera_reference.png"
     _copy(zone_root / "camera_image_trace_nested_zones.png", zone_reference)
+    source_e2 = source_bundle / "payloads/E2/current.jpg"
+    with Image.open(source_e2) as raw_e2_image:
+        e2_size = tuple(map(int, raw_e2_image.size))
+    encoded_e2, e2_render_audit = _render_consistent_e2(
+        zone_reference=zone_reference,
+        output_size_wh=e2_size,
+        crossing_polygon_xy=vehicle_crossing_polygon,
+        driver_decision=driver_decision,
+        projected_uv_by_object_id=projected_uv,
+    )
+    e2_target = output / "payloads/E2/current.jpg"
+    exclusive_write_bytes(e2_target, encoded_e2)
+    e2_render_audit_path = output / "e2_render_audit.json"
+    exclusive_write_json(e2_render_audit_path, e2_render_audit)
 
     source_e3_manifest = _load_json(source_bundle / "e3_bundle_manifest.json")
     source_e3_manifest["bundle_path"] = str((output / "payloads/E3/e2_prefix_plus_continuation.e3bundle").resolve())
@@ -695,7 +1003,7 @@ def main() -> None:
 
     source_catalog = _load_json(source_bundle / "evidence_catalog.json")
     catalog = deepcopy(source_catalog)
-    catalog["identity"]["run_id"] = f"e0-e4-class-aware-motion-{args.sequence}-{args.sync_frame}-v13"
+    catalog["identity"]["run_id"] = f"e0-e4-shared-driver-decision-{args.sequence}-{args.sync_frame}-v17"
     catalog["camera_state"] = {
         "status": "UNKNOWN",
         "source": "NOT_REEVALUATED; USED_ONLY_FOR_IMAGE_ZONE_REFERENCE",
@@ -706,12 +1014,13 @@ def main() -> None:
     indexed = {item["evidence_id"]: item for item in catalog["evidence"]}
     indexed["E0"].update({
         "actual_bytes": compact_gzip.stat().st_size,
-        "format": "GZIP_CANONICAL_JSON_E0_COMPACT_V1",
+        "format": "GZIP_CANONICAL_JSON_E0_COMPACT_V2",
         "artifact": _artifact(compact_gzip, output),
         "review_json": _artifact(compact_json, output),
         "detail_sidecar": detail_descriptor,
         "legacy_full_e0": _artifact(legacy_e0, output),
         "motion_risk_diagnostic": _artifact(motion_sidecar_path, output),
+        "driver_decision": driver_decision_descriptor,
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
     })
     e1_target = output / "payloads/E1/roi_pillars.e1pb.zst"
@@ -719,6 +1028,7 @@ def main() -> None:
     indexed["E1"]["actual_bytes"] = e1_target.stat().st_size
     indexed["E1"]["display_artifact"] = _artifact(e1_driver, output)
     indexed["E1"]["image_zone_assignment"] = _artifact(assignment_path, output)
+    indexed["E1"]["driver_decision"] = driver_decision_descriptor
     indexed["E1"]["display_artifacts_not_transmitted"] = {
         "driver_topdown_map": _artifact(e1_driver, output),
         "driver_legacy": _artifact(output / "display/e1_driver_legacy.png", output),
@@ -726,8 +1036,29 @@ def main() -> None:
         "debug_unchanged": _artifact(output / "display/e1_debug_unchanged.png", output),
         "camera_zone_reference": _artifact(zone_reference, output),
     }
-    e2_target = output / "payloads/E2/current.jpg"
-    indexed["E2"]["artifact"] = _artifact(e2_target, output)
+    e2_raw_sidecar = output / "display/e2_raw_unchanged.jpg"
+    indexed["E2"].update({
+        "artifact": _artifact(e2_target, output),
+        "actual_bytes": e2_target.stat().st_size,
+        "format": "JPEG_Q60_SHARED_DECISION_ZONE_AND_OBJECT_OVERLAY",
+        "display_mode": "SHARED_E0_E1_E2_DECISION_WITH_PROJECTED_LIDAR_OBJECTS",
+        "raw_source_sidecar_not_transmitted": _artifact(e2_raw_sidecar, output),
+        "overlay_source_not_transmitted": _artifact(zone_reference, output),
+        "driver_decision": driver_decision_descriptor,
+        "render_audit": _artifact(e2_render_audit_path, output),
+        "crossing_passage_overlay": {
+            "source": "ACCEPTED_VEHICLE_AND_PEDESTRIAN_IMAGE_POLYGON",
+            "fill": "NEUTRAL_GRAY_ALPHA_48_OF_255",
+            "outline": "SOLID_LIGHT_GRAY_3PX_AT_SOURCE_RESOLUTION",
+            "vertex_count": int(len(vehicle_crossing_polygon)),
+            "changes_behavior_or_zone_decision": False,
+        },
+        "overlay_claim_boundary": (
+            "Human image zones are a visual reference. Object class, behavior state, "
+            "and reason are read from the same driver decision as E0 and E1. The "
+            "projected hull is not a camera ground-truth mask."
+        ),
+    })
     e3_target = output / "payloads/E3/e2_prefix_plus_continuation.e3bundle"
     indexed["E3"]["artifact"] = _artifact(e3_target, output)
     indexed["E3"]["prefix"]["continuation_artifact"] = _artifact(output / "payloads/E3/continuation.mp4", output)
@@ -756,7 +1087,7 @@ def main() -> None:
     compact_object_keys = set().union(*(item.keys() for item in compact["objects"])) if compact["objects"] else set()
     forbidden_compact = {"detection_id", "object_id", "position_os2_m", "point_count", "aabb_min_os2_m", "aabb_max_os2_m"}
     validation = {
-        "schema": "e0_e4_crossing_behavior_validation.v3",
+        "schema": "e0_e4_crossing_behavior_validation.v7",
         "status": "PASS",
         "source_files_changed": changed,
         "source_lidar_unchanged": lidar_sha_after == lidar_sha_before,
@@ -807,12 +1138,33 @@ def main() -> None:
             e1_audit["behavior_reason_by_object_id"][item["object_id"]]
             for item in tracked_objects
         ],
+        "e0_e1_e2_shared_driver_decision": True,
+        "driver_decision_logical_sha256": driver_decision["logical_sha256"],
+        "e0_driver_decision_ref_match": (
+            compact["driver_decision_ref"]["sha256"]
+            == sha256_file(driver_decision_path)
+        ),
+        "e1_driver_decision_ref_match": (
+            e1_audit["driver_decision_ref"]["sha256"]
+            == sha256_file(driver_decision_path)
+        ),
+        "e2_driver_decision_ref_match": (
+            e2_render_audit["driver_decision_logical_sha256"]
+            == driver_decision["logical_sha256"]
+        ),
+        "e2_object_decisions_match": [
+            (item["class"], item["behavior_state"], item["reason"])
+            for item in e2_render_audit["objects"]
+        ] == [
+            (item["class"], item["behavior_state"], item["reason"])
+            for item in driver_decision["objects"]
+        ],
         "on_track_dwell_status": [
             item["crossing_behavior"]["dwell"]["status"]
             for item in tracked_objects
         ],
         "source_perception_zone_warning_modified": False,
-        "e1_zone_background_present": e1_audit["zone_background_source"] == "HUMAN_IMAGE_TRACE_RATIO_RULE_V2",
+        "e1_zone_background_present": e1_audit["zone_background_source"] == "HUMAN_IMAGE_TRACE_RATIO_RULE_V3_IMAGE_CLIPPED",
         "e1_rail_lines_present": e1_audit["rail_line_source"] == "HUMAN_TRACE_TOTAL_LEAST_SQUARES_FITTED_RAIL_LINES",
         "e1_camera_rgb_pixels_rendered": e1_audit["camera_rgb_pixels_rendered"],
         "e1_metric_bev_claimed": e1_audit["metric_bev"],
@@ -821,6 +1173,8 @@ def main() -> None:
         "e1_supported_geometry_length_m": e1_audit["supported_geometry"]["common_length_m"],
         "e1_outside_supported_geometry_display": e1_audit["outside_supported_geometry_display"],
         "e1_footprint_source": e1_audit["object_footprint_source"],
+        "e1_crossing_passage_source": e1_audit["crossing_passage_display"]["reference_source"],
+        "e1_crossing_passage_polygon_vertex_count": e1_audit["crossing_passage_display"]["input_polygon_vertex_count"],
         "operator_image_exact_copy": (
             sha256_file(output / "display/e1_operator_unchanged.png")
             == sha256_file(source_bundle / "display/e1_operator.png")
@@ -844,7 +1198,22 @@ def main() -> None:
         "compact_behavior_has_no_detail_fields": not bool(compact_object_keys & forbidden_compact),
         "legacy_full_e0_exact_copy": sha256_file(legacy_e0) == sha256_file(source_legacy_e0),
         "e1_wire_payload_exact_copy": sha256_file(e1_target) == sha256_file(e1_source),
-        "e2_exact_copy": sha256_file(e2_target) == sha256_file(source_bundle / "payloads/E2/current.jpg"),
+        "e2_driver_overlay_generated": sha256_file(e2_target) != sha256_file(source_e2),
+        "e2_driver_overlay_size_wh": list(e2_size),
+        "e2_driver_overlay_left_image_edge_extended": bool(
+            zone_definition.get("left_image_edge_extension")
+        ),
+        "e2_crossing_passage_overlay_present": True,
+        "e2_crossing_passage_polygon_vertex_count": int(len(vehicle_crossing_polygon)),
+        "e2_crossing_passage_changes_decision": False,
+        "e2_projected_object_count": len(e2_render_audit["objects"]),
+        "e2_projected_object_ids": [
+            item["object_id"] for item in e2_render_audit["objects"]
+        ],
+        "e2_projected_object_shapes_are_camera_gt": False,
+        "e2_raw_sidecar_exact_copy": (
+            sha256_file(e2_raw_sidecar) == sha256_file(source_e2)
+        ),
         "e3_exact_copy": sha256_file(e3_target) == sha256_file(source_bundle / "payloads/E3/e2_prefix_plus_continuation.e3bundle"),
         "e4_segments_exact_copy": all(
             sha256_file(output / "stream/E4/hls" / path.name) == sha256_file(path)
@@ -865,6 +1234,7 @@ def main() -> None:
         "source_files_modified": False,
         "access_log": guard.access_log,
         "selection_mode": "CROSSING_BEHAVIOR_OVER_ESTABLISHED_TRACKS",
+        "driver_decision": driver_decision_descriptor,
         "top_k_truncation_applied": False,
         "tracked_object_ids": [item["object_id"] for item in tracked_objects],
         "track_ids": [item["track_id"] for item in tracked_objects],

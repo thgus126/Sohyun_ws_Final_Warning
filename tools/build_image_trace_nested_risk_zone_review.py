@@ -70,7 +70,7 @@ def main() -> None:
     parser.add_argument("--caution-margin-m", type=float, default=2.0)
     parser.add_argument(
         "--output",
-        default="outputs/human_review/image_trace_nested_risk_zone_0807_10_000029_v2",
+        default="outputs/human_review/image_trace_nested_risk_zone_0807_10_000029_v3",
     )
     args = parser.parse_args()
 
@@ -155,7 +155,7 @@ def main() -> None:
         exclusive_write_bytes(output / name, payload)
 
     definition = {
-        "schema": "human_trace_nested_image_zones.v2",
+        "schema": "human_trace_nested_image_zones.v3",
         "artifact_type": "fixed_camera_image_space_track_and_adjacent_bands",
         "status": "DRAFT_IMAGE_SPACE_ONLY_NOT_RUNTIME_BOUND",
         "coordinate_system": "rectified front_l pixels; origin top-left; x right; y down",
@@ -174,12 +174,19 @@ def main() -> None:
             "camera_source_sha256": camera_sha_before,
         },
         "rule": {
-            "on_track": "pixels between TLS straight lines fitted to the two accepted human traces",
+            "on_track": (
+                "image-clipped pixels between TLS straight-line extensions fitted "
+                "to the two accepted human traces"
+            ),
             "core_outer": "outward image-y expansion by local apparent rail gap * core_margin_m / nominal_gauge_m",
             "caution_outer": "outward image-y expansion by local apparent rail gap * caution_margin_m / nominal_gauge_m",
             "nominal_gauge_m_used_as_ratio_only": zones.nominal_gauge_m,
             "core_margin_label_m_not_surveyed": zones.core_margin_m,
             "caution_margin_label_m_not_surveyed": zones.caution_margin_m,
+            "image_boundary_clipping": (
+                "retain columns where the fitted corridor intersects the image; "
+                "clip expanded polygons to image bounds"
+            ),
         },
         "coverage_fraction": zones.coverage,
         "polygons_pixel_xy": {
@@ -200,6 +207,9 @@ def main() -> None:
         "metric_ground_plane_used": False,
         "runtime_alarm_binding": False,
         "fixed_camera_assumption": True,
+        "left_image_edge_extension": bool(
+            min(float(point[0]) for point in zones.track_polygon_xy) == 0.0
+        ),
         "claim_boundary": (
             "The accepted image traces are the zone authority for this display artifact. "
             "The nominal metre labels are rail-gap ratios, not measured ground distances. "
@@ -234,7 +244,7 @@ body{{font-family:system-ui,sans-serif;background:#eef2f6;color:#172033;max-widt
     if camera_sha_after != camera_sha_before:
         raise RuntimeError("source camera payload changed during review generation")
     manifest = {
-        "schema": "human_trace_nested_image_zone_review.v2",
+        "schema": "human_trace_nested_image_zone_review.v3",
         "status": "PASS_DRAFT_REVIEW_PACKAGE_NOT_RUNTIME_BOUND",
         "source_submission_sha256": sha256_file(submission_path),
         "source_protocol_sha256": protocol_sha,
