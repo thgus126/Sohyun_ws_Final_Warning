@@ -702,7 +702,6 @@ def render_tracked_driver_topdown_map(
     behavior_colours = {
         "NORMAL_CROSSING": (64, 148, 55),
         "CROSSING_AT_RISK": (0, 145, 245),
-        "TRACK_REMAINING_EXPECTED": (38, 38, 220),
         "UNKNOWN": (142, 146, 151),
     }
     lateral_min = -caution_ratio - 0.28
@@ -1040,7 +1039,6 @@ def render_tracked_driver_topdown_map(
     ribbon = (
         ("NORMAL", "NORMAL_CROSSING", 88),
         ("AT RISK", "CROSSING_AT_RISK", 100),
-        ("REMAINING", "TRACK_REMAINING_EXPECTED", 118),
         ("UNKNOWN", "UNKNOWN", 104),
     )
     x0 = 438

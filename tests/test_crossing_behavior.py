@@ -4,8 +4,9 @@ from final_warning.communication.crossing_behavior import (
 )
 
 
-def _obj(state, *, reliable=True, stationary=False, clear=None):
+def _obj(state, *, reliable=True, stationary=False, clear=None, label="UNKNOWN_OBSTACLE"):
     obj = {
+        "label": label,
         "motion": {
             "direction_os2_unit": [1.0, 0.0, 0.0],
             "velocity_os2_mps": [1.0, 0.0, 0.0],
@@ -14,6 +15,7 @@ def _obj(state, *, reliable=True, stationary=False, clear=None):
     }
     risk = {
         "motion_fit_reliable_for_draft_policy": reliable,
+        "normalized_class": label,
         "motion_state": state,
         "stationary": stationary,
         "predicted_sustained_clear_s": clear,
@@ -31,11 +33,11 @@ def _obj(state, *, reliable=True, stationary=False, clear=None):
     return obj, risk
 
 
-def test_behavior_mapping_uses_only_four_states_and_fixed_reasons():
+def test_behavior_mapping_uses_only_three_states_and_fixed_reasons():
     cases = [
         ("ENTERING", True, False, None, "CROSSING_AT_RISK", "ENTERING_TRACK_AREA"),
-        ("OCCUPYING_STATIONARY", True, True, None, "TRACK_REMAINING_EXPECTED", "STOPPED_ON_TRACK"),
-        ("OCCUPYING_MOVING", True, False, None, "TRACK_REMAINING_EXPECTED", "EXIT_NOT_CONFIRMED"),
+        ("OCCUPYING_STATIONARY", True, True, None, "CROSSING_AT_RISK", "STOPPED_ON_TRACK"),
+        ("OCCUPYING_MOVING", True, False, None, "CROSSING_AT_RISK", "EXIT_NOT_CONFIRMED"),
         ("OCCUPYING_MOVING", True, False, 2.0, "CROSSING_AT_RISK", "SLOW_CROSSING"),
         ("EXITING", True, False, 0.5, "NORMAL_CROSSING", "MOVING_NORMALLY"),
         ("UNKNOWN", False, False, None, "UNKNOWN", "TRACKING_UNCERTAIN"),
@@ -45,8 +47,41 @@ def test_behavior_mapping_uses_only_four_states_and_fixed_reasons():
         value = evaluate_crossing_behavior(obj, motion_risk=risk)
         assert value["behavior_state"] == expected_state
         assert value["reason"] == expected_reason
+        if state == "OCCUPYING_STATIONARY" or (
+            state == "OCCUPYING_MOVING" and clear is None
+        ):
+            assert value["compatibility"]["previous_behavior_state"] == "CROSSING_AT_RISK"
         assert value["dwell"]["on_track_dwell_ms"] is None
         assert value["dwell"]["used_for_decision"] is False
+
+
+def test_open_barrier_confirmed_passage_moving_car_is_normal_crossing():
+    obj, risk = _obj("ENTERING", label="CAR")
+    value = evaluate_crossing_behavior(
+        obj,
+        motion_risk=risk,
+        barrier_state="OPEN",
+        crossing_path_conformance="CONFIRMED",
+        crossing_path_source="HUMAN_ACCEPTED_IMAGE_PASSAGE_AND_OBJECT_REVIEW",
+    )
+    assert value["behavior_state"] == "NORMAL_CROSSING"
+    assert value["reason"] == "MOVING_NORMALLY"
+    assert value["inputs"]["normal_open_passage_car_gate"] is True
+    assert value["compatibility"]["previous_behavior_state"] == "CROSSING_AT_RISK"
+
+
+def test_car_requires_both_open_barrier_and_confirmed_passage_for_normal():
+    obj, risk = _obj("ENTERING", label="CAR")
+    for barrier, conformance in (("CLOSED", "CONFIRMED"), ("OPEN", "UNKNOWN")):
+        value = evaluate_crossing_behavior(
+            obj,
+            motion_risk=risk,
+            barrier_state=barrier,
+            crossing_path_conformance=conformance,
+        )
+        assert value["behavior_state"] == "CROSSING_AT_RISK"
+        assert value["reason"] == "ENTERING_TRACK_AREA"
+        assert value["inputs"]["normal_open_passage_car_gate"] is False
 
 
 def test_compact_e0_removes_driver_zone_fields_but_keeps_detail_reference():
@@ -68,7 +103,7 @@ def test_compact_e0_removes_driver_zone_fields_but_keeps_detail_reference():
         }
     }]
     value = build_crossing_behavior_compact_e0(compact, selected_objects=source)
-    assert value["schema"] == "e0_crossing_behavior.compact.v2"
+    assert value["schema"] == "e0_crossing_behavior.compact.v4"
     assert value["alert"]["state"] == "CROSSING_AT_RISK"
     assert value["objects"][0] == {
         "rank": 1,

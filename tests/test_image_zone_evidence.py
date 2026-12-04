@@ -112,7 +112,7 @@ def test_driver_zone_map_renders_human_rail_background_without_rgb():
         "object_id": "person", "label": "PERSON",
         "zone_display": "ON_TRACK", "classification_path": "CAMERA_LIDAR_FUSION",
         "crossing_behavior": {
-            "behavior_state": "TRACK_REMAINING_EXPECTED",
+            "behavior_state": "CROSSING_AT_RISK",
             "reason": "EXIT_NOT_CONFIRMED",
         },
     }]
@@ -135,7 +135,7 @@ def test_topdown_map_straightens_image_rails_without_metric_bev_claim():
         "object_id": "person", "label": "PERSON",
         "zone_display": "ON_TRACK", "classification_path": "CAMERA_LIDAR_FUSION",
         "crossing_behavior": {
-            "behavior_state": "TRACK_REMAINING_EXPECTED",
+            "behavior_state": "CROSSING_AT_RISK",
             "reason": "EXIT_NOT_CONFIRMED",
         },
     }]
@@ -179,7 +179,7 @@ def test_topdown_map_straightens_image_rails_without_metric_bev_claim():
     assert audit["radial_range_rendered"] is False
     assert audit["priority_object_capacity"] == 3
     assert audit["driver_zone_by_object_id"]["person"] == "INSIDE CORE"
-    assert audit["behavior_state_by_object_id"]["person"] == "TRACK_REMAINING_EXPECTED"
+    assert audit["behavior_state_by_object_id"]["person"] == "CROSSING_AT_RISK"
     assert audit["behavior_reason_by_object_id"]["person"] == "EXIT_NOT_CONFIRMED"
     assert audit["driver_primary_semantics"] == "CROSSING_BEHAVIOR_STATE_AND_REASON"
     assert audit["zone_and_geometry_status_rendered_as_primary_text"] is False

@@ -68,13 +68,12 @@ from final_warning.temporal_tracking import apply_temporal_tracking  # noqa: E40
 from final_warning.teachers import decode_binary_mask_rle  # noqa: E402
 
 
-SCHEMA_ID = "e0_e4_crossing_behavior_bundle.v8"
+SCHEMA_ID = "e0_e4_crossing_behavior_bundle.v10"
 
 
 _BEHAVIOR_COLOURS_RGB: dict[str, tuple[int, int, int]] = {
     "NORMAL_CROSSING": (55, 148, 64),
     "CROSSING_AT_RISK": (245, 145, 0),
-    "TRACK_REMAINING_EXPECTED": (220, 38, 38),
     "UNKNOWN": (151, 146, 142),
 }
 
@@ -633,6 +632,18 @@ def main() -> None:
         raise ValueError("crossing annotation and image-zone sizes differ")
     if crossing_annotation.get("anchor", {}).get("frame_id") != f"{args.sequence}/{args.sync_frame}":
         raise ValueError("crossing annotation is not bound to the selected frame")
+    frame_key = f"{args.sequence}/{args.sync_frame}"
+    barrier_state = str(
+        crossing_annotation.get("barrier_state_by_frame", {}).get(
+            frame_key, "UNKNOWN"
+        )
+    ).upper()
+    if barrier_state not in {"OPEN", "CLOSING", "CLOSED", "UNKNOWN"}:
+        raise ValueError(f"unsupported reviewed barrier state: {barrier_state}")
+    object_reviews = {
+        str(item["object_id"]): item
+        for item in crossing_annotation.get("object_reviews", [])
+    }
     regions = crossing_annotation.get("regions", {})
     vehicle_region = regions.get("vehicle_crossing_passage", {})
     pedestrian_region = regions.get("pedestrian_crossing_passage", {})
@@ -828,6 +839,15 @@ def main() -> None:
 
     for item in tracked_objects:
         object_id = str(item["object_id"])
+        object_review = object_reviews.get(object_id, {})
+        reviewed_state = str(object_review.get("behavior_state", "UNREVIEWED"))
+        reviewed_reason = str(object_review.get("reason", "UNREVIEWED"))
+        if reviewed_state == "NORMAL_CROSSING" and reviewed_reason == "MOVING_NORMALLY":
+            crossing_path_conformance = "CONFIRMED"
+        elif reviewed_reason == "OFF_CROSSING_PATH":
+            crossing_path_conformance = "DEVIATED"
+        else:
+            crossing_path_conformance = "UNKNOWN"
         velocity = item.get("motion", {}).get("velocity_os2_mps")
         predictions = predict_translated_support_zones(
             supports_xyz[object_id],
@@ -846,6 +866,13 @@ def main() -> None:
         item["crossing_behavior"] = evaluate_crossing_behavior(
             item,
             motion_risk=item["motion_risk"],
+            barrier_state=barrier_state,
+            crossing_path_conformance=crossing_path_conformance,
+            crossing_path_source=(
+                "HUMAN_ACCEPTED_IMAGE_PASSAGE_AND_OBJECT_REVIEW"
+                if crossing_path_conformance != "UNKNOWN"
+                else "NOT_CONFIRMED"
+            ),
         )
     motion_priority_objects = [
         item for item in tracked_objects
@@ -907,6 +934,17 @@ def main() -> None:
         "observation_timestamp_ns": anchor.sync_timestamp_ns,
         "config": motion_risk_document,
         "config_sha256": sha256_file(motion_risk_config_path),
+        "barrier_and_path_context": {
+            "barrier_state": barrier_state,
+            "barrier_state_source": "HUMAN_REVIEW_BY_FRAME",
+            "crossing_annotation_path": str(crossing_path_annotation_path),
+            "crossing_annotation_sha256": sha256_file(
+                crossing_path_annotation_path
+            ),
+            "future_barrier_states_retained": [
+                "OPEN", "CLOSING", "CLOSED", "UNKNOWN"
+            ],
+        },
         "objects": [
             {
                 "object_id": item["object_id"],
@@ -1138,7 +1176,7 @@ def main() -> None:
     indexed = {item["evidence_id"]: item for item in catalog["evidence"]}
     indexed["E0"].update({
         "actual_bytes": compact_gzip.stat().st_size,
-        "format": "GZIP_CANONICAL_JSON_E0_COMPACT_V2",
+        "format": "GZIP_CANONICAL_JSON_E0_COMPACT_V4",
         "artifact": _artifact(compact_gzip, output),
         "review_json": _artifact(compact_json, output),
         "detail_sidecar": detail_descriptor,
@@ -1217,7 +1255,7 @@ def main() -> None:
     compact_object_keys = set().union(*(item.keys() for item in compact["objects"])) if compact["objects"] else set()
     forbidden_compact = {"detection_id", "object_id", "position_os2_m", "point_count", "aabb_min_os2_m", "aabb_max_os2_m"}
     validation = {
-        "schema": "e0_e4_crossing_behavior_validation.v8",
+        "schema": "e0_e4_crossing_behavior_validation.v10",
         "status": "PASS",
         "source_files_changed": changed,
         "source_lidar_unchanged": lidar_sha_after == lidar_sha_before,
@@ -1255,6 +1293,12 @@ def main() -> None:
         ],
         "behavior_reasons": [
             item["crossing_behavior"]["reason"] for item in tracked_objects
+        ],
+        "barrier_state": barrier_state,
+        "barrier_state_source": "HUMAN_REVIEW_BY_FRAME",
+        "normal_crossing_object_ids": [
+            item["object_id"] for item in tracked_objects
+            if item["crossing_behavior"]["behavior_state"] == "NORMAL_CROSSING"
         ],
         "e0_e1_behavior_state_match": [
             item["behavior_state"] for item in compact["objects"]
