@@ -1,0 +1,50 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E4 다중 카메라 · train 개발 데이터</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111c2b;color:#ecf2f8;font:16px system-ui,sans-serif}header,main{padding:18px;max-width:1800px;margin:auto}h1{font-size:24px;margin:0 0 12px}p{line-height:1.6}.muted{color:#b6c5d8}.warning{background:#41301b;padding:12px;border-left:4px solid #ffc268}button,select,input,textarea{font:inherit;padding:8px;border-radius:6px;border:1px solid #576c86;background:#1e3047;color:white}button{cursor:pointer}button:hover{background:#365274}select{max-width:100%}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.view{min-width:0;background:#1a2a3e;padding:12px;border-radius:10px}.view img{width:100%;cursor:zoom-in}.view label{display:block;margin:10px 0}.view select{width:100%}.tag{display:inline-block;padding:4px 9px;background:#344a69;border-radius:6px}.status{color:#9bddc2}.form{background:#1a2a3e;padding:16px;margin-top:18px;border-radius:10px}textarea{width:100%;min-height:70px}dialog{max-width:95vw;background:#162338;color:white}dialog img{display:block;max-width:90vw;max-height:82vh}#sample{max-width:min(900px,100%)}@media(max-width:900px){.views{grid-template-columns:1fr}header,main{padding:12px}}
+</style><header><h1>E4 추가 카메라 · 원본 / 합성 열화 비교</h1>
+<p class="warning">모두 train 개발용입니다. 기존 E0–E3·인지·기하·PPO는 변경하지 않았습니다. 원본에도 실제 가림이 있습니다. 합성 여부는 실험용 기록이며, 모델에 정답 상태로 입력하지 않습니다.</p>
+<details><summary>검토 방법과 한계</summary><ol><li>사건·시점을 고르고 세 카메라를 비교합니다. 확대하려면 사진을 클릭하세요.</li><li>원본과 합성 조건을 바꾸어 추가 카메라가 어떤 정보를 보완하는지 확인합니다.</li><li>각 카메라의 가림 상태와 관심 객체 판독 가능성을 선택합니다. 확신이 없으면 UNCERTAIN을 선택하세요.</li><li>검토 완료는 실제 전송 사진인 640px 모드에서만 가능합니다. 1280px는 참고용이며 전환하면 완료 표시가 해제됩니다.</li><li>검토자 이름을 입력하고 JSON을 내보내세요. 부분 검토도 저장할 수 있습니다.</li></ol><p>이 UI는 나란히 보는 기술적 검토입니다. 독립 정답·교차 카메라 객체 ID·블라인드 판독시간이 없으므로 정확도나 효용값을 계산하지 않습니다. 기존 pilot AI 관찰은 4개 사건의 12시점에만 해당합니다.</p></details>
+<div class="controls"><button id="prev">← 이전</button><select id="sample"></select><button id="next">다음 →</button></div>
+<div class="controls"><label>표시 품질 <select id="quality"><option value="wire">640px Q60 · 실제 전송 후보</option><option value="review">1280px Q90 · 참고 전용</option></select></label><span id="count" class="status"></span></div>
+<p id="meta" class="muted"></p></header><main><div class="views" id="views"></div>
+<section class="form"><label>추가 카메라의 정보 보완 <select id="information"><option value="">선택</option><option value="NONE">NONE · 보완 없음</option><option value="CONTEXT">CONTEXT · 주변/통과 경로</option><option value="OBJECT_DETAIL">OBJECT_DETAIL · 객체 확인 보완</option><option value="UNCERTAIN">UNCERTAIN · 판단 어려움</option></select></label><p><label>메모 <textarea id="note" placeholder="어떤 카메라에서 어떤 객체가 보이거나 가려졌는지, 화면 밖인지 등을 적어주세요."></textarea></label></p>
+<div class="controls"><label><input type="checkbox" id="accepted"> 이 행의 세 카메라 검토 완료</label><span id="rowStatus"></span></div>
+<div class="controls"><label>검토자 <input id="reviewer" placeholder="이름 또는 식별자"></label><button id="export">검토 JSON 내보내기</button><label>이어하기 <input type="file" accept="application/json,.json" id="import"></label></div><p id="message" aria-live="polite"></p></section>
+<p class="muted">관측시각은 센서 기록 시각입니다. ns-3의 trigger/ready/deadline은 시나리오 연결 전까지 null입니다. jpg 크기는 실제 파일 크기이며 HTML/PNG 참고본과 별개입니다.</p></main>
+<dialog id="zoom"><button id="close">닫기</button><img id="zoomImage" alt="확대 사진"></dialog>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const DATA=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id);
+let index=0, answers={};
+const names={front_l:'front_l · 주 카메라',front_left:'front_left · E4 왼쪽',front_right:'front_right · E4 오른쪽'};
+const labels={CLEAR:'CLEAR · 가림 없음',PARTIAL:'PARTIAL · 일부 가림',DEGRADED:'DEGRADED · 심한 가림/열화',UNCERTAIN:'UNCERTAIN · 불확실',READABLE:'READABLE · 판독 가능',PARTLY_READABLE:'PARTLY_READABLE · 일부만 판독',NOT_VISIBLE:'NOT_VISIBLE · 보이지 않음'};
+function fresh(row){return {row_id:row.row_id,decision:'UNREVIEWED',review_profile:'wire_640_q60',views:Object.fromEntries(row.views.map(v=>[v.camera,{condition:'',visibility:''}])),additional_information:'',note:''};}
+function current(){let row=DATA.rows[index];if(!answers[row.row_id])answers[row.row_id]=fresh(row);return answers[row.row_id];}
+function optionSelect(values,value,onchange){let select=document.createElement('select');select.add(new Option('선택',''));for(let v of values)select.add(new Option(labels[v]||v,v));select.value=value;select.onchange=()=>onchange(select.value);return select;}
+function progress(){let count=Object.values(answers).filter(a=>a.decision==='ACCEPTED').length;$('count').textContent=`완료 ${count} / ${DATA.rows.length} · 현재 ${index+1}`;$('accepted').checked=current().decision==='ACCEPTED';$('rowStatus').textContent=current().decision;}
+function dirty(){current().decision='UNREVIEWED';progress();}
+function render(){
+const row=DATA.rows[index],a=current();$('sample').value=String(index);
+$('meta').textContent=`${row.event_id} | ${row.variant} | 초안 종류(정답 아님): ${JSON.stringify(row.pseudo_classes)}`;
+$('views').replaceChildren();
+for(const view of row.views){let box=document.createElement('article');box.className='view';
+let h=document.createElement('h2');h.style.fontSize='18px';h.textContent=names[view.camera];box.append(h);
+if(view.source_status==='AVAILABLE'){
+let img=document.createElement('img');img.src=DATA.media[view.asset_id][$('quality').value];img.alt=`${row.row_id} ${view.camera}`;
+img.onclick=()=>{$('zoomImage').src=img.src;$('zoom').showModal()};box.append(img);
+}else{let missing=document.createElement('p');missing.className='warning';missing.textContent='MISSING_SYNC · 기존 시간 허용 범위에 맞는 사진이 없습니다. 다른 시각의 사진으로 대체하지 않았습니다.';box.append(missing);}
+let size=document.createElement('p');size.className='tag';size.textContent=view.bytes===null?'전송 후보 없음':`전송 ${view.bytes.toLocaleString()} B (${(view.bytes/1000).toFixed(1)} kB)`;box.append(size);
+for(const key of ['condition','visibility']){let l=document.createElement('label');l.textContent=key==='condition'?'카메라 가림 상태':'관심 객체 판독';
+l.append(optionSelect(key==='condition'?DATA.protocol.condition_options:DATA.protocol.visibility_options,a.views[view.camera][key],v=>{a.views[view.camera][key]=v;dirty()}));box.append(l)}
+$('views').append(box)}$('information').value=a.additional_information;$('note').value=a.note;progress();}
+function validateAccepted(a){return Object.values(a.views).every(v=>DATA.protocol.condition_options.includes(v.condition)&&DATA.protocol.visibility_options.includes(v.visibility))&&DATA.protocol.additional_information_options.includes(a.additional_information);}
+function exportObject(){return {schema:'e4_multicamera_reader_responses.v1',protocol_sha256:DATA.protocol.protocol_sha256,reviewer:$('reviewer').value.trim(),exported_at_utc:new Date().toISOString(),rows:DATA.rows.map(row=>answers[row.row_id]||fresh(row))};}
+DATA.rows.forEach((row,i)=>$('sample').add(new Option(`${i+1}. ${row.sample_id} · ${row.variant}`,String(i))));
+$('sample').onchange=()=>{index=Number($('sample').value);render()};$('prev').onclick=()=>{index=(index-1+DATA.rows.length)%DATA.rows.length;render()};$('next').onclick=()=>{index=(index+1)%DATA.rows.length;render()};$('quality').onchange=()=>{dirty();render()};$('information').onchange=()=>{current().additional_information=$('information').value;dirty()};$('note').oninput=()=>{current().note=$('note').value;dirty()};
+$('accepted').onchange=()=>{const a=current();if($('accepted').checked&&($('quality').value!=='wire'||!validateAccepted(a))){$('message').textContent='640px 모드에서 세 카메라와 추가 정보 항목을 모두 선택하세요.';dirty();return}a.decision=$('accepted').checked?'ACCEPTED':'UNREVIEWED';a.review_profile='wire_640_q60';$('message').textContent='';progress()};
+$('export').onclick=()=>{if(!$('reviewer').value.trim()){$('message').textContent='검토자 식별자를 입력하세요.';return}const b=new Blob([JSON.stringify(exportObject(),null,2)],{type:'application/json'}),url=URL.createObjectURL(b),link=document.createElement('a');link.href=url;link.download='e4_multicamera_reader_submission.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('message').textContent='JSON을 다운로드했습니다. 브라우저를 닫기 전에 파일을 보관하세요.'};
+$('import').onchange=async()=>{try{const file=$('import').files[0];if(!file)return;const data=JSON.parse(await file.text());if(data.schema!=='e4_multicamera_reader_responses.v1'||data.protocol_sha256!==DATA.protocol.protocol_sha256)throw Error('다른 데이터/검토 규격입니다.');let next={},known=new Set(DATA.rows.map(r=>r.row_id));for(const a of data.rows){if(!known.has(a.row_id)||next[a.row_id]||!['ACCEPTED','UNREVIEWED'].includes(a.decision)||Object.keys(a.views).sort().join()!==DATA.protocol.camera_ids.slice().sort().join())throw Error('행 ID/형식 오류');if(a.decision==='ACCEPTED'&&(!validateAccepted(a)||a.review_profile!=='wire_640_q60'))throw Error('완료 행 값 오류');next[a.row_id]=a}answers=next;$('reviewer').value=data.reviewer||'';render();$('message').textContent='검토를 불러왔습니다.'}catch(e){$('message').textContent=e.message}};
+$('close').onclick=()=>$('zoom').close();render();
+</script></html>
