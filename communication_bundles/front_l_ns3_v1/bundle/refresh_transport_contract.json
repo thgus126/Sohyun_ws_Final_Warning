@@ -1,0 +1,18 @@
+{
+  "update_period_ms": 1000,
+  "default_freshness_budget_ms": 2000,
+  "freshness_budget_sensitivity_ms": [
+    500,
+    1000,
+    2000
+  ],
+  "default_pacing_ms": 0.2,
+  "pacing_sensitivity_ms": [
+    0.2,
+    1,
+    5
+  ],
+  "definition": "freshness expiry = segment window end + budget; update cadence is independent of delivery latency",
+  "camera_id": "front_l",
+  "condition_rule": "E2/E3/E4 must share front_l/ORIGINAL; degraded variants not materialized"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "front_l_refresh_metrics.v1",
+  "E0_E3": "verification deadline from train kinematics; E0/E1 transmit even if expired",
+  "E4": "per-segment window end + freshness budget, may continue beyond event verification deadline",
+  "aoi_ms": "sim_now - last DISPLAYED segment last raw camera observation mapped to simulation time",
+  "update_gap_ms": "sim_now - latest DISPLAYED segment reception; null before first display",
+  "refresh_gap_fraction": "fraction of telemetry samples in monitoring window with no first display or update_gap > 1000ms",
+  "monitoring_window": "first segment window end through last segment window end + freshness budget",
+  "stale_handling": "drop unsent obsolete remainder; ignore expired/out-of-order complete segments; in-flight packets cannot be recalled",
+  "display_proxy": "network complete, not measured decode/playback; stalls are refresh-gap proxies, not player-buffer stall",
+  "quality_oracle_used": false,
+  "bytes_inflated": false
+}

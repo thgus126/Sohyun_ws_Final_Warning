@@ -1,0 +1,13 @@
+{
+  "default": "RGB_BUFFER_PROFILE_MEDIAN",
+  "alternatives": [
+    "RGB_BUFFER_PROFILE_P95",
+    "OFFLINE_REPLAY_TOTAL"
+  ],
+  "rgb_profile_assumption": "already-acquired RGB in memory; measured resize/encoder startup/encoding; no PNG disk IO",
+  "profile_median_ms": 854.9485195,
+  "profile_p95_ms": 1776.8258718999991,
+  "not_guaranteed": "1-second cadence cannot be guaranteed when serial encoder service time exceeds 1 second",
+  "queue": "one front_l encoder; ready=max(capture_end,previous_finish)+service_time; short tails use same conservative profile cost",
+  "offline_model": "actual disk PNG decode+resize+encoding single-pass replay time retained separately"
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "front_l_refresh_models.v3",
+  "lightgbm": "NOT_ATTACHED",
+  "ppo": "NOT_ATTACHED",
+  "old_model_action_mapping_reused": false,
+  "fixed": [
+    "E0 mandatory",
+    "E1 fallback"
+  ],
+  "PPO_target_remains": [
+    "E2",
+    "E3"
+  ],
+  "E4": "best-effort 1s refresh controller outside existing PPO; baseline NO_E4/FRONT_L",
+  "research_question": "Does continuous E4 competition affect urgent evidence deadlines and information freshness?",
+  "not_claimed": "Large bytes alone do not demonstrate PPO advantage"
+}

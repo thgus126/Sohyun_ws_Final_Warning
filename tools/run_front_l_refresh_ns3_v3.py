@@ -65,13 +65,40 @@ def arguments(case,schedule,directory,rows):
     args=[f'--simTime={max(70.,math.ceil(last/1000)+5.)}' if a.startswith('--simTime=') else a for a in args]
     return args
 
+def schedule_only_source(bundle,manifest):
+    """Validate the explicit byte-count-only export; never pretend media exists locally."""
+    if manifest.get('payload_files_included') is not False:
+        raise ValueError('Schedule-only contract must explicitly omit media payload files')
+    source_path=inside(bundle,manifest['source_manifest_path'])
+    if digest(source_path)!=manifest['source_bundle_manifest_sha256']:
+        raise ValueError('Source manifest binding mismatch')
+    source=read(source_path)
+    if source.get('schema')!='front_l_refresh_ns3_bundle.v3':
+        raise ValueError('Expected a full measured front_l source bundle')
+    # A local edit to bytes, ready times, scenarios or transport source cannot silently change
+    # the frozen experiment. A changed experiment must be exported as a new version.
+    for rel in ('event_groups.jsonl','evidence_catalog.jsonl','experiment_matrix.jsonl',
+                'ns3/lte_railway_front_l_refresh_v3.cc','ns3/front_l_refresh_core_v3.h'):
+        path=inside(bundle,rel);expected=source['files'][rel]
+        if path.stat().st_size!=expected['bytes'] or digest(path)!=expected['sha256']:
+            raise ValueError(f'Schedule-only input differs from measured source: {rel}')
+    return source
+
+def verify_payload_reference(row,source):
+    payload=row['payload'];expected=source['files'].get(payload['path'])
+    if expected is None or payload['bytes']!=expected['bytes'] or payload['sha256']!=expected['sha256']:
+        raise ValueError('Payload byte/hash reference differs from measured source')
+    if not isinstance(payload['bytes'],int) or isinstance(payload['bytes'],bool) or payload['bytes']<=0:
+        raise ValueError('Invalid measured payload byte count')
+
 def verify(bundle,allow_incomplete=False):
     if (bundle/'.incomplete').exists() and not allow_incomplete:raise ValueError('Incomplete bundle')
     manifest=read(bundle/'bundle_manifest.json')
-    if manifest['schema']!='front_l_refresh_ns3_bundle.v3':raise ValueError('Wrong contract')
+    if manifest['schema'] not in ('front_l_refresh_ns3_bundle.v3','front_l_refresh_ns3_schedule.v1'):raise ValueError('Wrong contract')
     for rel,expected in manifest['files'].items():
         p=inside(bundle,rel)
         if p.stat().st_size!=expected['bytes'] or digest(p)!=expected['sha256']:raise ValueError(f'Changed file: {rel}')
+    source=schedule_only_source(bundle,manifest) if manifest['schema']=='front_l_refresh_ns3_schedule.v1' else None
     catalog=lines(bundle/'evidence_catalog.jsonl');groups=lines(bundle/'event_groups.jsonl');cases=lines(bundle/'experiment_matrix.jsonl')
     if len({g['group_id'] for g in groups})!=len(groups) or len({c['case_id'] for c in cases})!=len(cases):raise ValueError('Duplicate groups/cases')
     check_conditions(groups,catalog)
@@ -84,8 +111,10 @@ def verify(bundle,allow_incomplete=False):
         versions.add(key)
         if r['codec_dependencies']:raise ValueError('Unexpected codec dependency')
         if r['availability']=='READY':
-            p=inside(bundle,r['payload']['path'])
-            if p.stat().st_size!=r['payload']['bytes'] or digest(p)!=r['payload']['sha256']:raise ValueError('Payload mismatch')
+            if source is None:
+                p=inside(bundle,r['payload']['path'])
+                if p.stat().st_size!=r['payload']['bytes'] or digest(p)!=r['payload']['sha256']:raise ValueError('Payload mismatch')
+            else:verify_payload_reference(r,source)
             if finite(r['ready_offset_from_event_ms'])<0:raise ValueError('Negative readiness')
             if refresh(r) and (finite(r['latest_observation_offset_ms'])>r['ready_offset_from_event_ms'] or r['window_end_offset_ms']>r['ready_offset_from_event_ms']):raise ValueError('Look-ahead video availability')
         elif r['availability'] not in ('MISSING_SYNC','TOO_SHORT_FOR_VIDEO') or r['payload'] is not None or r['ready_offset_from_event_ms'] is not None:raise ValueError('Unavailable payload fabricated')
@@ -97,7 +126,12 @@ def verify(bundle,allow_incomplete=False):
             current=sorted(r['version'] for r in catalog if r['group_id']==gid and r['evidence_id']==eid)
             if not current or current!=list(range(1,len(current)+1)):raise ValueError('Missing evidence version')
             if not eid.startswith('E4') and len(current)!=1:raise ValueError('Expected one unchanged E0-E3 anchor')
-    return {'status':'PASS','events':len(groups),'catalog_rows':len(catalog),'cases':len(cases),'files_checked':len(manifest['files'])}
+    result={'status':'PASS','events':len(groups),'catalog_rows':len(catalog),'cases':len(cases),'files_checked':len(manifest['files'])}
+    if source is not None:
+        result.update(payload_materialization='OMITTED_FOR_BYTE_COUNT_SIMULATION',payload_files_checked=0,
+            measured_payload_references_checked=sum(r['availability']=='READY' for r in catalog),
+            claim='Source-manifest-bound measured bytes/timing only; no local image/video decode or visualization')
+    return result
 
 def validate_result(directory,case,expected):
     result=csv_rows(directory/'network_result.csv');scenario=read(directory/'resolved_scenario.json')

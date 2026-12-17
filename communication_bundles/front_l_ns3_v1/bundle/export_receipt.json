@@ -1,0 +1,16 @@
+{
+  "schema": "front_l_schedule_export.v1",
+  "status": "PASS_FULL_SOURCE_HASHES_AT_EXPORT_NOT_NS3_EXECUTION",
+  "source_bundle_manifest_sha256": "5c8aa1a661ac1fe62534ef4ff095a5933bf4a3bd4dea75ec92f9cf3d117e9ba5",
+  "source_validation": {
+    "status": "PASS",
+    "events": 30,
+    "catalog_rows": 318,
+    "cases": 434,
+    "files_checked": 361
+  },
+  "available_payload_entries": 312,
+  "payload_files_copied": 0,
+  "raw_source_payload_access": 0,
+  "claim": "Actual bytes and timing from already generated train evidence; no dummy media, no media decoding"
+}

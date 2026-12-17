@@ -5,6 +5,22 @@ hazard detector.  The fusion block is a **Camera-LiDAR adaptation inspired by
 ASF**, not a reproduction of the three-sensor model in Paek and Kong,
 *Availability-aware Sensor Fusion via Unified Canonical Space*.
 
+## 로컬 PC에서 ns-3 실험 (서버 접속 없이)
+
+Git에 [front_l 경량 실험 bundle](communication_bundles/front_l_ns3_v1/README.md)을 포함했습니다.
+실제 E0–E4의 측정 크기·준비시간·시나리오를 사용하며, 영상 원본의 별도 다운로드 없이
+현재 byte-count LTE DL 실험을 실행할 수 있습니다. 아래 명령은 저장소 최상위에서 실행합니다.
+
+```bash
+git pull --ff-only origin main
+python3 communication_bundles/front_l_ns3_v1/run_local.py smoke \
+  --ns3-root /home/ave/ns3/ns-allinone-3.47/ns-3.47
+```
+
+Python 3.10 이상과 로컬 ns-3.47이 필요합니다. GPU/Conda/perception 모델은 필요 없습니다.
+자동 빌드 후 E4 없음/1초 갱신 2회를 검증·분석합니다. **영상 디코딩·판독·PPO 평가는 아닙니다.**
+사진/영상 시각 검토에는 서버에 보존한 full 패키지가 별도로 필요합니다.
+
 ## Safety and evidence boundary
 
 - Inputs are limited to synchronized `front_l` RGB and OS2 `[x,y,z,intensity]`.

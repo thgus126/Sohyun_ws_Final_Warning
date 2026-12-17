@@ -37,6 +37,9 @@ artifacts/
 runs/
 logs/
 
+# Local Git-distributed ns-3 input bundles retain inputs only, not result uploads.
+communication_bundles/*/results_*.tar.gz
+
 # Interrupted/temporary generation
 *.incomplete
 *.tmp

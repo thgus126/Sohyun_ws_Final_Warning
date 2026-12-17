@@ -1,0 +1,72 @@
+{
+  "schema": "front_l_refresh_ns3_schedule.v1",
+  "payload_files_included": false,
+  "source_manifest_path": "source_bundle_manifest.json",
+  "source_bundle_manifest_sha256": "5c8aa1a661ac1fe62534ef4ff095a5933bf4a3bd4dea75ec92f9cf3d117e9ba5",
+  "files": {
+    "e4_contract.json": {
+      "bytes": 1053,
+      "sha256": "636e3571af136fd70f5adb7321ffbe6dbc06d13a27f1aa0dfc7181dfa041f982"
+    },
+    "encoder_benchmark.json": {
+      "bytes": 26076,
+      "sha256": "9b540d417f1cd90e9002eccbaaad37c16543d4f481330474ddebfc0d2bb9c64d"
+    },
+    "event_groups.jsonl": {
+      "bytes": 23565,
+      "sha256": "0bf15c0a8455ab3bd892728688a824563969c6aef7c0e788172c79e114ef8d76"
+    },
+    "evidence_catalog.jsonl": {
+      "bytes": 547501,
+      "sha256": "7961a3776b1020ce81532a4292264ba1d1de4021356dbea5e33433b11acb9f9e"
+    },
+    "experiment_matrix.jsonl": {
+      "bytes": 379885,
+      "sha256": "12b3dc3d781ba8536e7758dfa63b2f1092c5df201ffab77d0cdcd3cd06c5f88b"
+    },
+    "export_receipt.json": {
+      "bytes": 563,
+      "sha256": "5a19a19ade4122e5d15a4ee00e278a839c84ae0df73914bece084ce1db34bdc9"
+    },
+    "metrics_contract.json": {
+      "bytes": 984,
+      "sha256": "35fc90fa50b592ed6ea06b192ce7a320cafa7b0d6b35235a544990cd57084b5e"
+    },
+    "model_registry.json": {
+      "bytes": 527,
+      "sha256": "f322e7f281a6c811929c039f134e30fe474f0521d4c806df73e0d02b58ef91d1"
+    },
+    "ns3/front_l_refresh_core_v3.h": {
+      "bytes": 6196,
+      "sha256": "82ba406703ac9aa715d2e1ce1908c35bd8814e29a2cd311af5e0034c94dd1815"
+    },
+    "ns3/lte_railway_front_l_refresh_v3.cc": {
+      "bytes": 20221,
+      "sha256": "336ef5fa46270773c0ca0660651783b3cf25bb4456575d9acb0172d1634255d4"
+    },
+    "readiness_contract.json": {
+      "bytes": 674,
+      "sha256": "891b3b6d67c1771e60645e03e4a7d790427c74e94f0fef4ecf8d827d334047e6"
+    },
+    "refresh_transport_contract.json": {
+      "bytes": 465,
+      "sha256": "c920a76318a2a4df6a3c3ca8180ccf617ff734e08e1ae671d63a10c6e13381ff"
+    },
+    "run_front_l_refresh_ns3_v3.py": {
+      "bytes": 25400,
+      "sha256": "c7fa135a555bbc5e87e1d522e0de9c750f59affde606566781face244b6484ac"
+    },
+    "run_multicamera_ns3_v1.py": {
+      "bytes": 20701,
+      "sha256": "c5e009061203ce478739cfe1579aa97dbd28ac5848a0c762a6ef8ec0cc268d8b"
+    },
+    "source_bundle_manifest.json": {
+      "bytes": 74490,
+      "sha256": "5c8aa1a661ac1fe62534ef4ff095a5933bf4a3bd4dea75ec92f9cf3d117e9ba5"
+    }
+  },
+  "baseline_only": true,
+  "source_split": "train",
+  "wireless_direction": "DOWNLINK",
+  "time_basis": "NS3_SIMULATION_ABSOLUTE_MS"
+}

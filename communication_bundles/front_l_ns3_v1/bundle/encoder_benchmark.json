@@ -1,0 +1,523 @@
+{
+  "schema": "front_l_e4_rgb_buffer_encoder_profile.v1",
+  "receipts": [
+    {
+      "event_id": "train-0807_1-event-0001-000245-000291",
+      "camera_id": "front_l",
+      "version": 1,
+      "source_frame_paths": [
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000245_1735695494_499262340.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000246_1735695494_599383150.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000247_1735695494_699175055.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000248_1735695494_799330202.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000249_1735695494_899306944.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000250_1735695494_999358410.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000251_1735695495_099331922.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000252_1735695495_199036210.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000253_1735695495_298975897.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000254_1735695495_398986658.png"
+      ],
+      "offline_png_load_ms": 871.550195,
+      "warmup_ms": 1111.552452,
+      "measured_resize_encode_ms": [
+        836.308553,
+        1136.553298,
+        955.789173
+      ],
+      "payload_sha256": "ec1ee7240c8376040e03fb6b997c06b7fbcaf9dc818120b4fab9ae103275c423",
+      "payload_bytes": 1357718
+    },
+    {
+      "event_id": "train-0807_16-event-0006-000238-000349",
+      "camera_id": "front_l",
+      "version": 1,
+      "source_frame_paths": [
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000238_1735696879_429681709.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000239_1735696879_529703558.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000240_1735696879_629786786.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000241_1735696879_729726969.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000242_1735696879_829739154.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000243_1735696879_929770348.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000244_1735696880_029716707.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000245_1735696880_129756477.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000246_1735696880_229749397.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000247_1735696880_329700111.png"
+      ],
+      "offline_png_load_ms": 675.825895,
+      "warmup_ms": 1776.926832,
+      "measured_resize_encode_ms": [
+        2559.38124,
+        927.436661,
+        923.360024
+      ],
+      "payload_sha256": "0179c601923cc654bf3a291800887d1f64e4bdd9aba62d85e76dc019323c207e",
+      "payload_bytes": 1194455
+    },
+    {
+      "event_id": "train-0807_4-event-0002-000092-000133",
+      "camera_id": "front_l",
+      "version": 1,
+      "source_frame_paths": [
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000092_1735695721_804000961.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000093_1735695721_904281118.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000094_1735695722_004207857.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000095_1735695722_104247367.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000096_1735695722_204224250.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000097_1735695722_304329714.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000098_1735695722_404229059.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000099_1735695722_504001297.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000100_1735695722_604271533.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000101_1735695722_704175103.png"
+      ],
+      "offline_png_load_ms": 728.486135,
+      "warmup_ms": 920.139382,
+      "measured_resize_encode_ms": [
+        873.588486,
+        826.145292,
+        814.578414
+      ],
+      "payload_sha256": "a04d8f6897661fc910ac00ee58cd4dad5c5599252c2a8eb6a9aaec24c2bd91e4",
+      "payload_bytes": 1234196
+    },
+    {
+      "event_id": "train-0807_7-event-0001-000000-000077",
+      "camera_id": "front_l",
+      "version": 1,
+      "source_frame_paths": [
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000000_1735695987_909904300.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000001_1735695988_009935775.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000002_1735695988_110163872.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000003_1735695988_209902934.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000004_1735695988_309900658.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000005_1735695988_410220888.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000006_1735695988_510264438.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000007_1735695988_609955594.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000008_1735695988_710241007.png",
+        "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000009_1735695988_810166410.png"
+      ],
+      "offline_png_load_ms": 762.603291,
+      "warmup_ms": 803.483741,
+      "measured_resize_encode_ms": [
+        826.940251,
+        780.64089,
+        793.208953
+      ],
+      "payload_sha256": "6a54e1aed1e1b7bc34fad0b059a1d073b00f589050fcbcefa5b4474afdeb235c",
+      "payload_bytes": 1322754
+    }
+  ],
+  "profile_p95_ms": 1776.8258718999991,
+  "profile_median_ms": 854.9485195,
+  "samples": 12,
+  "pilot_clips": 4,
+  "warmup_per_clip": 1,
+  "measured_repetitions": 3,
+  "assumption": "RGB frames already acquired in memory; resize and encoder startup/encode measured; disk PNG loading excluded",
+  "scope": "TRAIN_PILOT_PROFILE_NOT_PER_SEGMENT_LATENCY_GUARANTEE; runtime profile is a scenario assumption",
+  "before": {
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000245_1735695494_499262340.png": {
+      "sha256": "6370df68741ffb238f16f77c55383f2076e7675d7cc848819e7ffdee925445eb",
+      "size": 5400524,
+      "mtime_ns": 1786092714000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000246_1735695494_599383150.png": {
+      "sha256": "53bce4fa6457d44758957b69e06fe14074038a23508a1dfc13c847332867872e",
+      "size": 5397410,
+      "mtime_ns": 1786092715000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000247_1735695494_699175055.png": {
+      "sha256": "eb2ebb6755ba650a4e23bff02f3e8ed4fe1bf98bfa250d249b6f8870ad53499e",
+      "size": 5391849,
+      "mtime_ns": 1786092715000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000248_1735695494_799330202.png": {
+      "sha256": "b1301eca70d9d9d9fdfce9569ee1e038cc0edf50e232390cdfe7eec2c54855a5",
+      "size": 5372138,
+      "mtime_ns": 1786092715000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000249_1735695494_899306944.png": {
+      "sha256": "f40fda595ba00e74a882da18922eba127e5f4eda5d302646a15706e1fc08092a",
+      "size": 5359947,
+      "mtime_ns": 1786092716000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000250_1735695494_999358410.png": {
+      "sha256": "2b957d56f5caa13c06c69da4651ddb9f4aebda2651274c7b86980590643c1cb0",
+      "size": 5352882,
+      "mtime_ns": 1786092716000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000251_1735695495_099331922.png": {
+      "sha256": "0ab067482bd8fdc60bffa9328cef0ac0e0106b7bc3ecbfcdde10bdcffccb8a01",
+      "size": 5333391,
+      "mtime_ns": 1786092717000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000252_1735695495_199036210.png": {
+      "sha256": "f99cae0bbfb570841ae67aca2e3824d41e529187bdf506923e7aee9a91827d43",
+      "size": 5314923,
+      "mtime_ns": 1786092717000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000253_1735695495_298975897.png": {
+      "sha256": "1b68ad5cb75f1fcbd79c3af5254810e5adeb10acc4a7ae5e6ed8255d89fc6d81",
+      "size": 5300706,
+      "mtime_ns": 1786092718000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000254_1735695495_398986658.png": {
+      "sha256": "f16945bc1c21099d8c4d6d790273d0261e697fe93050ebdc9dec3e749f76a4a5",
+      "size": 5285857,
+      "mtime_ns": 1786092718000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000238_1735696879_429681709.png": {
+      "sha256": "de4b4e0be536a3d76d222903d3bb8c70443a4044deb07b3e57811834d14b8e35",
+      "size": 3252754,
+      "mtime_ns": 1786094279000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000239_1735696879_529703558.png": {
+      "sha256": "5856c638c69ed3ff2d66880ac5ae0a0a16f0f1484ad68d61ed8a0dbfa6890799",
+      "size": 3280940,
+      "mtime_ns": 1786094280000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000240_1735696879_629786786.png": {
+      "sha256": "16c4d84a146b657b819ece2b7c85b296dd87bb49a3aba2ccdee3422f8e7ab48c",
+      "size": 4301812,
+      "mtime_ns": 1786094280000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000241_1735696879_729726969.png": {
+      "sha256": "a8aac48eed2679ac2280b1596b39968c39ac0a0274574679e4be200db5085bb6",
+      "size": 4656457,
+      "mtime_ns": 1786094281000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000242_1735696879_829739154.png": {
+      "sha256": "da4946592f1565f24d42436e7e23e9ebd3d82c04d1991070fc808f275b27d5b5",
+      "size": 4879488,
+      "mtime_ns": 1786094281000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000243_1735696879_929770348.png": {
+      "sha256": "c1e5569ae0cf72e05f38705a0a0ae091d07d864872be3aa91c4f3f6c1d0f1712",
+      "size": 4908243,
+      "mtime_ns": 1786094281000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000244_1735696880_029716707.png": {
+      "sha256": "3254b16b46485eff04aa5d5fc483b3bb9414010a9796377887163badc29a0823",
+      "size": 4887435,
+      "mtime_ns": 1786094282000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000245_1735696880_129756477.png": {
+      "sha256": "9ab0046aa1872e8ca959e6e2b1a4d16662adf9cab5e9e65a48a6d41f173ff14d",
+      "size": 4850492,
+      "mtime_ns": 1786094282000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000246_1735696880_229749397.png": {
+      "sha256": "82bcd167ec999861377b971fe63019595a75e5f5c966d421c592a7df6d26117e",
+      "size": 4836982,
+      "mtime_ns": 1786094282000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000247_1735696880_329700111.png": {
+      "sha256": "0af13bb67d7f9075f6ac15381a606669e18250699919cb86b27a4ae374ae9d18",
+      "size": 4829908,
+      "mtime_ns": 1786094283000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000092_1735695721_804000961.png": {
+      "sha256": "9a2d1eeff8d737c20904b61064cd55f15316f5e9699d70f143b8cc16225b2f3a",
+      "size": 5320989,
+      "mtime_ns": 1786093026000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000093_1735695721_904281118.png": {
+      "sha256": "2cb9fabe48907eba5f029893a0cd0e341519a5978c908876a32373e1ebb7cd97",
+      "size": 5279784,
+      "mtime_ns": 1786093026000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000094_1735695722_004207857.png": {
+      "sha256": "adac1566b9bd3794be8e48b3687ec6d38ebd6be8de99e7258b20b75d03baade8",
+      "size": 5223227,
+      "mtime_ns": 1786093027000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000095_1735695722_104247367.png": {
+      "sha256": "ffb181e608fa28e816f4a0161d03a1f24f2816d8ddaa657d7e026a25a1b1e0f9",
+      "size": 5163835,
+      "mtime_ns": 1786093027000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000096_1735695722_204224250.png": {
+      "sha256": "29c9f4b2ad5d24299900899662dfbb929ec90838cf571e8a1d3c13efb0093dfa",
+      "size": 5105871,
+      "mtime_ns": 1786093027000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000097_1735695722_304329714.png": {
+      "sha256": "93ec73f64f236a9e1108adc18003b8949e37f5b63a89aae7bbe8bccef77d0c17",
+      "size": 5065131,
+      "mtime_ns": 1786093028000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000098_1735695722_404229059.png": {
+      "sha256": "25201248a26ca518dfc7be32e06d269aba10be63445ce0458ea1f8aded3883f8",
+      "size": 5027109,
+      "mtime_ns": 1786093028000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000099_1735695722_504001297.png": {
+      "sha256": "69a17970b569c7eaed0a86a81ffe9e33ca6ceb559fec849613dc25dd8e882857",
+      "size": 4986682,
+      "mtime_ns": 1786093029000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000100_1735695722_604271533.png": {
+      "sha256": "807cb3858a1dec643631aaa30742cff9f5651b942da501612abefde787f95665",
+      "size": 4972334,
+      "mtime_ns": 1786093029000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000101_1735695722_704175103.png": {
+      "sha256": "41d16113cba0f1a1ead5c03b13b20197a3f1ad1e5919c665ec9ee3ae1c5ce2af",
+      "size": 4968555,
+      "mtime_ns": 1786093029000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000000_1735695987_909904300.png": {
+      "sha256": "d0cf09552741726f94e8daca40630b0619c3420000560ef39905e14d2148d9ba",
+      "size": 5356648,
+      "mtime_ns": 1786093224000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000001_1735695988_009935775.png": {
+      "sha256": "e9a5d1d5aaf5441282c8113c2f9e7485d8bb56b3d8d103ab2812fa2e05e98fe7",
+      "size": 5352980,
+      "mtime_ns": 1786093224000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000002_1735695988_110163872.png": {
+      "sha256": "e4f04397fca92c3b0380a8a8665570f4ef047b65cf24ef1af5dda6b71772fc29",
+      "size": 5358777,
+      "mtime_ns": 1786093225000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000003_1735695988_209902934.png": {
+      "sha256": "0f231be8f7721a9635fe248e64ad8cbec197c97dfa4fe89496de6ef8685eeae0",
+      "size": 5362000,
+      "mtime_ns": 1786093225000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000004_1735695988_309900658.png": {
+      "sha256": "c6dcb143ecaf4eb3bb69b4fcf4d4750cfeab01f66e9f4a6719f7951230c3d493",
+      "size": 5362498,
+      "mtime_ns": 1786093225000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000005_1735695988_410220888.png": {
+      "sha256": "36cc7570f6a97f95b3f2f54d1ce932cb6bf11c7ac7ac612508fee94623316dda",
+      "size": 5369354,
+      "mtime_ns": 1786093226000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000006_1735695988_510264438.png": {
+      "sha256": "b4192841b7810109fd97b653e0516d2a1bbc262f17f5008e462d41025c529d0e",
+      "size": 5370620,
+      "mtime_ns": 1786093226000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000007_1735695988_609955594.png": {
+      "sha256": "093470d5268d63c8dd3e22cd554eb09afd9a5a4f0bcfe7a26920ae943955a122",
+      "size": 5377905,
+      "mtime_ns": 1786093226000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000008_1735695988_710241007.png": {
+      "sha256": "1900b2183c559b22a88ff78ae780d7e981b37b0386970ca491f764a000e838ef",
+      "size": 5374182,
+      "mtime_ns": 1786093227000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000009_1735695988_810166410.png": {
+      "sha256": "57e03a14b6f249cb8d064cfe202f6351fb10856e1f08068288ab1eb8a0eac7df",
+      "size": 5372107,
+      "mtime_ns": 1786093227000000000
+    }
+  },
+  "after": {
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000245_1735695494_499262340.png": {
+      "sha256": "6370df68741ffb238f16f77c55383f2076e7675d7cc848819e7ffdee925445eb",
+      "size": 5400524,
+      "mtime_ns": 1786092714000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000246_1735695494_599383150.png": {
+      "sha256": "53bce4fa6457d44758957b69e06fe14074038a23508a1dfc13c847332867872e",
+      "size": 5397410,
+      "mtime_ns": 1786092715000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000247_1735695494_699175055.png": {
+      "sha256": "eb2ebb6755ba650a4e23bff02f3e8ed4fe1bf98bfa250d249b6f8870ad53499e",
+      "size": 5391849,
+      "mtime_ns": 1786092715000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000248_1735695494_799330202.png": {
+      "sha256": "b1301eca70d9d9d9fdfce9569ee1e038cc0edf50e232390cdfe7eec2c54855a5",
+      "size": 5372138,
+      "mtime_ns": 1786092715000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000249_1735695494_899306944.png": {
+      "sha256": "f40fda595ba00e74a882da18922eba127e5f4eda5d302646a15706e1fc08092a",
+      "size": 5359947,
+      "mtime_ns": 1786092716000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000250_1735695494_999358410.png": {
+      "sha256": "2b957d56f5caa13c06c69da4651ddb9f4aebda2651274c7b86980590643c1cb0",
+      "size": 5352882,
+      "mtime_ns": 1786092716000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000251_1735695495_099331922.png": {
+      "sha256": "0ab067482bd8fdc60bffa9328cef0ac0e0106b7bc3ecbfcdde10bdcffccb8a01",
+      "size": 5333391,
+      "mtime_ns": 1786092717000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000252_1735695495_199036210.png": {
+      "sha256": "f99cae0bbfb570841ae67aca2e3824d41e529187bdf506923e7aee9a91827d43",
+      "size": 5314923,
+      "mtime_ns": 1786092717000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000253_1735695495_298975897.png": {
+      "sha256": "1b68ad5cb75f1fcbd79c3af5254810e5adeb10acc4a7ae5e6ed8255d89fc6d81",
+      "size": 5300706,
+      "mtime_ns": 1786092718000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_1/front_l/000254_1735695495_398986658.png": {
+      "sha256": "f16945bc1c21099d8c4d6d790273d0261e697fe93050ebdc9dec3e749f76a4a5",
+      "size": 5285857,
+      "mtime_ns": 1786092718000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000238_1735696879_429681709.png": {
+      "sha256": "de4b4e0be536a3d76d222903d3bb8c70443a4044deb07b3e57811834d14b8e35",
+      "size": 3252754,
+      "mtime_ns": 1786094279000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000239_1735696879_529703558.png": {
+      "sha256": "5856c638c69ed3ff2d66880ac5ae0a0a16f0f1484ad68d61ed8a0dbfa6890799",
+      "size": 3280940,
+      "mtime_ns": 1786094280000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000240_1735696879_629786786.png": {
+      "sha256": "16c4d84a146b657b819ece2b7c85b296dd87bb49a3aba2ccdee3422f8e7ab48c",
+      "size": 4301812,
+      "mtime_ns": 1786094280000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000241_1735696879_729726969.png": {
+      "sha256": "a8aac48eed2679ac2280b1596b39968c39ac0a0274574679e4be200db5085bb6",
+      "size": 4656457,
+      "mtime_ns": 1786094281000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000242_1735696879_829739154.png": {
+      "sha256": "da4946592f1565f24d42436e7e23e9ebd3d82c04d1991070fc808f275b27d5b5",
+      "size": 4879488,
+      "mtime_ns": 1786094281000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000243_1735696879_929770348.png": {
+      "sha256": "c1e5569ae0cf72e05f38705a0a0ae091d07d864872be3aa91c4f3f6c1d0f1712",
+      "size": 4908243,
+      "mtime_ns": 1786094281000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000244_1735696880_029716707.png": {
+      "sha256": "3254b16b46485eff04aa5d5fc483b3bb9414010a9796377887163badc29a0823",
+      "size": 4887435,
+      "mtime_ns": 1786094282000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000245_1735696880_129756477.png": {
+      "sha256": "9ab0046aa1872e8ca959e6e2b1a4d16662adf9cab5e9e65a48a6d41f173ff14d",
+      "size": 4850492,
+      "mtime_ns": 1786094282000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000246_1735696880_229749397.png": {
+      "sha256": "82bcd167ec999861377b971fe63019595a75e5f5c966d421c592a7df6d26117e",
+      "size": 4836982,
+      "mtime_ns": 1786094282000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_16/front_l/000247_1735696880_329700111.png": {
+      "sha256": "0af13bb67d7f9075f6ac15381a606669e18250699919cb86b27a4ae374ae9d18",
+      "size": 4829908,
+      "mtime_ns": 1786094283000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000092_1735695721_804000961.png": {
+      "sha256": "9a2d1eeff8d737c20904b61064cd55f15316f5e9699d70f143b8cc16225b2f3a",
+      "size": 5320989,
+      "mtime_ns": 1786093026000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000093_1735695721_904281118.png": {
+      "sha256": "2cb9fabe48907eba5f029893a0cd0e341519a5978c908876a32373e1ebb7cd97",
+      "size": 5279784,
+      "mtime_ns": 1786093026000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000094_1735695722_004207857.png": {
+      "sha256": "adac1566b9bd3794be8e48b3687ec6d38ebd6be8de99e7258b20b75d03baade8",
+      "size": 5223227,
+      "mtime_ns": 1786093027000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000095_1735695722_104247367.png": {
+      "sha256": "ffb181e608fa28e816f4a0161d03a1f24f2816d8ddaa657d7e026a25a1b1e0f9",
+      "size": 5163835,
+      "mtime_ns": 1786093027000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000096_1735695722_204224250.png": {
+      "sha256": "29c9f4b2ad5d24299900899662dfbb929ec90838cf571e8a1d3c13efb0093dfa",
+      "size": 5105871,
+      "mtime_ns": 1786093027000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000097_1735695722_304329714.png": {
+      "sha256": "93ec73f64f236a9e1108adc18003b8949e37f5b63a89aae7bbe8bccef77d0c17",
+      "size": 5065131,
+      "mtime_ns": 1786093028000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000098_1735695722_404229059.png": {
+      "sha256": "25201248a26ca518dfc7be32e06d269aba10be63445ce0458ea1f8aded3883f8",
+      "size": 5027109,
+      "mtime_ns": 1786093028000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000099_1735695722_504001297.png": {
+      "sha256": "69a17970b569c7eaed0a86a81ffe9e33ca6ceb559fec849613dc25dd8e882857",
+      "size": 4986682,
+      "mtime_ns": 1786093029000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000100_1735695722_604271533.png": {
+      "sha256": "807cb3858a1dec643631aaa30742cff9f5651b942da501612abefde787f95665",
+      "size": 4972334,
+      "mtime_ns": 1786093029000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_4/front_l/000101_1735695722_704175103.png": {
+      "sha256": "41d16113cba0f1a1ead5c03b13b20197a3f1ad1e5919c665ec9ee3ae1c5ce2af",
+      "size": 4968555,
+      "mtime_ns": 1786093029000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000000_1735695987_909904300.png": {
+      "sha256": "d0cf09552741726f94e8daca40630b0619c3420000560ef39905e14d2148d9ba",
+      "size": 5356648,
+      "mtime_ns": 1786093224000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000001_1735695988_009935775.png": {
+      "sha256": "e9a5d1d5aaf5441282c8113c2f9e7485d8bb56b3d8d103ab2812fa2e05e98fe7",
+      "size": 5352980,
+      "mtime_ns": 1786093224000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000002_1735695988_110163872.png": {
+      "sha256": "e4f04397fca92c3b0380a8a8665570f4ef047b65cf24ef1af5dda6b71772fc29",
+      "size": 5358777,
+      "mtime_ns": 1786093225000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000003_1735695988_209902934.png": {
+      "sha256": "0f231be8f7721a9635fe248e64ad8cbec197c97dfa4fe89496de6ef8685eeae0",
+      "size": 5362000,
+      "mtime_ns": 1786093225000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000004_1735695988_309900658.png": {
+      "sha256": "c6dcb143ecaf4eb3bb69b4fcf4d4750cfeab01f66e9f4a6719f7951230c3d493",
+      "size": 5362498,
+      "mtime_ns": 1786093225000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000005_1735695988_410220888.png": {
+      "sha256": "36cc7570f6a97f95b3f2f54d1ce932cb6bf11c7ac7ac612508fee94623316dda",
+      "size": 5369354,
+      "mtime_ns": 1786093226000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000006_1735695988_510264438.png": {
+      "sha256": "b4192841b7810109fd97b653e0516d2a1bbc262f17f5008e462d41025c529d0e",
+      "size": 5370620,
+      "mtime_ns": 1786093226000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000007_1735695988_609955594.png": {
+      "sha256": "093470d5268d63c8dd3e22cd554eb09afd9a5a4f0bcfe7a26920ae943955a122",
+      "size": 5377905,
+      "mtime_ns": 1786093226000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000008_1735695988_710241007.png": {
+      "sha256": "1900b2183c559b22a88ff78ae780d7e981b37b0386970ca491f764a000e838ef",
+      "size": 5374182,
+      "mtime_ns": 1786093227000000000
+    },
+    "/media/ave/T7/sohyun_ws/Sohyun_Dataset/0807_7/front_l/000009_1735695988_810166410.png": {
+      "sha256": "57e03a14b6f249cb8d064cfe202f6351fb10856e1f08068288ab1eb8a0eac7df",
+      "size": 5372107,
+      "mtime_ns": 1786093227000000000
+    }
+  },
+  "changed_sources": 0,
+  "gpu_used": false
+}

@@ -6,6 +6,18 @@
 
 ## 1. 로컬로 가져오기
 
+**Git에서 내려받아 통신 실험만 실행하려면 별도 대용량 다운로드가 필요 없습니다.**
+[경량 Git bundle 안내](FRONT_L_GIT_BUNDLE_V1_README.md)의 방법을 사용하세요.
+저장소 최상위에서 다음과 같이 실행합니다.
+
+```bash
+git pull --ff-only origin main
+python3 communication_bundles/front_l_ns3_v1/run_local.py smoke \
+  --ns3-root /home/ave/ns3/ns-allinone-3.47/ns-3.47
+```
+
+아래 절차는 사진/영상까지 시각 검토하려는 경우의 **full 패키지** 다운로드 방법입니다.
+
 서버의 `outputs/communication/ns3_front_l_local_v4.tar.gz`를 VS Code Remote Explorer의
 Download 등으로 **로컬 `~/Downloads/`**에 저장하세요. 압축 파일은 약 255 MB입니다.
 Git의 일반 단일 파일 업로드 대상으로 넣지 않았습니다.
